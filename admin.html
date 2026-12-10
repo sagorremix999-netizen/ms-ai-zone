@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS AI Zone - Post Studio</title>
+<style>
+  :root{--bg:#07070b;--surface:#111118;--surface2:#181822;--border:rgba(255,255,255,.09);--text:#f4f4f8;--muted:#9ca3af;--accent:#8b5cf6;--pink:#ec4899;--ok:#10b981;--err:#ef4444}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--pink));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+  .brand h1{font-size:1.1rem;font-weight:700}
+  .brand p{font-size:.78rem;color:var(--muted)}
+  .nav-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{padding:9px 15px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;font-size:.88rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+  .btn:hover{border-color:var(--accent)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--pink));border:none;color:#fff}
+  .btn-primary:hover{opacity:.92}
+  .btn-ok{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#34d399}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:18px}
+  .lock-wrap{min-height:85vh;display:flex;align-items:center;justify-content:center}
+  .lock-card{width:100%;max-width:400px;text-align:center}
+  .lock-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--pink));display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+  .tabs{display:flex;gap:8px;margin-bottom:18px;background:var(--surface);padding:6px;border-radius:14px;border:1px solid var(--border);width:fit-content}
+  .tab{padding:9px 18px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:600;font-size:.9rem}
+  .tab.active{background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+  input[type=text],input[type=password],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  textarea{min-height:88px;resize:vertical}
+  .dropzone{border:2px dashed rgba(139,92,246,.45);border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;background:rgba(139,92,246,.05);transition:.2s}
+  .dropzone:hover{background:rgba(139,92,246,.1)}
+  .preview-box{margin-top:14px;display:none;align-items:center;gap:14px;background:var(--surface2);padding:12px;border-radius:12px;border:1px solid var(--border)}
+  .preview-box img{width:88px;height:88px;object-fit:cover;border-radius:10px}
+  .bulk-list{display:grid;gap:14px;margin-top:16px}
+  .bulk-item{display:grid;grid-template-columns:100px 1fr;gap:14px;background:var(--surface2);padding:14px;border-radius:14px;border:1px solid var(--border);align-items:start}
+  .bulk-item img{width:100px;height:120px;object-fit:cover;border-radius:10px}
+  .actions-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:18px}
+  .status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.9rem;display:none}
+  .status.ok{display:block;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#6ee7b7}
+  .status.err{display:block;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#fca5a5}
+  .hidden{display:none!important}
+  @media(max-width:600px){.bulk-item{grid-template-columns:1fr}.bulk-item img{width:100%;height:180px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="lockScreen" class="lock-wrap">
+    <div class="card lock-card">
+      <div class="lock-icon">M</div>
+      <h2 style="margin-bottom:6px">Owner Access Required</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:18px">Enter the MS AI Zone owner password to open Post Studio.</p>
+      <div style="text-align:left;margin-bottom:14px">
+        <label for="ownerPass">Owner Password</label>
+        <input type="password" id="ownerPass" placeholder="Enter password..." onkeydown="if(event.key==='Enter')unlockStudio()">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="unlockStudio()">Unlock Post Studio</button>
+      <div id="lockErr" class="status err"></div>
+      <div style="margin-top:14px"><a href="index.html" class="btn" style="width:100%;justify-content:center">Back to Gallery</a></div>
+    </div>
+  </div>
+
+  <div id="studioApp" class="hidden">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>MS AI Zone - Post Studio</h1>
+          <p>Single &amp; Bulk AI Prompt Publisher</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn">View Live Gallery</a>
+        <button class="btn" onclick="lockStudio()">Lock Studio</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabSingle" class="tab active" onclick="setMode('single')">Single Upload</button>
+      <button id="tabBulk" class="tab" onclick="setMode('bulk')">Bulk Upload</button>
+    </div>
+
+    <div id="singleSection" class="card">
+      <div class="dropzone" onclick="document.getElementById('singleFile').click()">
+        <strong>Click to select an image</strong>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:4px">PNG, JPG, WEBP — automatically compressed for instant localStorage publishing</p>
+        <input type="file" id="singleFile" accept="image/*" class="hidden" onchange="handleSingleFile(this.files[0])">
+      </div>
+      <div id="singlePreviewBox" class="preview-box">
+        <img id="singlePreviewImg" src="" alt="Preview">
+        <div>
+          <div id="singleFileName" style="font-weight:600;font-size:.9rem"></div>
+          <div style="font-size:.8rem;color:var(--muted)">Ready to publish</div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div>
+          <label for="singleTitle">Post Title</label>
+          <input type="text" id="singleTitle" placeholder="e.g. Royal Saree Portrait">
+        </div>
+        <div>
+          <label for="singleGender">Gender</label>
+          <select id="singleGender" onchange="updateSubOptions('singleGender','singleSub')">
+            <option value="Girls">Girls</option>
+            <option value="Boys">Boys</option>
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div>
+          <label for="singleCategory">Category</label>
+          <select id="singleCategory">
+            <option value="Portrait">Portrait</option>
+            <option value="Anime">Anime</option>
+            <option value="Cinematic">Cinematic</option>
+            <option value="Nature">Nature</option>
+          </select>
+        </div>
+        <div>
+          <label for="singleSub">Subcategory</label>
+          <select id="singleSub"></select>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label for="singlePrompt">AI Prompt</label>
+        <textarea id="singlePrompt" placeholder="Paste the full AI generation prompt here..."></textarea>
+      </div>
+    </div>
+
+    <div id="bulkSection" class="card hidden">
+      <div class="dropzone" onclick="document.getElementById('bulkFiles').click()">
+        <strong>Click to select multiple images</strong>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:4px">Select multiple photos at once and customize each title, prompt, and style</p>
+        <input type="file" id="bulkFiles" accept="image/*" multiple class="hidden" onchange="handleBulkFiles(this.files)">
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div>
+          <label for="bulkDefaultGender">Default Gender</label>
+          <select id="bulkDefaultGender" onchange="updateSubOptions('bulkDefaultGender','bulkDefaultSub');applyBulkDefaults()">
+            <option value="Girls">Girls</option>
+            <option value="Boys">Boys</option>
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div>
+          <label for="bulkDefaultCategory">Default Category</label>
+          <select id="bulkDefaultCategory" onchange="applyBulkDefaults()">
+            <option value="Portrait">Portrait</option>
+            <option value="Anime">Anime</option>
+            <option value="Cinematic">Cinematic</option>
+            <option value="Nature">Nature</option>
+          </select>
+        </div>
+        <div>
+          <label for="bulkDefaultSub">Default Subcategory</label>
+          <select id="bulkDefaultSub" onchange="applyBulkDefaults()"></select>
+        </div>
+      </div>
+      <div id="bulkList" class="bulk-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="actions-bar" style="margin-top:0">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="publishPosts()">Publish Posts</button>
+          <button class="btn btn-ok" onclick="exportJSON()">Export JSON</button>
+        </div>
+        <span id="postCountBadge" style="font-size:.85rem;color:var(--muted)"></span>
+      </div>
+      <div id="studioStatus" class="status"></div>
+      <div id="jsonBox" class="hidden" style="margin-top:14px">
+        <label>Exported JSON (Copied &amp; Ready for GitHub)</label>
+        <textarea id="jsonOutput" readonly style="min-height:130px;font-family:monospace;font-size:.8rem"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const OWNER_PASS = "sagorremix";
+const STORAGE_KEY = "ms_ai_zone_images_v1";
+const OWNER_KEY = "ms_ai_zone_owner";
+
+const subMap = {
+  All: ["Instagram DP","Hot\uD83E\uDD75","Traditional","Western","Attitude","Gym","Anime Girl","Anime Boy","Cinematic","Nature"],
+  Girls: ["Instagram DP","Hot\uD83E\uDD75","Traditional","Western","Cute","Anime Girl","Royal"],
+  Boys: ["Instagram DP","Hot\uD83E\uDD75","Attitude","Gym","Anime Boy","Royal","Cinematic"]
+};
+
+let currentMode = "single";
+let singleFileObj = null;
+let singleObjectUrl = null;
+let bulkItems = [];
+let lastExportedPosts = [];
+
+function checkAuth() {
+  if (localStorage.getItem(OWNER_KEY) === "1") {
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("studioApp").classList.remove("hidden");
+    updateCountBadge();
+  }
+}
+
+function unlockStudio() {
+  const pass = document.getElementById("ownerPass").value.trim();
+  const err = document.getElementById("lockErr");
+  if (pass === OWNER_PASS) {
+    localStorage.setItem(OWNER_KEY, "1");
+    err.className = "status err";
+    err.style.display = "none";
+    checkAuth();
+  } else {
+    err.textContent = "Incorrect owner password.";
+    err.className = "status err";
+  }
+}
+
+function lockStudio() {
+  localStorage.removeItem(OWNER_KEY);
+  location.reload();
+}
+
+function updateSubOptions(genderId, subId) {
+  const g = document.getElementById(genderId).value;
+  const subEl = document.getElementById(subId);
+  const list = subMap[g] || subMap.All;
+  subEl.innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join("");
+}
+
+function revokeBulkUrls() {
+  bulkItems.forEach(item => {
+    if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+  });
+  bulkItems = [];
+  document.getElementById("bulkList").innerHTML = "";
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById("tabSingle").classList.toggle("active", mode === "single");
+  document.getElementById("tabBulk").classList.toggle("active", mode === "bulk");
+  document.getElementById("singleSection").classList.toggle("hidden", mode !== "single");
+  document.getElementById("bulkSection").classList.toggle("hidden", mode !== "bulk");
+  if (mode === "single") {
+    revokeBulkUrls();
+  }
+}
+
+function handleSingleFile(file) {
+  if (!file) return;
+  if (singleObjectUrl) URL.revokeObjectURL(singleObjectUrl);
+  singleFileObj = file;
+  singleObjectUrl = URL.createObjectURL(file);
+  document.getElementById("singlePreviewImg").src = singleObjectUrl;
+  document.getElementById("singleFileName").textContent = file.name;
+  document.getElementById("singlePreviewBox").style.display = "flex";
+  if (!document.getElementById("singleTitle").value.trim()) {
+    document.getElementById("singleTitle").value = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+  }
+}
+
+function handleBulkFiles(files) {
+  revokeBulkUrls();
+  const defGender = document.getElementById("bulkDefaultGender").value;
+  const defCat = document.getElementById("bulkDefaultCategory").value;
+  const defSub = document.getElementById("bulkDefaultSub").value;
+  Array.from(files).forEach((file, idx) => {
+    const url = URL.createObjectURL(file);
+    bulkItems.push({
+      id: idx,
+      file,
+      previewUrl: url,
+      title: file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " "),
+      prompt: "",
+      gender: defGender,
+      category: defCat,
+      sub: defSub
+    });
+  });
+  renderBulkList();
+}
+
+function applyBulkDefaults() {
+  const g = document.getElementById("bulkDefaultGender").value;
+  const c = document.getElementById("bulkDefaultCategory").value;
+  const s = document.getElementById("bulkDefaultSub").value;
+  bulkItems.forEach(item => { item.gender = g; item.category = c; item.sub = s; });
+  renderBulkList();
+}
+
+function renderBulkList() {
+  const container = document.getElementById("bulkList");
+  container.innerHTML = bulkItems.map((item, i) => `
+    <div class="bulk-item">
+      <img src="${item.previewUrl}" alt="Preview">
+      <div>
+        <div class="grid2">
+          <div>
+            <label>Title</label>
+            <input type="text" value="${item.title.replace(/"/g, '&quot;')}" oninput="bulkItems[${i}].title=this.value">
+          </div>
+          <div>
+            <label>Gender</label>
+            <select onchange="bulkItems[${i}].gender=this.value;bulkItems[${i}].sub=(subMap[this.value]||subMap.All)[0];renderBulkList()">
+              ${["Girls","Boys","All"].map(g => `<option value="${g}" ${item.gender===g?"selected":""}>${g}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label>Category</label>
+            <select onchange="bulkItems[${i}].category=this.value">
+              ${["Portrait","Anime","Cinematic","Nature"].map(c => `<option value="${c}" ${item.category===c?"selected":""}>${c}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label>Subcategory</label>
+            <select onchange="bulkItems[${i}].sub=this.value">
+              ${(subMap[item.gender]||subMap.All).map(s => `<option value="${s}" ${item.sub===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label>AI Prompt</label>
+          <textarea oninput="bulkItems[${i}].prompt=this.value" placeholder="Enter AI prompt...">${item.prompt}</textarea>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function compressToDataUrl(file, maxDim = 1080, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function showStatus(msg, isOk) {
+  const el = document.getElementById("studioStatus");
+  el.textContent = msg;
+  el.className = "status " + (isOk ? "ok" : "err");
+}
+
+function updateCountBadge() {
+  const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  document.getElementById("postCountBadge").textContent = existing.length ? `${existing.length} posts in localStorage` : "Ready to publish";
+}
+
+async function buildPostsFromUI() {
+  const posts = [];
+  if (currentMode === "single") {
+    if (!singleFileObj) throw new Error("Please select an image first.");
+    const title = document.getElementById("singleTitle").value.trim() || "Untitled AI Post";
+    const prompt = document.getElementById("singlePrompt").value.trim();
+    const gender = document.getElementById("singleGender").value;
+    const category = document.getElementById("singleCategory").value;
+    const sub = document.getElementById("singleSub").value;
+    const dataUrl = await compressToDataUrl(singleFileObj);
+    posts.push({ id: "custom-" + Date.now(), gender, category, sub, title, image: dataUrl, prompt });
+  } else {
+    if (!bulkItems.length) throw new Error("Please select one or more images for bulk upload.");
+    for (let i = 0; i < bulkItems.length; i++) {
+      const item = bulkItems[i];
+      const dataUrl = await compressToDataUrl(item.file);
+      posts.push({
+        id: "custom-" + Date.now() + "-" + i,
+        gender: item.gender,
+        category: item.category,
+        sub: item.sub,
+        title: item.title.trim() || "Untitled AI Post",
+        image: dataUrl,
+        prompt: item.prompt.trim()
+      });
+    }
+  }
+  return posts;
+}
+
+async function publishPosts() {
+  try {
+    const newPosts = await buildPostsFromUI();
+    const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const updated = [...newPosts, ...existing];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    lastExportedPosts = newPosts;
+    updateCountBadge();
+    showStatus(`Published ${newPosts.length} post(s) to MS AI Zone! Open the live gallery to view them.`, true);
+  } catch (err) {
+    showStatus(err.message || "Failed to publish posts.", false);
+  }
+}
+
+async function exportJSON() {
+  try {
+    let posts = lastExportedPosts;
+    if (!posts.length) {
+      if ((currentMode === "single" && singleFileObj) || (currentMode === "bulk" && bulkItems.length)) {
+        posts = await buildPostsFromUI();
+      } else {
+        posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      }
+    }
+    if (!posts.length) throw new Error("No posts available to export.");
+    const json = JSON.stringify(posts, null, 2);
+    document.getElementById("jsonOutput").value = json;
+    document.getElementById("jsonBox").classList.remove("hidden");
+    if (navigator.clipboard) navigator.clipboard.writeText(json).catch(() => {});
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ms-ai-zone-posts-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showStatus(`Exported ${posts.length} post(s) as JSON (copied & downloaded).`, true);
+  } catch (err) {
+    showStatus(err.message || "Nothing to export.", false);
+  }
+}
+
+updateSubOptions("singleGender", "singleSub");
+updateSubOptions("bulkDefaultGender", "bulkDefaultSub");
+checkAuth();
+</script>
+</body>
+</html>
