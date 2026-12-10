@@ -2,824 +2,663 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MS AI Zone - Discover AI Prompts</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MS AI Zone — AI Photo Prompts &amp; Gallery</title>
 <style>
+:root{--bg:#0b0c10;--card:#151720;--surface:#1c1f2b;--text:#f3f4f6;--muted:#9ca3af;--accent:#ff2e63;--accent2:#7c3aed;--border:rgba(255,255,255,.08);--radius:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- background:#fff;
- color:#252525;
-}
-
-/* COMPACT HEADER */
-header{
- display:flex;
- align-items:center;
- gap:12px;
- padding:11px 16px;
- position:sticky;
- top:0;
- background:#fff;
- z-index:10;
- border-bottom:1px solid #f2f2f2;
-}
-
-.logo{
- font-size:21px;
- font-weight:800;
- white-space:nowrap;
- letter-spacing:-0.5px;
- cursor:pointer;
-}
-
-.logo span{color:#e60023}
-
-.search{
- flex:1;
- height:44px;
- border-radius:30px;
- background:#efefef;
- display:flex;
- align-items:center;
- padding:0 15px;
- gap:8px;
- min-width:0;
-}
-
-.search span{
- font-size:15px;
- color:#666;
-}
-
-.search input{
- width:100%;
- border:0;
- outline:0;
- background:transparent;
- font-size:14px;
-}
-
-.profile{
- width:42px;
- height:42px;
- min-width:42px;
- border-radius:50%;
- background:#222;
- color:#fff;
- display:grid;
- place-items:center;
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
- user-select:none;
-}
-
-.profile.owner-active{
- background:#e60023;
- box-shadow:0 0 0 3px rgba(230,0,35,0.25);
-}
-
-/* MAIN CATEGORIES */
-.main-tabs{
- display:flex;
- gap:9px;
- padding:14px 16px 10px;
- overflow-x:auto;
- scrollbar-width:none;
-}
-
-.main-tabs::-webkit-scrollbar,
-.sub-tabs::-webkit-scrollbar{display:none}
-
-.main-tabs button{
- border:0;
- background:#eee;
- padding:10px 18px;
- border-radius:25px;
- font-size:13.5px;
- font-weight:bold;
- white-space:nowrap;
- cursor:pointer;
-}
-
-.main-tabs button.active{
- background:#222;
- color:white;
-}
-
-/* SUB CATEGORIES */
-.sub-area{
- display:none;
- padding:8px 16px 12px;
-}
-
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.3rem;font-weight:800;letter-spacing:-.5px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.logo span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.search-wrap{flex:1;min-width:180px;position:relative}
+#search{width:100%;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);outline:none;font-size:.95rem}
+#search:focus{border-color:var(--accent)}
+.profile{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.2s}
+.profile:hover{border-color:var(--accent)}
+.profile.owner-active{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.25)}
+main{flex:1;max-width:1360px;width:100%;margin:0 auto;padding:18px 20px 40px}
+.main-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+.main-tabs::-webkit-scrollbar{display:none}
+.main-tabs button{padding:9px 18px;border-radius:999px;background:var(--surface);color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap;border:1px solid var(--border);transition:.2s}
+.main-tabs button:hover{color:var(--text)}
+.main-tabs button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.sub-area{display:none;margin-bottom:16px}
 .sub-area.show{display:block}
-
-.sub-title{
- font-size:11.5px;
- color:#888;
- margin-bottom:8px;
-}
-
-.sub-tabs{
- display:flex;
- gap:8px;
- overflow-x:auto;
- scrollbar-width:none;
-}
-
-.sub-tabs button{
- flex-shrink:0;
- border:1px solid #eee;
- background:#f5f5f5;
- padding:7px 14px;
- border-radius:20px;
- font-size:12px;
- cursor:pointer;
-}
-
-.sub-tabs button.active{
- background:#e60023;
- color:white;
- border-color:#e60023;
-}
-
-/* HEADING ROW WITH UNIQUE FOLLOW BUTTON */
-.heading-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
- padding:16px 18px 14px;
-}
-
-.heading{
- font-size:18px;
- font-weight:bold;
-}
-
-/* UNIQUE INSTAGRAM BUTTON */
-.ig-pill{
- display:inline-flex;
- align-items:center;
- gap:7px;
- text-decoration:none;
- background:#fff;
- color:#111;
- padding:5px 13px 5px 6px;
- border-radius:999px;
- border:1.5px solid #e5e5e5;
- font-size:12px;
- font-weight:700;
- box-shadow:0 2px 8px rgba(0,0,0,0.05);
- transition:transform .15s, border-color .2s, box-shadow .2s;
-}
-
-.ig-pill:hover{
- border-color:#dc2743;
- box-shadow:0 4px 12px rgba(220,39,67,0.16);
-}
-
-.ig-pill:active{transform:scale(.95)}
-
-.ig-badge-icon{
- width:24px;
- height:24px;
- border-radius:50%;
- background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
- color:#fff;
- display:grid;
- place-items:center;
- flex-shrink:0;
-}
-
-.ig-badge-icon svg{
- width:13px;
- height:13px;
- fill:currentColor;
-}
-
-/* PINTEREST MASONRY */
-.gallery{
- columns:5;
- column-gap:14px;
- padding:0 16px 30px;
-}
-
-.pin{
- break-inside:avoid;
- margin-bottom:16px;
- cursor:pointer;
- position:relative;
-}
-
-.pin img{
- display:block;
- width:100%;
- height:auto;
- border-radius:16px;
-}
-
-.pin-del{
- position:absolute;
- top:8px;
- right:8px;
- background:rgba(230,0,35,0.92);
- color:#fff;
- border:0;
- padding:4px 9px;
- border-radius:999px;
- font-size:10px;
- font-weight:bold;
- cursor:pointer;
- z-index:2;
-}
-
-.pin-info{padding:8px 3px 3px}
-
-.pin-title{
- font-size:13.5px;
- font-weight:bold;
- margin-bottom:5px;
-}
-
-.pin-prompt{
- font-size:12px;
- line-height:1.45;
- color:#444;
- display:-webkit-box;
- -webkit-line-clamp:3;
- -webkit-box-orient:vertical;
- overflow:hidden;
-}
-
-.pin-bottom{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:5px;
- margin-top:10px;
-}
-
-.pin-bottom small{
- color:#888;
- font-size:11px;
-}
-
-.copy-btn{
- border:0;
- background:#e60023;
- color:#fff;
- border-radius:20px;
- padding:7px 13px;
- font-weight:bold;
- font-size:11.5px;
- cursor:pointer;
-}
-
-.copy-btn:active{transform:scale(.94)}
-.copy-btn.copied,
-.detail-copy.copied{background:#10b981}
-
-/* IN-FEED NATIVE VIDEO AD CARD */
-.ad-pin{
- break-inside:avoid;
- margin-bottom:16px;
- border-radius:16px;
- overflow:hidden;
- background:#f8f8f8;
- border:1px solid #ececec;
-}
-
-.ad-media{
- position:relative;
- width:100%;
- background:#111;
-}
-
-.ad-media video,
-.ad-media img{
- width:100%;
- display:block;
- border-radius:16px 16px 0 0;
-}
-
-.ad-badge{
- position:absolute;
- top:8px;
- left:8px;
- background:rgba(0,0,0,0.7);
- color:#fff;
- font-size:9.5px;
- font-weight:700;
- padding:3px 8px;
- border-radius:999px;
-}
-
-.ad-info{padding:10px}
-
-.ad-info h4{
- font-size:12.5px;
- margin-bottom:4px;
- color:#111;
-}
-
-.ad-info p{
- font-size:11px;
- color:#666;
- margin-bottom:9px;
- line-height:1.35;
-}
-
-.ad-cta{
- display:block;
- text-align:center;
- text-decoration:none;
- background:#222;
- color:#fff;
- padding:7px 10px;
- border-radius:20px;
- font-size:11px;
- font-weight:bold;
-}
-
-.empty{
- display:none;
- text-align:center;
- padding:50px 10px;
- color:#777;
- font-size:14px;
-}
-
-/* IMAGE DETAIL */
-.detail{
- display:none;
- position:fixed;
- inset:0;
- z-index:30;
- background:white;
- overflow-y:auto;
-}
-
+.sub-title{font-size:.82rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sub-tabs button{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.84rem;transition:.2s}
+.sub-tabs button:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.sub-tabs button.active{background:var(--text);color:var(--bg);font-weight:700}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+#heading{font-size:1.35rem;font-weight:700}
+.ig-pill{padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.gallery{columns:5 230px;column-gap:16px}
+.pin{break-inside:avoid;margin-bottom:16px;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);position:relative;cursor:pointer;transition:transform .2s,border-color .2s}
+.pin:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.pin img{width:100%;display:block;object-fit:cover;background:var(--surface)}
+.pin-del{position:absolute;top:10px;right:10px;background:rgba(220,38,38,.92);color:#fff;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700;z-index:5}
+.pin-info{padding:12px}
+.pin-title{font-weight:700;font-size:.95rem;margin-bottom:5px}
+.pin-prompt{font-size:.82rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;margin-bottom:10px}
+.pin-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pin-bottom small{font-size:.75rem;color:var(--muted);background:var(--surface);padding:4px 9px;border-radius:999px}
+.copy-btn{padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;transition:.2s}
+.copy-btn.copied{background:#10b981}
+.empty{display:none;text-align:center;padding:60px 20px;color:var(--muted)}
+.empty.show{display:block}
+.detail{display:none}
 .detail.show{display:block}
-
-.detail-header{
- position:sticky;
- top:0;
- background:white;
- border-bottom:1px solid #eee;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:11px 16px;
- z-index:2;
-}
-
-.back-btn,.share-btn{
- border:0;
- background:#eee;
- padding:9px 14px;
- border-radius:20px;
- font-size:12.5px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.detail-main{
- max-width:960px;
- margin:20px auto;
- padding:12px 16px;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:24px;
- align-items:start;
-}
-
-.detail-img{
- width:100%;
- max-height:700px;
- object-fit:contain;
- border-radius:16px;
- background:#f5f5f5;
-}
-
-.detail-info{padding:10px 4px}
-
-.detail-info h2{
- font-size:20px;
- margin-bottom:12px;
-}
-
-.detail-info p{
- color:#444;
- line-height:1.65;
- margin-bottom:16px;
- font-size:13.5px;
-}
-
-.detail-actions{
- display:flex;
- flex-wrap:wrap;
- align-items:center;
- gap:10px;
-}
-
-.detail-copy{
- background:#e60023;
- color:white;
- border:0;
- padding:10px 19px;
- border-radius:25px;
- font-size:13px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.related-heading{
- text-align:center;
- margin:20px 0 14px;
- font-size:18px;
-}
-
-.related{
- columns:5;
- column-gap:14px;
- padding:0 16px 30px;
-}
-
-footer{
- text-align:center;
- padding:28px 15px;
- border-top:1px solid #eee;
- color:#888;
- font-size:12px;
-}
-
-footer h3{
- margin-bottom:6px;
- font-size:15px;
- color:#333;
-}
-
-.footer-ig-wrap{
- margin:14px 0 6px;
-}
-
-.footer-links a{
- display:inline-block;
- color:#555;
- text-decoration:none;
- margin:10px 8px;
- font-size:12px;
- font-weight:bold;
-}
-
-/* MODALS (INFO + OWNER PANEL) */
-.modal-bg{
- position:fixed;
- inset:0;
- z-index:50;
- background:rgba(0,0,0,0.65);
- display:none;
- align-items:center;
- justify-content:center;
- padding:14px;
-}
-
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.back-btn,.share-btn{padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:.9rem}
+.back-btn:hover,.share-btn:hover{border-color:var(--accent)}
+.detail-card{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:24px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:28px}
+@media(max-width:780px){.detail-card{grid-template-columns:1fr}}
+#detailImg{width:100%;border-radius:14px;max-height:560px;object-fit:cover;background:var(--surface)}
+.detail-body{display:flex;flex-direction:column;gap:14px}
+#detailTitle{font-size:1.5rem;font-weight:800}
+#detailPrompt{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;line-height:1.55;color:#e5e7eb;font-size:.95rem;white-space:pre-wrap}
+.detail-copy{align-self:flex-start;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:.95rem}
+.detail-copy.copied{background:#10b981}
+.related-title{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+#related{columns:4 210px;column-gap:16px}
+footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:.85rem;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--text);text-decoration:underline}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .modal-bg.show{display:flex}
-
-.modal-box{
- background:#fff;
- border-radius:18px;
- max-width:430px;
- width:100%;
- padding:18px;
- position:relative;
- max-height:90vh;
- overflow-y:auto;
-}
-
-.modal-box h3{margin-bottom:10px;font-size:16px}
-.modal-box p{font-size:13px;color:#555;line-height:1.5}
-
-.modal-close{
- position:absolute;
- top:10px;
- right:14px;
- border:0;
- background:none;
- font-size:21px;
- cursor:pointer;
-}
-
-.owner-form{
- display:flex;
- flex-direction:column;
- gap:9px;
- margin-top:8px;
-}
-
-.owner-form input,
-.owner-form select,
-.owner-form textarea{
- width:100%;
- padding:9px 12px;
- border:1px solid #ddd;
- border-radius:10px;
- font-size:13px;
- outline:none;
-}
-
-.owner-form textarea{
- min-height:75px;
- resize:vertical;
-}
-
-.btn-primary{
- border:0;
- background:#e60023;
- color:#fff;
- padding:10px;
- border-radius:22px;
- font-weight:bold;
- font-size:13px;
- cursor:pointer;
-}
-
-.btn-dark{
- border:0;
- background:#222;
- color:#fff;
- padding:9px;
- border-radius:22px;
- font-weight:bold;
- font-size:12px;
- cursor:pointer;
-}
-
-.btn-row{
- display:flex;
- gap:8px;
- margin-top:4px;
-}
-
-.btn-row button{flex:1}
-
-.err-msg{
- color:#e60023;
- font-size:11.5px;
- font-weight:bold;
- display:none;
-}
-
-@media(max-width:1000px){
- .gallery{columns:4}
- .related{columns:4}
-}
-
-@media(max-width:700px){
- header{gap:10px;padding:10px 12px}
- .logo{font-size:19px}
- .search{height:40px;padding:0 12px}
- .search input{font-size:13px}
- .profile{width:38px;height:38px;min-width:38px;font-size:16px}
- .main-tabs{padding:12px 12px 8px;gap:8px}
- .main-tabs button{padding:9px 15px;font-size:12.5px}
- .sub-area{padding:6px 12px 10px}
- .sub-tabs button{padding:6px 12px;font-size:11.5px}
- .heading-row{padding:14px 14px 12px}
- .heading{font-size:16px}
- .ig-pill{font-size:11.5px;padding:4px 11px 4px 5px}
- .ig-badge-icon{width:22px;height:22px}
- .gallery{columns:2;column-gap:11px;padding:0 12px 24px}
- .related{columns:2;column-gap:11px;padding:0 12px 24px}
- .pin,.ad-pin{margin-bottom:13px}
- .pin-title{font-size:13px}
- .pin-prompt{font-size:11.5px}
- .pin-bottom{margin-top:8px}
- .copy-btn{padding:6px 11px;font-size:11px}
- .detail-main{grid-template-columns:1fr;margin:8px auto;gap:8px}
- .detail-info{padding:8px 2px}
- .detail-info h2{font-size:18px}
- .detail-info p{font-size:13px}
-}
-
-@media(max-width:390px){
- .logo{font-size:17px}
- .profile{width:34px;height:34px;min-width:34px;font-size:15px}
- .search{height:38px}
- .search input{font-size:12px}
- .gallery{column-gap:10px;padding:0 10px 20px}
- .copy-btn{padding:6px 10px;font-size:10.5px}
-}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:480px;width:100%;padding:24px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700}
+.modal h3{margin-bottom:12px;font-size:1.25rem}
+.modal p{color:var(--muted);line-height:1.6}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:.82rem;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.btn-primary{width:100%;padding:11px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;margin-top:6px}
+.btn-secondary{width:100%;padding:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:600;margin-top:8px}
+.err-msg{color:#f87171;font-size:.84rem;margin-top:6px;display:none}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo" onclick="resetHome()">MS <span>AI Zone</span></div>
-
- <div class="search">
-  <span>⌕</span>
-  <input id="search" placeholder="Search ideas, images & prompts...">
- </div>
-
- <div class="profile" id="profileBtn" onclick="openOwnerModal()" title="Owner Access">M</div>
+  <div class="logo" onclick="resetHome()">MS <span>AI Zone</span></div>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Search AI prompts, styles, boys, girls, anime..."></div>
+  <button id="profileBtn" class="profile" onclick="openOwnerModal()" title="Owner Panel">&#128100;</button>
 </header>
 
-<!-- MAIN CATEGORY -->
-<div class="main-tabs" id="mainTabs">
- <button class="active" data-gender="All">Explore</button>
- <button data-gender="Girls">For Girls</button>
- <button data-gender="Boys">For Boys</button>
- <button data-gender="All" data-category="Portrait">Portrait</button>
- <button data-gender="All" data-category="Anime">Anime</button>
- <button data-gender="All" data-category="Nature">Nature</button>
- <button data-gender="All" data-category="Cinematic">Cinematic</button>
-</div>
+<main>
+  <div id="homeView">
+    <div id="mainTabs" class="main-tabs">
+      <button class="active" data-gender="All">All</button>
+      <button data-gender="Girls">Girls</button>
+      <button data-gender="Boys">Boys</button>
+      <button data-gender="All" data-category="Portrait">Portrait</button>
+      <button data-gender="All" data-category="Anime">Anime</button>
+      <button data-gender="All" data-category="Cinematic">Cinematic</button>
+      <button data-gender="All" data-category="Nature">Nature</button>
+    </div>
 
-<!-- DYNAMIC SUBCATEGORY -->
-<div class="sub-area" id="subArea">
- <div class="sub-title" id="subTitle">Choose a category</div>
- <div class="sub-tabs" id="subTabs"></div>
-</div>
+    <div id="subArea" class="sub-area">
+      <div id="subTitle" class="sub-title">Styles</div>
+      <div id="subTabs" class="sub-tabs"></div>
+    </div>
 
-<!-- HEADING + UNIQUE FOLLOW OUR SITE BUTTON -->
-<div class="heading-row">
- <div class="heading" id="heading">Discover your next idea ✨</div>
+    <div class="top-row">
+      <h1 id="heading">Discover your next idea &#10024;</h1>
+      <a class="ig-pill" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+    </div>
 
- <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?cnvx=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener">
-  <span class="ig-badge-icon">
-   <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-  </span>
-  <span>Follow our site</span>
- </a>
-</div>
-
-<!-- IMAGE GRID -->
-<div class="gallery" id="gallery"></div>
-
-<div class="empty" id="empty">
- <h3>No images found!</h3>
- <p style="margin-top:4px;font-size:12.5px">Try another keyword or category.</p>
-</div>
-
-<!-- DETAIL PAGE -->
-<div class="detail" id="detail">
- <div class="detail-header">
-  <button class="back-btn" onclick="goBack()">← Back</button>
-  <div class="logo" onclick="goBack()">MS <span>AI Zone</span></div>
-  <button class="share-btn" onclick="sharePin()">↗ Share</button>
- </div>
-
- <div class="detail-main">
-  <img class="detail-img" id="detailImg">
-
-  <div class="detail-info">
-   <h2 id="detailTitle"></h2>
-   <p id="detailPrompt"></p>
-
-   <div class="detail-actions">
-    <button class="detail-copy" id="detailCopy">Copy Prompt</button>
-
-    <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?cnvx=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener">
-     <span class="ig-badge-icon">
-      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-     </span>
-     <span>Follow our site</span>
-    </a>
-   </div>
-
-   <p style="margin-top:18px;color:#888;font-size:12px">
-    ✨ Create your own AI artwork using this prompt.
-   </p>
+    <div id="gallery" class="gallery"></div>
+    <div id="empty" class="empty"><h3>No prompts found</h3><p>Try another keyword or switch category.</p></div>
   </div>
- </div>
 
- <h2 class="related-heading">More like this ✨</h2>
- <div class="related" id="related"></div>
-</div>
+  <div id="detail" class="detail">
+    <div class="detail-top">
+      <button class="back-btn" onclick="goBack()">&larr; Back</button>
+      <div class="logo" onclick="goBack()">MS <span>AI Zone</span></div>
+      <button class="share-btn" onclick="sharePin()">Share</button>
+    </div>
+    <div class="detail-card">
+      <img id="detailImg" src="" alt="AI Prompt Preview">
+      <div class="detail-body">
+        <h2 id="detailTitle"></h2>
+        <div id="detailPrompt"></div>
+        <button id="detailCopy" class="detail-copy">Copy Prompt</button>
+      </div>
+    </div>
+    <h3 class="related-title">More like this</h3>
+    <div id="related"></div>
+  </div>
+</main>
 
 <footer>
- <h3>MS AI Zone</h3>
- <p>Discover • Create • Inspire</p>
-
- <div class="footer-ig-wrap">
-  <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?cnvx=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener">
-   <span class="ig-badge-icon">
-    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-   </span>
-   <span>Follow our site</span>
-  </a>
- </div>
-
- <div class="footer-links">
-  <a href="#" onclick="openInfo('about');return false;">About Us</a>
-  <a href="#" onclick="openInfo('privacy');return false;">Privacy Policy</a>
+  <span>&copy; 2026 MS AI Zone</span>
+  <a href="#" onclick="openInfo('about');return false;">About</a>
+  <a href="#" onclick="openInfo('privacy');return false;">Privacy</a>
   <a href="#" onclick="openInfo('contact');return false;">Contact</a>
- </div>
- <p>© 2026 MS AI Zone</p>
 </footer>
 
-<!-- INFO MODAL -->
-<div class="modal-bg" id="infoModal" onclick="if(event.target===this)closeInfo()">
- <div class="modal-box">
-  <button class="modal-close" onclick="closeInfo()">&times;</button>
-  <h3 id="infoTitle"></h3>
-  <p id="infoText"></p>
- </div>
+<div id="infoModal" class="modal-bg" onclick="if(event.target===this)closeInfo()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeInfo()">&times;</button>
+    <h3 id="infoTitle"></h3>
+    <p id="infoText"></p>
+  </div>
 </div>
 
-<!-- OWNER ACCESS MODAL -->
-<div class="modal-bg" id="ownerModal" onclick="if(event.target===this)closeOwnerModal()">
- <div class="modal-box">
-  <button class="modal-close" onclick="closeOwnerModal()">&times;</button>
-
-  <div id="ownerLoginView">
-   <h3>🔐 Owner Access</h3>
-   <p style="margin-bottom:8px">Enter owner password to manage MS AI Zone from any phone.</p>
-   <div class="owner-form">
-    <input type="password" id="ownerPassInput" placeholder="Enter Password">
-    <span class="err-msg" id="passError">Wrong password! Try again.</span>
-    <button class="btn-primary" onclick="checkOwnerLogin()">Login as Owner</button>
-   </div>
-  </div>
-
-  <div id="ownerPanelView" style="display:none">
-   <h3>👑 Owner Panel</h3>
-   <p style="font-size:11.5px;margin-bottom:6px">Add a new image & ChatGPT prompt:</p>
-   <div class="owner-form">
-    <input type="text" id="newTitle" placeholder="Title (e.g. Attitude Boy Look)">
-    <select id="newGender">
-     <option value="Boys">For Boys</option>
-     <option value="Girls">For Girls</option>
-     <option value="All">All (Nature / General)</option>
-    </select>
-    <select id="newCat">
-     <option value="Portrait">Portrait</option>
-     <option value="Anime">Anime</option>
-     <option value="Cinematic">Cinematic</option>
-     <option value="Nature">Nature</option>
-    </select>
-    <select id="newSub">
-     <option value="Hot🥵">Hot🥵</option>
-     <option value="Instagram DP">Instagram DP</option>
-     <option value="Traditional">Traditional</option>
-     <option value="Western">Western</option>
-     <option value="Attitude">Attitude (Boys)</option>
-     <option value="Gym">Gym (Boys)</option>
-     <option value="Anime Boy">Anime Boy</option>
-     <option value="Cute">Cute (Girls)</option>
-     <option value="Anime Girl">Anime Girl</option>
-     <option value="Royal">Royal</option>
-     <option value="Cinematic">Cinematic</option>
-     <option value="Nature">Nature</option>
-    </select>
-    <input type="text" id="newImg" placeholder="Image URL (https://...)">
-    <textarea id="newPrompt" placeholder="Write ChatGPT Image Prompt here..."></textarea>
-    <button class="btn-primary" onclick="addNewPost()">+ Add Post</button>
-    <div class="btn-row">
-     <button class="btn-dark" id="exportBtn" onclick="exportData()">Copy Updated Code</button>
-     <button class="btn-dark" style="background:#777" onclick="logoutOwner()">Logout</button>
+<div id="ownerModal" class="modal-bg" onclick="if(event.target===this)closeOwnerModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOwnerModal()">&times;</button>
+    <div id="ownerLoginView">
+      <h3>Owner Login</h3>
+      <div class="field">
+        <label for="ownerPassInput">Passcode</label>
+        <input id="ownerPassInput" type="password" placeholder="Enter owner passcode">
+      </div>
+      <div id="passError" class="err-msg">Incorrect passcode. Please try again.</div>
+      <button class="btn-primary" onclick="checkOwnerLogin()">Unlock Panel</button>
     </div>
-   </div>
+    <div id="ownerPanelView" style="display:none">
+      <h3>Add New Prompt</h3>
+      <div class="field"><label for="newTitle">Title</label><input id="newTitle" type="text" placeholder="e.g. Neon Cyberpunk Girl"></div>
+      <div class="field"><label for="newGender">Gender</label><select id="newGender"><option>Girls</option><option>Boys</option><option>All</option></select></div>
+      <div class="field"><label for="newCat">Category</label><select id="newCat"><option>Portrait</option><option>Anime</option><option>Cinematic</option><option>Nature</option></select></div>
+      <div class="field"><label for="newSub">Sub-style</label><select id="newSub"><option>Instagram DP</option><option>Hot&#129397;</option><option>Traditional</option><option>Western</option><option>Attitude</option><option>Gym</option><option>Anime Boy</option><option>Cute</option><option>Anime Girl</option><option>Royal</option><option>Cinematic</option><option>Nature</option></select></div>
+      <div class="field"><label for="newImg">Image URL</label><input id="newImg" type="url" placeholder="https://..."></div>
+      <div class="field"><label for="newPrompt">Prompt</label><textarea id="newPrompt" placeholder="Describe the AI prompt..."></textarea></div>
+      <button class="btn-primary" onclick="addNewPost()">Publish Post</button>
+      <button id="exportBtn" class="btn-secondary" onclick="exportData()">Export JSON</button>
+      <button class="btn-secondary" onclick="logoutOwner()">Logout</button>
+    </div>
   </div>
- </div>
 </div>
 
 <script>
 const OWNER_PASS = "sagorremix";
+const STORAGE_KEY = "ms_ai_zone_images_v1";
+const OWNER_KEY = "ms_ai_zone_owner";
 
 /* IMAGE DATABASE */
-const defaultImages=[
- {
-  id:"girl-001",
-  gender:"Girls",
-  category:"Portrait",
-  sub:"Instagram DP",
-  title:"Dreamy Girl Portrait",
-  image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700",
-  prompt:"Ultra realistic beautiful female portrait, natural skin texture, soft sunlight, cinematic photography, 85mm lens, professional color grading, highly detailed."
- },
- {
-  id:"girl-hot-01",
-  gender:"Girls",
-  category:"Portrait",
-  sub:"Hot🥵",
-  title:"Glamour Red Light Editorial",
-  image:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700",
-  prompt:"High-fashion studio portrait of a confident woman in stylish evening wear, dramatic crimson and warm golden rim lighting, glossy editorial photography, 85mm f/1.4 lens, ultra detailed."
- },
- {
-  id:"boy-hot-01",
-  gender:"Boys",
-  category:"Portrait",
-  sub:"Hot🥵",
-  title:"Bold Noir Studio Look",
-  image:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700",
-  prompt:"Dramatic high-contrast 
+const defaultImages = [
+  {
+    id:"girl-001",
+    gender:"Girls",
+    category:"Portrait",
+    sub:"Instagram DP",
+    title:"Dreamy Girl Portrait",
+    image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700",
+    prompt:"Ultra realistic beautiful female portrait, natural skin texture, soft sunlight, cinematic photography, 85mm lens, professional color grading, highly detailed."
+  },
+  {
+    id:"girl-hot-01",
+    gender:"Girls",
+    category:"Portrait",
+    sub:"Hot\uD83E\uDD75",
+    title:"Glamour Red Light Editorial",
+    image:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700",
+    prompt:"High-fashion studio portrait of a confident woman in stylish evening wear, dramatic crimson and warm golden rim lighting, glossy editorial photography, 85mm f/1.4 lens, ultra detailed."
+  },
+  {
+    id:"boy-hot-01",
+    gender:"Boys",
+    category:"Portrait",
+    sub:"Hot\uD83E\uDD75",
+    title:"Bold Noir Studio Look",
+    image:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700",
+    prompt:"Dramatic high-contrast black and white studio portrait of a stylish young man, sharp jawline, moody rim lighting, 85mm lens, editorial fashion photography, ultra sharp."
+  },
+  {
+    id:"girl-trad-01",
+    gender:"Girls",
+    category:"Portrait",
+    sub:"Traditional",
+    title:"Royal Saree Golden Hour",
+    image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700",
+    prompt:"Graceful Indian woman in an embroidered silk saree and traditional jewelry, warm golden hour sunlight, palace courtyard background, shallow depth of field, 85mm portrait photography."
+  },
+  {
+    id:"girl-west-01",
+    gender:"Girls",
+    category:"Portrait",
+    sub:"Western",
+    title:"Urban Street Chic",
+    image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700",
+    prompt:"Fashionable young woman in a tailored blazer and sunglasses on a European city street, natural daylight, candid editorial street style, 50mm lens, crisp focus."
+  },
+  {
+    id:"boy-att-01",
+    gender:"Boys",
+    category:"Portrait",
+    sub:"Attitude",
+    title:"Neon Street Attitude",
+    image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700",
+    prompt:"Cool young man in a black leather jacket under rain-slicked neon city lights, confident expression, cyberpunk teal and magenta reflections, 35mm cinematic portrait."
+  },
+  {
+    id:"boy-gym-01",
+    gender:"Boys",
+    category:"Portrait",
+    sub:"Gym",
+    title:"Aesthetic Fitness Motivation",
+    image:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700",
+    prompt:"Athletic man in a dark modern gym, dramatic overhead spotlighting highlighting muscle definition, sweat sheen, gritty cinematic sports photography, 50mm f/1.8."
+  },
+  {
+    id:"boy-dp-01",
+    gender:"Boys",
+    category:"Portrait",
+    sub:"Instagram DP",
+    title:"Clean Aesthetic Boy DP",
+    image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700",
+    prompt:"Clean modern portrait of a smiling young man wearing a minimal casual shirt, soft window light, blurred indoor background, natural skin tones, 85mm f/1.4."
+  },
+  {
+    id:"anime-girl-01",
+    gender:"Girls",
+    category:"Anime",
+    sub:"Anime Girl",
+    title:"Sakura Sunset Anime Girl",
+    image:"https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700",
+    prompt:"Masterpiece anime illustration of a girl standing under blooming cherry blossoms at sunset, glowing golden petals, expressive eyes, Makoto Shinkai inspired lighting, 8k digital art."
+  },
+  {
+    id:"anime-boy-01",
+    gender:"Boys",
+    category:"Anime",
+    sub:"Anime Boy",
+    title:"Cyber Samurai Anime Boy",
+    image:"https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=700",
+    prompt:"Dynamic anime art of a futuristic samurai boy with glowing katana in a neon-lit Tokyo alley, floating embers, dramatic cel shading, ufotable quality, ultra detailed."
+  },
+  {
+    id:"cine-01",
+    gender:"All",
+    category:"Cinematic",
+    sub:"Cinematic",
+    title:"Blade Runner Rainy Night",
+    image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",
+    prompt:"Widescreen anamorphic cinematic shot of a lone figure with an umbrella in a misty neon-drenched street at midnight, volumetric fog, wet asphalt reflections, 35mm film grain."
+  },
+  {
+    id:"nature-01",
+    gender:"All",
+    category:"Nature",
+    sub:"Nature",
+    title:"Emerald Alpine Dawn",
+    image:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700",
+    prompt:"Breathtaking landscape photograph of snow-capped alpine peaks reflected in a crystal-clear turquoise lake at sunrise, low-lying mist, golden sunbeams, National Geographic style, 8k."
+  }
+];
+
+let images = [];
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  images = saved ? JSON.parse(saved) : [...defaultImages];
+} catch(e) {
+  images = [...defaultImages];
+}
+
+let isOwner = false;
+try {
+  isOwner = localStorage.getItem(OWNER_KEY) === "1";
+} catch(e) {}
+
+let currentGender = "All";
+let currentCategory = "";
+let currentSub = "";
+let searchQuery = "";
+let currentPinId = null;
+
+const subMap = {
+  All: ["Instagram DP","Hot\uD83E\uDD75","Traditional","Western","Attitude","Gym","Anime Girl","Anime Boy","Cinematic","Nature"],
+  Girls: ["Instagram DP","Hot\uD83E\uDD75","Traditional","Western","Cute","Anime Girl","Royal"],
+  Boys: ["Instagram DP","Hot\uD83E\uDD75","Attitude","Gym","Anime Boy","Royal","Cinematic"]
+};
+
+const infoContent = {
+  about: {
+    title: "About MS AI Zone",
+    text: "MS AI Zone is a curated gallery of ready-to-use AI image generation prompts for portraits, anime, cinematic scenes, and nature photography. Click any card to inspect or copy its prompt."
+  },
+  privacy: {
+    title: "Privacy Policy",
+    text: "MS AI Zone runs locally in your browser. Custom posts added via the Owner Panel are stored only in your browser's localStorage and are never uploaded to any external server."
+  },
+  contact: {
+    title: "Contact",
+    text: "Have prompt requests or feedback? Reach out via Instagram or GitHub (@sagorremix999-netizen)."
+  }
+};
+
+function saveImages() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(images)); } catch(e) {}
+}
+
+function updateProfileUI() {
+  const btn = document.getElementById("profileBtn");
+  if (isOwner) btn.classList.add("owner-active");
+  else btn.classList.remove("owner-active");
+}
+
+function renderSubTabs() {
+  const subArea = document.getElementById("subArea");
+  const subTabs = document.getElementById("subTabs");
+  const subTitle = document.getElementById("subTitle");
+  if (currentCategory) {
+    subArea.classList.remove("show");
+    subTabs.innerHTML = "";
+    return;
+  }
+  const list = subMap[currentGender] || subMap.All;
+  subArea.classList.add("show");
+  subTitle.textContent = currentGender === "All" ? "Popular Styles" : currentGender + " Styles";
+  subTabs.innerHTML = "";
+  const allBtn = document.createElement("button");
+  allBtn.textContent = "All";
+  if (!currentSub) allBtn.classList.add("active");
+  allBtn.onclick = () => { currentSub = ""; renderSubTabs(); renderGallery(); };
+  subTabs.appendChild(allBtn);
+
+  list.forEach(s => {
+    const b = document.createElement("button");
+    b.textContent = s;
+    if (currentSub === s) b.classList.add("active");
+    b.onclick = () => { currentSub = s; renderSubTabs(); renderGallery(); };
+    subTabs.appendChild(b);
+  });
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove("copied");
+    }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta);
+  if (cb) cb();
+}
+
+function createPinElement(item) {
+  const card = document.createElement("div");
+  card.className = "pin";
+  card.onclick = () => openDetail(item.id);
+
+  const img = document.createElement("img");
+  img.src = item.image;
+  img.alt = item.title;
+  img.loading = "lazy";
+  img.onerror = () => { img.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=700"; };
+  card.appendChild(img);
+
+  if (isOwner) {
+    const del = document.createElement("button");
+    del.className = "pin-del";
+    del.textContent = "Delete";
+    del.onclick = (e) => {
+      e.stopPropagation();
+      images = images.filter(x => x.id !== item.id);
+      saveImages();
+      renderGallery();
+    };
+    card.appendChild(del);
+  }
+
+  const info = document.createElement("div");
+  info.className = "pin-info";
+
+  const title = document.createElement("div");
+  title.className = "pin-title";
+  title.textContent = item.title;
+
+  const prompt = document.createElement("div");
+  prompt.className = "pin-prompt";
+  prompt.textContent = item.prompt;
+
+  const bottom = document.createElement("div");
+  bottom.className = "pin-bottom";
+
+  const tag = document.createElement("small");
+  tag.textContent = item.sub || item.category;
+
+  const copyBtn = document.createElement("button");
+  copyBtn.className = "copy-btn";
+  copyBtn.textContent = "Copy";
+  copyBtn.onclick = (e) => {
+    e.stopPropagation();
+    copyText(item.prompt, copyBtn);
+  };
+
+  bottom.appendChild(tag);
+  bottom.appendChild(copyBtn);
+  info.appendChild(title);
+  info.appendChild(prompt);
+  info.appendChild(bottom);
+  card.appendChild(info);
+  return card;
+}
+
+function getFilteredImages() {
+  return images.filter(item => {
+    if (currentGender !== "All" && item.gender !== currentGender && item.gender !== "All") return false;
+    if (currentCategory && item.category !== currentCategory) return false;
+    if (currentSub && item.sub !== currentSub) return false;
+    if (searchQuery) {
+      const hay = (item.title + " " + item.prompt + " " + item.gender + " " + item.category + " " + item.sub).toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+}
+
+function updateHeading() {
+  const h = document.getElementById("heading");
+  if (searchQuery) h.textContent = 'Results for "' + searchQuery + '"';
+  else if (currentCategory) h.textContent = currentCategory + " Prompts";
+  else if (currentSub) h.textContent = currentSub + " Prompts";
+  else if (currentGender !== "All") h.textContent = currentGender + " AI Prompts";
+  else h.textContent = "Discover your next idea \u2728";
+}
+
+function renderGallery() {
+  updateHeading();
+  const gallery = document.getElementById("gallery");
+  const empty = document.getElementById("empty");
+  const list = getFilteredImages();
+  gallery.innerHTML = "";
+  if (list.length === 0) {
+    empty.classList.add("show");
+  } else {
+    empty.classList.remove("show");
+    list.forEach(item => gallery.appendChild(createPinElement(item)));
+  }
+}
+
+function openDetail(id) {
+  const item = images.find(x => x.id === id);
+  if (!item) return;
+  currentPinId = id;
+  document.getElementById("detailImg").src = item.image;
+  document.getElementById("detailTitle").textContent = item.title;
+  document.getElementById("detailPrompt").textContent = item.prompt;
+  const copyBtn = document.getElementById("detailCopy");
+  copyBtn.textContent = "Copy Prompt";
+  copyBtn.classList.remove("copied");
+  copyBtn.onclick = () => copyText(item.prompt, copyBtn);
+
+  const relatedEl = document.getElementById("related");
+  relatedEl.innerHTML = "";
+  const rel = images.filter(x => x.id !== id && (x.category === item.category || x.gender === item.gender)).slice(0, 6);
+  rel.forEach(r => relatedEl.appendChild(createPinElement(r)));
+
+  document.getElementById("homeView").style.display = "none";
+  document.getElementById("detail").classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goBack() {
+  document.getElementById("detail").classList.remove("show");
+  document.getElementById("homeView").style.display = "block";
+  currentPinId = null;
+}
+
+function sharePin() {
+  const url = window.location.origin + window.location.pathname + (currentPinId ? "?pin=" + encodeURIComponent(currentPinId) : "");
+  const btn = document.querySelector(".share-btn");
+  if (navigator.share) {
+    navigator.share({ title: document.getElementById("detailTitle").textContent, url }).catch(() => copyText(url, btn));
+  } else {
+    copyText(url, btn);
+  }
+}
+
+function resetHome() {
+  currentGender = "All";
+  currentCategory = "";
+  currentSub = "";
+  searchQuery = "";
+  document.getElementById("search").value = "";
+  document.querySelectorAll("#mainTabs button").forEach((b, i) => b.classList.toggle("active", i === 0));
+  goBack();
+  renderSubTabs();
+  renderGallery();
+}
+
+function openInfo(type) {
+  const data = infoContent[type] || infoContent.about;
+  document.getElementById("infoTitle").textContent = data.title;
+  document.getElementById("infoText").textContent = data.text;
+  document.getElementById("infoModal").classList.add("show");
+}
+
+function closeInfo() {
+  document.getElementById("infoModal").classList.remove("show");
+}
+
+function openOwnerModal() {
+  document.getElementById("passError").style.display = "none";
+  document.getElementById("ownerPassInput").value = "";
+  document.getElementById("ownerLoginView").style.display = isOwner ? "none" : "block";
+  document.getElementById("ownerPanelView").style.display = isOwner ? "block" : "none";
+  document.getElementById("ownerModal").classList.add("show");
+}
+
+function closeOwnerModal() {
+  document.getElementById("ownerModal").classList.remove("show");
+}
+
+function checkOwnerLogin() {
+  const val = document.getElementById("ownerPassInput").value.trim();
+  if (val === OWNER_PASS) {
+    isOwner = true;
+    try { localStorage.setItem(OWNER_KEY, "1"); } catch(e) {}
+    updateProfileUI();
+    document.getElementById("passError").style.display = "none";
+    document.getElementById("ownerLoginView").style.display = "none";
+    document.getElementById("ownerPanelView").style.display = "block";
+    renderGallery();
+  } else {
+    document.getElementById("passError").style.display = "block";
+  }
+}
+
+function logoutOwner() {
+  isOwner = false;
+  try { localStorage.removeItem(OWNER_KEY); } catch(e) {}
+  updateProfileUI();
+  closeOwnerModal();
+  renderGallery();
+}
+
+function addNewPost() {
+  const title = document.getElementById("newTitle").value.trim();
+  const gender = document.getElementById("newGender").value;
+  const category = document.getElementById("newCat").value;
+  const sub = document.getElementById("newSub").value;
+  const image = document.getElementById("newImg").value.trim();
+  const prompt = document.getElementById("newPrompt").value.trim();
+  if (!title || !image || !prompt) {
+    alert("Please fill in Title, Image URL, and Prompt.");
+    return;
+  }
+  const newItem = {
+    id: "custom-" + Date.now(),
+    gender,
+    category,
+    sub,
+    title,
+    image,
+    prompt
+  };
+  images.unshift(newItem);
+  saveImages();
+  document.getElementById("newTitle").value = "";
+  document.getElementById("newImg").value = "";
+  document.getElementById("newPrompt").value = "";
+  closeOwnerModal();
+  resetHome();
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(images, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ms-ai-zone-prompts.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+document.querySelectorAll("#mainTabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#mainTabs button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentGender = btn.dataset.gender || "All";
+    currentCategory = btn.dataset.category || "";
+    currentSub = "";
+    goBack();
+    renderSubTabs();
+    renderGallery();
+  });
+});
+
+document.getElementById("search").addEventListener("input", (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  if (document.getElementById("detail").classList.contains("show")) goBack();
+  renderGallery();
+});
+
+document.getElementById("ownerPassInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") checkOwnerLogin();
+});
+
+updateProfileUI();
+renderSubTabs();
+renderGallery();
+
+const urlParams = new URLSearchParams(window.location.search);
+const pinParam = urlParams.get("pin");
+if (pinParam) openDetail(pinParam);
+</script>
+</body>
+</html>
