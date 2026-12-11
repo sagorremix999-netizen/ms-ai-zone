@@ -2,663 +2,1643 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>MS AI Zone — AI Photo Prompts &amp; Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS AI Zone - AI Image Prompts</title>
+
 <style>
-:root{--bg:#0b0c10;--card:#151720;--surface:#1c1f2b;--text:#f3f4f6;--muted:#9ca3af;--accent:#ff2e63;--accent2:#7c3aed;--border:rgba(255,255,255,.08);--radius:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
-header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{font-size:1.3rem;font-weight:800;letter-spacing:-.5px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.logo span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.search-wrap{flex:1;min-width:180px;position:relative}
-#search{width:100%;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);outline:none;font-size:.95rem}
-#search:focus{border-color:var(--accent)}
-.profile{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.2s}
-.profile:hover{border-color:var(--accent)}
-.profile.owner-active{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.25)}
-main{flex:1;max-width:1360px;width:100%;margin:0 auto;padding:18px 20px 40px}
-.main-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
-.main-tabs::-webkit-scrollbar{display:none}
-.main-tabs button{padding:9px 18px;border-radius:999px;background:var(--surface);color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap;border:1px solid var(--border);transition:.2s}
-.main-tabs button:hover{color:var(--text)}
-.main-tabs button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-.sub-area{display:none;margin-bottom:16px}
-.sub-area.show{display:block}
-.sub-title{font-size:.82rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-.sub-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.sub-tabs button{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.84rem;transition:.2s}
-.sub-tabs button:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
-.sub-tabs button.active{background:var(--text);color:var(--bg);font-weight:700}
-.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
-#heading{font-size:1.35rem;font-weight:700}
-.ig-pill{padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.gallery{columns:5 230px;column-gap:16px}
-.pin{break-inside:avoid;margin-bottom:16px;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);position:relative;cursor:pointer;transition:transform .2s,border-color .2s}
-.pin:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
-.pin img{width:100%;display:block;object-fit:cover;background:var(--surface)}
-.pin-del{position:absolute;top:10px;right:10px;background:rgba(220,38,38,.92);color:#fff;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700;z-index:5}
-.pin-info{padding:12px}
-.pin-title{font-weight:700;font-size:.95rem;margin-bottom:5px}
-.pin-prompt{font-size:.82rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;margin-bottom:10px}
-.pin-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pin-bottom small{font-size:.75rem;color:var(--muted);background:var(--surface);padding:4px 9px;border-radius:999px}
-.copy-btn{padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;transition:.2s}
-.copy-btn.copied{background:#10b981}
-.empty{display:none;text-align:center;padding:60px 20px;color:var(--muted)}
-.empty.show{display:block}
-.detail{display:none}
+
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ background:#fff;
+ color:#222;
+ padding-bottom:68px;
+ -webkit-tap-highlight-color:transparent;
+}
+
+header{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px 14px;
+ position:sticky;
+ top:0;
+ background:#fff;
+ z-index:20;
+ border-bottom:1px solid #f0f0f0;
+}
+
+.logo{
+ font-size:18px;
+ font-weight:800;
+ white-space:nowrap;
+ letter-spacing:-0.4px;
+ cursor:pointer;
+ flex-shrink:0;
+}
+
+.logo span{color:#e60023}
+
+.search{
+ flex:1;
+ height:38px;
+ border-radius:999px;
+ background:#f1f1f1;
+ display:flex;
+ align-items:center;
+ padding:0 12px;
+ gap:7px;
+ min-width:0;
+}
+
+.search span{font-size:14px;color:#666;flex-shrink:0}
+
+.search input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:transparent;
+ font-size:13px;
+ color:#222;
+}
+
+.profile{
+ width:36px;
+ height:36px;
+ min-width:36px;
+ flex-shrink:0;
+ border-radius:50%;
+ border:0;
+ background:#18181b;
+ color:#fff;
+ display:grid;
+ place-items:center;
+ font-size:15px;
+ font-weight:800;
+ cursor:pointer;
+ user-select:none;
+ transition:transform .15s, background .2s;
+}
+
+.profile:active{transform:scale(.92)}
+.profile.owner-active{
+ background:#e60023;
+ box-shadow:0 0 0 3px rgba(230,0,35,0.22);
+}
+
+.owner-bar{
+ display:none;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ background:#18181b;
+ color:#fff;
+ padding:8px 14px;
+ font-size:11.5px;
+}
+
+.owner-bar.show{display:flex}
+.owner-bar-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.owner-bar button{
+ border:0;
+ padding:5px 11px;
+ border-radius:999px;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.ob-add{background:#e60023;color:#fff}
+.ob-logout{background:#444;color:#fff}
+
+.home-controls{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:12px 12px 10px;
+}
+
+.cat-group{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+
+.cat-group button{
+ border:0;
+ background:#efefef;
+ color:#222;
+ padding:8px 16px;
+ border-radius:999px;
+ font-size:12.5px;
+ font-weight:700;
+ cursor:pointer;
+ transition:background .2s, color .2s;
+}
+
+.cat-group button.active{
+ background:#18181b;
+ color:#fff;
+}
+
+.ig-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ text-decoration:none;
+ background:#fff;
+ color:#111;
+ padding:4px 11px 4px 5px;
+ border-radius:999px;
+ border:1.5px solid #e5e5e5;
+ font-size:11px;
+ font-weight:700;
+ box-shadow:0 2px 7px rgba(0,0,0,0.05);
+ transition:transform .15s, border-color .2s;
+}
+
+.ig-pill:hover{border-color:#dc2743}
+.ig-pill:active{transform:scale(.95)}
+
+.ig-badge-icon{
+ width:21px;
+ height:21px;
+ border-radius:50%;
+ background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+ color:#fff;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+}
+
+.ig-badge-icon svg{width:11px;height:11px;fill:currentColor}
+
+.masonry-grid{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ padding:2px 10px 20px;
+ width:100%;
+}
+
+.masonry-col{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.pin{
+ width:100%;
+ cursor:pointer;
+ position:relative;
+ border-radius:16px;
+ background:#fff;
+ transition:transform .15s, box-shadow .2s;
+}
+
+.pin.search-hit{
+ box-shadow:0 0 0 2.5px #e60023;
+ padding:3px;
+}
+
+.pin-img-wrap{
+ position:relative;
+ width:100%;
+ border-radius:15px;
+ overflow:hidden;
+ background:linear-gradient(90deg,#f0f0f0 25%,#e6e6e6 50%,#f0f0f0 75%);
+ background-size:200% 100%;
+ animation:shimmer 1.3s infinite;
+ min-height:140px;
+}
+
+.pin-img-wrap.loaded{
+ animation:none;
+ background:#f4f4f4;
+ min-height:auto;
+}
+
+@keyframes shimmer{
+ 0%{background-position:200% 0}
+ 100%{background-position:-200% 0}
+}
+
+.pin img{
+ display:block;
+ width:100%;
+ height:auto;
+ object-fit:cover;
+ opacity:0;
+ transition:opacity .25s ease;
+}
+
+.pin-img-wrap.loaded img{opacity:1}
+
+.card-badges{
+ position:absolute;
+ top:8px;
+ left:8px;
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+ z-index:2;
+}
+
+.badge-new{
+ background:#e60023;
+ color:#fff;
+ font-size:9px;
+ font-weight:800;
+ padding:3px 7px;
+ border-radius:999px;
+ letter-spacing:0.4px;
+ width:max-content;
+}
+
+.badge-trend{
+ background:rgba(24,24,27,0.88);
+ color:#fff;
+ font-size:9px;
+ font-weight:700;
+ padding:3px 7px;
+ border-radius:999px;
+ width:max-content;
+}
+
+.owner-card-btns{
+ position:absolute;
+ top:8px;
+ right:8px;
+ display:flex;
+ gap:4px;
+ z-index:3;
+}
+
+.pin-edit,.pin-del{
+ border:0;
+ color:#fff;
+ padding:4px 8px;
+ border-radius:999px;
+ font-size:9.5px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.pin-edit{background:rgba(17,24,39,0.9)}
+.pin-del{background:rgba(230,0,35,0.92)}
+
+.pin-foot{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:7px 4px 2px;
+}
+
+.pin-card-like{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ border:1px solid #ececec;
+ background:#fafafa;
+ color:#333;
+ padding:4px 10px;
+ border-radius:999px;
+ font-size:11.5px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.pin-card-like.liked{
+ background:#fff0f3;
+ border-color:#ffc2ce;
+ color:#e60023;
+}
+
+.pin-cat-tag{font-size:10px;color:#888;font-weight:600}
+
+.empty{
+ display:none;
+ text-align:center;
+ padding:48px 16px;
+ color:#777;
+}
+
+.empty h3{font-size:15px;color:#333;margin-bottom:4px}
+.empty p{font-size:12px}
+
+.detail{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:40;
+ background:#fff;
+ overflow-y:auto;
+ padding-bottom:74px;
+}
+
 .detail.show{display:block}
-.detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.back-btn,.share-btn{padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:.9rem}
-.back-btn:hover,.share-btn:hover{border-color:var(--accent)}
-.detail-card{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:24px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:28px}
-@media(max-width:780px){.detail-card{grid-template-columns:1fr}}
-#detailImg{width:100%;border-radius:14px;max-height:560px;object-fit:cover;background:var(--surface)}
-.detail-body{display:flex;flex-direction:column;gap:14px}
-#detailTitle{font-size:1.5rem;font-weight:800}
-#detailPrompt{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;line-height:1.55;color:#e5e7eb;font-size:.95rem;white-space:pre-wrap}
-.detail-copy{align-self:flex-start;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:.95rem}
-.detail-copy.copied{background:#10b981}
-.related-title{font-size:1.15rem;font-weight:700;margin-bottom:14px}
-#related{columns:4 210px;column-gap:16px}
-footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:.85rem;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-footer a:hover{color:var(--text);text-decoration:underline}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+
+.detail-header{
+ position:sticky;
+ top:0;
+ background:#fff;
+ border-bottom:1px solid #eee;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:10px 14px;
+ z-index:5;
+}
+
+.back-btn,.share-btn{
+ border:0;
+ background:#f1f1f1;
+ color:#222;
+ padding:7px 13px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.detail-main{
+ max-width:920px;
+ margin:12px auto;
+ padding:0 14px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ align-items:start;
+}
+
+.detail-img-box{
+ position:relative;
+ border-radius:16px;
+ overflow:hidden;
+ background:#f5f5f5;
+ cursor:zoom-in;
+}
+
+.detail-img{
+ width:100%;
+ max-height:620px;
+ object-fit:contain;
+ display:block;
+}
+
+.zoom-hint{
+ position:absolute;
+ bottom:8px;
+ right:8px;
+ background:rgba(0,0,0,0.62);
+ color:#fff;
+ font-size:10px;
+ font-weight:700;
+ padding:4px 8px;
+ border-radius:999px;
+}
+
+.detail-info h2{font-size:18px;margin-bottom:10px;color:#111}
+
+.action-list{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ margin-bottom:14px;
+}
+
+.action-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ background:#f8f8f8;
+ border:1px solid #ececec;
+ padding:9px 12px;
+ border-radius:13px;
+}
+
+.action-label{font-size:13px;font-weight:700;color:#222}
+
+.act-btn{
+ border:0;
+ padding:7px 14px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ transition:transform .12s;
+}
+
+.act-btn:active{transform:scale(.94)}
+.btn-like{background:#fff;border:1px solid #ddd;color:#222}
+.btn-like.liked{background:#e60023;border-color:#e60023;color:#fff}
+.btn-comment{background:#18181b;color:#fff}
+.btn-copy{background:#e60023;color:#fff}
+.btn-copy.copied{background:#10b981}
+
+.prompt-box{
+ background:#fafafa;
+ border:1px solid #ececec;
+ border-radius:12px;
+ padding:11px;
+ font-size:12.5px;
+ line-height:1.55;
+ color:#444;
+ margin-bottom:12px;
+}
+
+.detail-extra{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:12px;
+}
+
+.how-btn{
+ border:1px solid #ddd;
+ background:#fff;
+ color:#333;
+ padding:6px 12px;
+ border-radius:999px;
+ font-size:11.5px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.how-box{
+ display:none;
+ background:#fffbeb;
+ border:1px solid #fde68a;
+ color:#78350f;
+ padding:10px 12px;
+ border-radius:12px;
+ font-size:12px;
+ line-height:1.5;
+ margin-bottom:12px;
+}
+
+.how-box.show{display:block}
+
+.comment-section{
+ display:none;
+ background:#f9fafb;
+ border:1px solid #e5e7eb;
+ border-radius:14px;
+ padding:12px;
+ margin-bottom:14px;
+}
+
+.comment-section.show{display:block}
+
+.comment-form{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+ margin-bottom:10px;
+}
+
+.comment-form input{
+ width:100%;
+ padding:8px 11px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:12.5px;
+ outline:none;
+ background:#fff;
+}
+
+.comment-send-row{display:flex;gap:7px}
+.comment-send-row input{flex:1}
+
+.comment-send-btn{
+ border:0;
+ background:#18181b;
+ color:#fff;
+ padding:8px 14px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.comment-list{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ max-height:240px;
+ overflow-y:auto;
+}
+
+.comment-item{
+ background:#fff;
+ border:1px solid #eee;
+ border-radius:10px;
+ padding:8px 10px;
+ font-size:12px;
+}
+
+.c-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:3px;
+}
+
+.c-name{font-weight:700;color:#111;display:flex;align-items:center;gap:5px}
+
+.owner-badge{
+ background:#e60023;
+ color:#fff;
+ font-size:9px;
+ padding:2px 6px;
+ border-radius:999px;
+ font-weight:800;
+}
+
+.c-text{color:#444;line-height:1.45}
+.c-owner-acts{display:flex;gap:8px;margin-top:5px}
+
+.c-owner-acts button{
+ border:0;
+ background:none;
+ font-size:10.5px;
+ font-weight:700;
+ cursor:pointer;
+ padding:0;
+}
+
+.c-reply-btn{color:#2563eb}
+.c-del-btn{color:#e60023}
+
+.c-reply-box{
+ margin-top:6px;
+ padding:6px 8px;
+ background:#fef2f2;
+ border-left:3px solid #e60023;
+ border-radius:6px;
+ font-size:11.5px;
+ color:#333;
+}
+
+.related-heading{
+ text-align:center;
+ margin:18px 0 12px;
+ font-size:16px;
+ font-weight:800;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:56px;
+ background:rgba(255,255,255,0.96);
+ backdrop-filter:blur(8px);
+ border-top:1px solid #eee;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:55;
+}
+
+.home-nav-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ border:0;
+ background:#18181b;
+ color:#fff;
+ padding:9px 26px;
+ border-radius:999px;
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+ box-shadow:0 3px 10px rgba(0,0,0,0.16);
+}
+
+.home-nav-btn:active{transform:scale(.95)}
+
+.zoom-modal{
+ position:fixed;
+ inset:0;
+ z-index:80;
+ background:rgba(0,0,0,0.92);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+}
+
+.zoom-modal.show{display:flex}
+.zoom-modal img{max-width:100%;max-height:92vh;border-radius:12px;object-fit:contain}
+
+.zoom-close{
+ position:fixed;
+ top:14px;
+ right:16px;
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ border:0;
+ background:rgba(255,255,255,0.2);
+ color:#fff;
+ font-size:22px;
+ cursor:pointer;
+}
+
+.modal-bg{
+ position:fixed;
+ inset:0;
+ z-index:70;
+ background:rgba(0,0,0,0.62);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:14px;
+}
+
 .modal-bg.show{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:480px;width:100%;padding:24px;position:relative;max-height:90vh;overflow-y:auto}
-.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700}
-.modal h3{margin-bottom:12px;font-size:1.25rem}
-.modal p{color:var(--muted);line-height:1.6}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-size:.82rem;color:var(--muted);font-weight:600}
-.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;outline:none}
-.field textarea{min-height:90px;resize:vertical}
-.btn-primary{width:100%;padding:11px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;margin-top:6px}
-.btn-secondary{width:100%;padding:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:600;margin-top:8px}
-.err-msg{color:#f87171;font-size:.84rem;margin-top:6px;display:none}
+
+.modal-box{
+ background:#fff;
+ border-radius:18px;
+ max-width:420px;
+ width:100%;
+ padding:18px;
+ position:relative;
+ max-height:90vh;
+ overflow-y:auto;
+}
+
+.modal-box h3{margin-bottom:8px;font-size:16px}
+.modal-box p{font-size:12.5px;color:#555;line-height:1.5}
+
+.modal-close{
+ position:absolute;
+ top:10px;
+ right:14px;
+ border:0;
+ background:none;
+ font-size:22px;
+ color:#444;
+ cursor:pointer;
+}
+
+.owner-form{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ margin-top:10px;
+}
+
+.owner-form label{font-size:11px;font-weight:700;color:#555;margin-bottom:-5px}
+
+.owner-form input,
+.owner-form select,
+.owner-form textarea{
+ width:100%;
+ padding:9px 11px;
+ border:1px solid #dcdcdc;
+ border-radius:10px;
+ font-size:13px;
+ outline:none;
+ background:#fff;
+}
+
+.owner-form textarea{min-height:82px;resize:vertical}
+
+.check-row{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font-size:12.5px;
+ font-weight:700;
+ color:#222;
+ padding:4px 0;
+}
+
+.check-row input{width:auto}
+.upload-row{display:flex;align-items:center;gap:8px}
+
+.upload-label{
+ background:#f1f1f1;
+ color:#222;
+ padding:8px 11px;
+ border-radius:10px;
+ font-size:11.5px;
+ font-weight:700;
+ cursor:pointer;
+ white-space:nowrap;
+ border:1px dashed #bbb;
+}
+
+.img-preview{
+ width:100%;
+ max-height:140px;
+ object-fit:cover;
+ border-radius:10px;
+ display:none;
+ border:1px solid #eee;
+}
+
+.btn-primary{
+ border:0;
+ background:#e60023;
+ color:#fff;
+ padding:10px;
+ border-radius:999px;
+ font-weight:700;
+ font-size:13px;
+ cursor:pointer;
+}
+
+.err-msg{color:#e60023;font-size:11.5px;font-weight:700;display:none}
+
+footer{
+ text-align:center;
+ padding:22px 14px 10px;
+ border-top:1px solid #eee;
+ color:#888;
+ font-size:11.5px;
+}
+
+footer h3{font-size:14.5px;color:#222;margin-bottom:4px}
+
+.toast{
+ position:fixed;
+ bottom:70px;
+ left:50%;
+ transform:translateX(-50%) translateY(15px);
+ background:#18181b;
+ color:#fff;
+ padding:8px 16px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:700;
+ opacity:0;
+ pointer-events:none;
+ z-index:95;
+ transition:opacity .2s, transform .2s;
+}
+
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:720px){
+ .detail-main{grid-template-columns:1fr;gap:14px}
+ .masonry-grid{gap:9px;padding:2px 9px 20px}
+ .masonry-col{gap:11px}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo" onclick="resetHome()">MS <span>AI Zone</span></div>
-  <div class="search-wrap"><input id="search" type="search" placeholder="Search AI prompts, styles, boys, girls, anime..."></div>
-  <button id="profileBtn" class="profile" onclick="openOwnerModal()" title="Owner Panel">&#128100;</button>
+ <div class="logo" onclick="goHome()">MS <span>AI Zone</span></div>
+
+ <div class="search">
+  <span>⌕</span>
+  <input id="search" placeholder="Search prompts...">
+ </div>
+
+ <button class="profile" id="profileBtn" onclick="openOwnerModal()" title="Owner Access">M</button>
 </header>
 
-<main>
-  <div id="homeView">
-    <div id="mainTabs" class="main-tabs">
-      <button class="active" data-gender="All">All</button>
-      <button data-gender="Girls">Girls</button>
-      <button data-gender="Boys">Boys</button>
-      <button data-gender="All" data-category="Portrait">Portrait</button>
-      <button data-gender="All" data-category="Anime">Anime</button>
-      <button data-gender="All" data-category="Cinematic">Cinematic</button>
-      <button data-gender="All" data-category="Nature">Nature</button>
-    </div>
+<div class="owner-bar" id="ownerBar">
+ <span>👑 Owner Mode</span>
+ <div class="owner-bar-actions">
+  <button class="ob-add" onclick="openPostEditor(null)">+ Add Post</button>
+  <button class="ob-logout" onclick="logoutOwner()">Logout</button>
+ </div>
+</div>
 
-    <div id="subArea" class="sub-area">
-      <div id="subTitle" class="sub-title">Styles</div>
-      <div id="subTabs" class="sub-tabs"></div>
-    </div>
+<div class="home-controls">
+ <div class="cat-group" id="catGroup">
+  <button class="active" data-cat="All">All</button>
+  <button data-cat="Girls">For Girls</button>
+  <button data-cat="Boys">For Boys</button>
+ </div>
 
-    <div class="top-row">
-      <h1 id="heading">Discover your next idea &#10024;</h1>
-      <a class="ig-pill" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
-    </div>
+ <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?lqvp=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">
+  <span class="ig-badge-icon">
+   <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  </span>
+  <span>Follow our site</span>
+ </a>
+</div>
 
-    <div id="gallery" class="gallery"></div>
-    <div id="empty" class="empty"><h3>No prompts found</h3><p>Try another keyword or switch category.</p></div>
-  </div>
+<div class="masonry-grid" id="gallery"></div>
 
-  <div id="detail" class="detail">
-    <div class="detail-top">
-      <button class="back-btn" onclick="goBack()">&larr; Back</button>
-      <div class="logo" onclick="goBack()">MS <span>AI Zone</span></div>
-      <button class="share-btn" onclick="sharePin()">Share</button>
-    </div>
-    <div class="detail-card">
-      <img id="detailImg" src="" alt="AI Prompt Preview">
-      <div class="detail-body">
-        <h2 id="detailTitle"></h2>
-        <div id="detailPrompt"></div>
-        <button id="detailCopy" class="detail-copy">Copy Prompt</button>
-      </div>
-    </div>
-    <h3 class="related-title">More like this</h3>
-    <div id="related"></div>
-  </div>
-</main>
+<div class="empty" id="empty">
+ <h3>No images found!</h3>
+ <p>Try another search keyword or switch category.</p>
+</div>
 
 <footer>
-  <span>&copy; 2026 MS AI Zone</span>
-  <a href="#" onclick="openInfo('about');return false;">About</a>
-  <a href="#" onclick="openInfo('privacy');return false;">Privacy</a>
-  <a href="#" onclick="openInfo('contact');return false;">Contact</a>
+ <h3>MS AI Zone</h3>
+ <p>© 2026 MS AI Zone • Discover AI Prompts</p>
 </footer>
 
-<div id="infoModal" class="modal-bg" onclick="if(event.target===this)closeInfo()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeInfo()">&times;</button>
-    <h3 id="infoTitle"></h3>
-    <p id="infoText"></p>
+<div class="detail" id="detail">
+ <div class="detail-header">
+  <button class="back-btn" onclick="goBack()">← Back</button>
+  <div class="logo" onclick="goHome()">MS <span>AI Zone</span></div>
+  <button class="share-btn" onclick="sharePin()">↗ Share</button>
+ </div>
+
+ <div class="detail-main">
+  <div class="detail-img-box" onclick="openZoom()">
+   <img class="detail-img" id="detailImg">
+   <span class="zoom-hint">🔍 Tap to zoom</span>
   </div>
+
+  <div class="detail-info">
+   <h2 id="detailTitle"></h2>
+
+   <div class="action-list">
+    <div class="action-row">
+     <span class="action-label">Like</span>
+     <button class="act-btn btn-like" id="detailLikeBtn" onclick="toggleDetailLike()">♡ Like (0)</button>
+    </div>
+
+    <div class="action-row">
+     <span class="action-label">Any problem</span>
+     <button class="act-btn btn-comment" id="detailCommentBtn" onclick="toggleCommentBox()">💬 Comment (0)</button>
+    </div>
+
+    <div class="action-row">
+     <span class="action-label">Copy prompt</span>
+     <button class="act-btn btn-copy" id="detailCopyBtn" onclick="copyDetailPrompt()">📋 Copy</button>
+    </div>
+   </div>
+
+   <div class="comment-section" id="commentSection">
+    <div class="comment-form">
+     <input type="text" id="commentName" placeholder="Your name (optional)">
+     <div class="comment-send-row">
+      <input type="text" id="commentInput" placeholder="Write your problem or comment..." onkeydown="if(event.key==='Enter')submitComment()">
+      <button class="comment-send-btn" onclick="submitComment()">Send</button>
+     </div>
+    </div>
+    <div class="comment-list" id="commentList"></div>
+   </div>
+
+   <div class="prompt-box" id="detailPrompt"></div>
+
+   <div class="detail-extra">
+    <button class="how-btn" onclick="toggleHowTo()">❓ How to use?</button>
+    <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?lqvp=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">
+     <span class="ig-badge-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+     </span>
+     <span>Follow our site</span>
+    </a>
+   </div>
+
+   <div class="how-box" id="howBox">
+    <strong>How to create your photo:</strong><br>
+    1. Tap <b>Copy</b> above to copy the prompt.<br>
+    2. Open ChatGPT / Gemini, upload your photo, paste the prompt & generate!
+   </div>
+  </div>
+ </div>
+
+ <h2 class="related-heading">More like this ✨</h2>
+ <div class="masonry-grid" id="related"></div>
 </div>
 
-<div id="ownerModal" class="modal-bg" onclick="if(event.target===this)closeOwnerModal()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeOwnerModal()">&times;</button>
-    <div id="ownerLoginView">
-      <h3>Owner Login</h3>
-      <div class="field">
-        <label for="ownerPassInput">Passcode</label>
-        <input id="ownerPassInput" type="password" placeholder="Enter owner passcode">
-      </div>
-      <div id="passError" class="err-msg">Incorrect passcode. Please try again.</div>
-      <button class="btn-primary" onclick="checkOwnerLogin()">Unlock Panel</button>
-    </div>
-    <div id="ownerPanelView" style="display:none">
-      <h3>Add New Prompt</h3>
-      <div class="field"><label for="newTitle">Title</label><input id="newTitle" type="text" placeholder="e.g. Neon Cyberpunk Girl"></div>
-      <div class="field"><label for="newGender">Gender</label><select id="newGender"><option>Girls</option><option>Boys</option><option>All</option></select></div>
-      <div class="field"><label for="newCat">Category</label><select id="newCat"><option>Portrait</option><option>Anime</option><option>Cinematic</option><option>Nature</option></select></div>
-      <div class="field"><label for="newSub">Sub-style</label><select id="newSub"><option>Instagram DP</option><option>Hot&#129397;</option><option>Traditional</option><option>Western</option><option>Attitude</option><option>Gym</option><option>Anime Boy</option><option>Cute</option><option>Anime Girl</option><option>Royal</option><option>Cinematic</option><option>Nature</option></select></div>
-      <div class="field"><label for="newImg">Image URL</label><input id="newImg" type="url" placeholder="https://..."></div>
-      <div class="field"><label for="newPrompt">Prompt</label><textarea id="newPrompt" placeholder="Describe the AI prompt..."></textarea></div>
-      <button class="btn-primary" onclick="addNewPost()">Publish Post</button>
-      <button id="exportBtn" class="btn-secondary" onclick="exportData()">Export JSON</button>
-      <button class="btn-secondary" onclick="logoutOwner()">Logout</button>
-    </div>
-  </div>
+<nav class="bottom-nav">
+ <button class="home-nav-btn" onclick="goHome()">🏠 Home</button>
+</nav>
+
+<div class="zoom-modal" id="zoomModal" onclick="closeZoom()">
+ <button class="zoom-close" onclick="closeZoom()">&times;</button>
+ <img id="zoomImg" alt="Zoomed preview">
 </div>
+
+<div class="modal-bg" id="ownerModal" onclick="if(event.target===this)closeOwnerModal()">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeOwnerModal()">&times;</button>
+
+  <div id="ownerLoginView">
+   <h3>🔐 Owner Access</h3>
+   <p>Enter password to add, edit, delete posts or reply to comments.</p>
+   <div class="owner-form">
+    <input type="password" id="ownerPassInput" placeholder="Enter Password" onkeydown="if(event.key==='Enter')checkOwnerLogin()">
+    <span class="err-msg" id="passError">Wrong password! Try again.</span>
+    <button class="btn-primary" onclick="checkOwnerLogin()">Login as Owner</button>
+   </div>
+  </div>
+
+  <div id="ownerPanelView" style="display:none">
+   <h3 id="editorTitle">👑 Add New Post</h3>
+   <div class="owner-form">
+    <label>Title / Search Keyword</label>
+    <input type="text" id="postTitle" placeholder="e.g. Black Shirt Look 01">
+
+    <label>Category (Automatically appears in All too)</label>
+    <select id="postCat">
+     <option value="Girls">For Girls</option>
+     <option value="Boys">For Boys</option>
+    </select>
+
+    <label>Image URL or Pick from Phone</label>
+    <div class="upload-row">
+     <input type="text" id="postImg" placeholder="https://..." oninput="previewPostImg()">
+     <label class="upload-label">📁 Phone<input type="file" accept="image/*" style="display:none" onchange="handleLocalUpload(event)"></label>
+    </div>
+    <img id="imgPreview" class="img-preview" alt="Preview">
+
+    <label>AI Prompt</label>
+    <textarea id="postPrompt" placeholder="Write full prompt here..."></textarea>
+
+    <label class="check-row">
+     <input type="checkbox" id="postTrending"> Show "Trending 🔥" badge
+    </label>
+
+    <button class="btn-primary" id="savePostBtn" onclick="savePostForm()">+ Publish Post</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const OWNER_PASS = "sagorremix";
-const STORAGE_KEY = "ms_ai_zone_images_v1";
-const OWNER_KEY = "ms_ai_zone_owner";
+const FIREBASE_DB_URL = "";
 
-/* IMAGE DATABASE */
-const defaultImages = [
-  {
-    id:"girl-001",
-    gender:"Girls",
-    category:"Portrait",
-    sub:"Instagram DP",
-    title:"Dreamy Girl Portrait",
-    image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700",
-    prompt:"Ultra realistic beautiful female portrait, natural skin texture, soft sunlight, cinematic photography, 85mm lens, professional color grading, highly detailed."
-  },
-  {
-    id:"girl-hot-01",
-    gender:"Girls",
-    category:"Portrait",
-    sub:"Hot\uD83E\uDD75",
-    title:"Glamour Red Light Editorial",
-    image:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700",
-    prompt:"High-fashion studio portrait of a confident woman in stylish evening wear, dramatic crimson and warm golden rim lighting, glossy editorial photography, 85mm f/1.4 lens, ultra detailed."
-  },
-  {
-    id:"boy-hot-01",
-    gender:"Boys",
-    category:"Portrait",
-    sub:"Hot\uD83E\uDD75",
-    title:"Bold Noir Studio Look",
-    image:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700",
-    prompt:"Dramatic high-contrast black and white studio portrait of a stylish young man, sharp jawline, moody rim lighting, 85mm lens, editorial fashion photography, ultra sharp."
-  },
-  {
-    id:"girl-trad-01",
-    gender:"Girls",
-    category:"Portrait",
-    sub:"Traditional",
-    title:"Royal Saree Golden Hour",
-    image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700",
-    prompt:"Graceful Indian woman in an embroidered silk saree and traditional jewelry, warm golden hour sunlight, palace courtyard background, shallow depth of field, 85mm portrait photography."
-  },
-  {
-    id:"girl-west-01",
-    gender:"Girls",
-    category:"Portrait",
-    sub:"Western",
-    title:"Urban Street Chic",
-    image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700",
-    prompt:"Fashionable young woman in a tailored blazer and sunglasses on a European city street, natural daylight, candid editorial street style, 50mm lens, crisp focus."
-  },
-  {
-    id:"boy-att-01",
-    gender:"Boys",
-    category:"Portrait",
-    sub:"Attitude",
-    title:"Neon Street Attitude",
-    image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700",
-    prompt:"Cool young man in a black leather jacket under rain-slicked neon city lights, confident expression, cyberpunk teal and magenta reflections, 35mm cinematic portrait."
-  },
-  {
-    id:"boy-gym-01",
-    gender:"Boys",
-    category:"Portrait",
-    sub:"Gym",
-    title:"Aesthetic Fitness Motivation",
-    image:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700",
-    prompt:"Athletic man in a dark modern gym, dramatic overhead spotlighting highlighting muscle definition, sweat sheen, gritty cinematic sports photography, 50mm f/1.8."
-  },
-  {
-    id:"boy-dp-01",
-    gender:"Boys",
-    category:"Portrait",
-    sub:"Instagram DP",
-    title:"Clean Aesthetic Boy DP",
-    image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700",
-    prompt:"Clean modern portrait of a smiling young man wearing a minimal casual shirt, soft window light, blurred indoor background, natural skin tones, 85mm f/1.4."
-  },
-  {
-    id:"anime-girl-01",
-    gender:"Girls",
-    category:"Anime",
-    sub:"Anime Girl",
-    title:"Sakura Sunset Anime Girl",
-    image:"https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700",
-    prompt:"Masterpiece anime illustration of a girl standing under blooming cherry blossoms at sunset, glowing golden petals, expressive eyes, Makoto Shinkai inspired lighting, 8k digital art."
-  },
-  {
-    id:"anime-boy-01",
-    gender:"Boys",
-    category:"Anime",
-    sub:"Anime Boy",
-    title:"Cyber Samurai Anime Boy",
-    image:"https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=700",
-    prompt:"Dynamic anime art of a futuristic samurai boy with glowing katana in a neon-lit Tokyo alley, floating embers, dramatic cel shading, ufotable quality, ultra detailed."
-  },
-  {
-    id:"cine-01",
-    gender:"All",
-    category:"Cinematic",
-    sub:"Cinematic",
-    title:"Blade Runner Rainy Night",
-    image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",
-    prompt:"Widescreen anamorphic cinematic shot of a lone figure with an umbrella in a misty neon-drenched street at midnight, volumetric fog, wet asphalt reflections, 35mm film grain."
-  },
-  {
-    id:"nature-01",
-    gender:"All",
-    category:"Nature",
-    sub:"Nature",
-    title:"Emerald Alpine Dawn",
-    image:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700",
-    prompt:"Breathtaking landscape photograph of snow-capped alpine peaks reflected in a crystal-clear turquoise lake at sunrise, low-lying mist, golden sunbeams, National Geographic style, 8k."
-  }
+const defaultPosts = [
+ {
+  id:"girl-01",
+  category:"Girls",
+  title:"Dreamy Sunlight Portrait",
+  image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=780&fit=crop",
+  prompt:"Ultra realistic female portrait, natural skin texture, soft golden sunlight, cinematic photography, 85mm lens, shallow depth of field.",
+  likes:24,
+  trending:true,
+  createdAt:Date.now() - 3600000,
+  comments:[]
+ },
+ {
+  id:"boy-01",
+  category:"Boys",
+  title:"Dark Shadow Attitude",
+  image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=760&fit=crop",
+  prompt:"Confident young man wearing a black leather jacket under dramatic moody lighting, intense expression, dark aesthetic, crisp 8k portrait.",
+  likes:31,
+  trending:true,
+  createdAt:Date.now() - 7200000,
+  comments:[]
+ },
+ {
+  id:"girl-02",
+  category:"Girls",
+  title:"Golden Hour Saree Look",
+  image:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=820&fit=crop",
+  prompt:"Graceful Indian traditional portrait, elegant silk saree with delicate jewelry, warm sunset golden lighting, soft bokeh background.",
+  likes:18,
+  trending:false,
+  createdAt:Date.now() - 86400000 * 3,
+  comments:[]
+ },
+ {
+  id:"boy-02",
+  category:"Boys",
+  title:"Urban Streetwear Boy",
+  image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=640&fit=crop",
+  prompt:"Ultra realistic stylish young man wearing modern streetwear jacket, soft city bokeh lights, natural skin details, cinematic DSLR photography.",
+  likes:15,
+  trending:false,
+  createdAt:Date.now() - 86400000 * 4,
+  comments:[]
+ },
+ {
+  id:"girl-03",
+  category:"Girls",
+  title:"Neon Anime Girl",
+  image:"https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&h=700&fit=crop",
+  prompt:"Sharp modern Japanese anime illustration of a stylish girl with glowing expressive eyes, vibrant cyberpunk night lighting, crisp cel shading.",
+  likes:29,
+  trending:false,
+  createdAt:Date.now() - 86400000 * 2,
+  comments:[]
+ },
+ {
+  id:"boy-03",
+  category:"Boys",
+  title:"Cyber Anime Hero",
+  image:"https://images.unsplash.com/photo-1614583225154-5fcdda07019e?w=600&h=800&fit=crop",
+  prompt:"Sharp modern Japanese anime boy standing under neon rain at night, glowing cyan accents, dramatic wind in hair, cinematic anime key visual.",
+  likes:22,
+  trending:false,
+  createdAt:Date.now() - 86400000 * 2,
+  comments:[]
+ }
 ];
 
-let images = [];
-try {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  images = saved ? JSON.parse(saved) : [...defaultImages];
-} catch(e) {
-  images = [...defaultImages];
+let posts = JSON.parse(localStorage.getItem("ms_ai_cache_v6")) || [...defaultPosts];
+let likedIds = JSON.parse(localStorage.getItem("ms_ai_liked_v6")) || [];
+let isOwner = sessionStorage.getItem("ms_owner_logged") === "true";
+let activeCat = "All";
+let selectedPost = null;
+let editingId = null;
+let lastColCount = 0;
+
+const gallery = document.getElementById("gallery");
+const search = document.getElementById("search");
+const detail = document.getElementById("detail");
+const profileBtn = document.getElementById("profileBtn");
+const ownerBar = document.getElementById("ownerBar");
+
+function saveCache(){
+ try{ localStorage.setItem("ms_ai_cache_v6", JSON.stringify(posts)); }catch(e){}
 }
 
-let isOwner = false;
-try {
-  isOwner = localStorage.getItem(OWNER_KEY) === "1";
-} catch(e) {}
-
-let currentGender = "All";
-let currentCategory = "";
-let currentSub = "";
-let searchQuery = "";
-let currentPinId = null;
-
-const subMap = {
-  All: ["Instagram DP","Hot\uD83E\uDD75","Traditional","Western","Attitude","Gym","Anime Girl","Anime Boy","Cinematic","Nature"],
-  Girls: ["Instagram DP","Hot\uD83E\uDD75","Traditional","Western","Cute","Anime Girl","Royal"],
-  Boys: ["Instagram DP","Hot\uD83E\uDD75","Attitude","Gym","Anime Boy","Royal","Cinematic"]
-};
-
-const infoContent = {
-  about: {
-    title: "About MS AI Zone",
-    text: "MS AI Zone is a curated gallery of ready-to-use AI image generation prompts for portraits, anime, cinematic scenes, and nature photography. Click any card to inspect or copy its prompt."
-  },
-  privacy: {
-    title: "Privacy Policy",
-    text: "MS AI Zone runs locally in your browser. Custom posts added via the Owner Panel are stored only in your browser's localStorage and are never uploaded to any external server."
-  },
-  contact: {
-    title: "Contact",
-    text: "Have prompt requests or feedback? Reach out via Instagram or GitHub (@sagorremix999-netizen)."
-  }
-};
-
-function saveImages() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(images)); } catch(e) {}
+function saveLiked(){
+ localStorage.setItem("ms_ai_liked_v6", JSON.stringify(likedIds));
 }
 
-function updateProfileUI() {
-  const btn = document.getElementById("profileBtn");
-  if (isOwner) btn.classList.add("owner-active");
-  else btn.classList.remove("owner-active");
+function updateOwnerUI(){
+ profileBtn.classList.toggle("owner-active", isOwner);
+ ownerBar.classList.toggle("show", isOwner);
 }
 
-function renderSubTabs() {
-  const subArea = document.getElementById("subArea");
-  const subTabs = document.getElementById("subTabs");
-  const subTitle = document.getElementById("subTitle");
-  if (currentCategory) {
-    subArea.classList.remove("show");
-    subTabs.innerHTML = "";
-    return;
-  }
-  const list = subMap[currentGender] || subMap.All;
-  subArea.classList.add("show");
-  subTitle.textContent = currentGender === "All" ? "Popular Styles" : currentGender + " Styles";
-  subTabs.innerHTML = "";
-  const allBtn = document.createElement("button");
-  allBtn.textContent = "All";
-  if (!currentSub) allBtn.classList.add("active");
-  allBtn.onclick = () => { currentSub = ""; renderSubTabs(); renderGallery(); };
-  subTabs.appendChild(allBtn);
-
-  list.forEach(s => {
-    const b = document.createElement("button");
-    b.textContent = s;
-    if (currentSub === s) b.classList.add("active");
-    b.onclick = () => { currentSub = s; renderSubTabs(); renderGallery(); };
-    subTabs.appendChild(b);
-  });
+function shufflePosts(arr){
+ const list = [...arr];
+ for(let i = list.length - 1; i > 0; i--){
+  const j = Math.floor(Math.random() * (i + 1));
+  [list[i], list[j]] = [list[j], list[i]];
+ }
+ return list;
 }
 
-function copyText(text, btn) {
-  const done = () => {
-    if (!btn) return;
-    const old = btn.textContent;
-    btn.textContent = "Copied!";
-    btn.classList.add("copied");
-    setTimeout(() => {
-      btn.textContent = old;
-      btn.classList.remove("copied");
-    }, 1500);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-  } else {
-    fallbackCopy(text, done);
-  }
+function dbUrl(path){
+ return FIREBASE_DB_URL.replace(/\/$/, "") + "/" + path + ".json";
 }
 
-function fallbackCopy(text, cb) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); } catch(e) {}
-  document.body.removeChild(ta);
-  if (cb) cb();
-}
-
-function createPinElement(item) {
-  const card = document.createElement("div");
-  card.className = "pin";
-  card.onclick = () => openDetail(item.id);
-
-  const img = document.createElement("img");
-  img.src = item.image;
-  img.alt = item.title;
-  img.loading = "lazy";
-  img.onerror = () => { img.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=700"; };
-  card.appendChild(img);
-
-  if (isOwner) {
-    const del = document.createElement("button");
-    del.className = "pin-del";
-    del.textContent = "Delete";
-    del.onclick = (e) => {
-      e.stopPropagation();
-      images = images.filter(x => x.id !== item.id);
-      saveImages();
-      renderGallery();
-    };
-    card.appendChild(del);
-  }
-
-  const info = document.createElement("div");
-  info.className = "pin-info";
-
-  const title = document.createElement("div");
-  title.className = "pin-title";
-  title.textContent = item.title;
-
-  const prompt = document.createElement("div");
-  prompt.className = "pin-prompt";
-  prompt.textContent = item.prompt;
-
-  const bottom = document.createElement("div");
-  bottom.className = "pin-bottom";
-
-  const tag = document.createElement("small");
-  tag.textContent = item.sub || item.category;
-
-  const copyBtn = document.createElement("button");
-  copyBtn.className = "copy-btn";
-  copyBtn.textContent = "Copy";
-  copyBtn.onclick = (e) => {
-    e.stopPropagation();
-    copyText(item.prompt, copyBtn);
-  };
-
-  bottom.appendChild(tag);
-  bottom.appendChild(copyBtn);
-  info.appendChild(title);
-  info.appendChild(prompt);
-  info.appendChild(bottom);
-  card.appendChild(info);
-  return card;
-}
-
-function getFilteredImages() {
-  return images.filter(item => {
-    if (currentGender !== "All" && item.gender !== currentGender && item.gender !== "All") return false;
-    if (currentCategory && item.category !== currentCategory) return false;
-    if (currentSub && item.sub !== currentSub) return false;
-    if (searchQuery) {
-      const hay = (item.title + " " + item.prompt + " " + item.gender + " " + item.category + " " + item.sub).toLowerCase();
-      if (!hay.includes(searchQuery)) return false;
+async function syncFromFirebase(){
+ if(!FIREBASE_DB_URL) return;
+ try{
+  const res = await fetch(dbUrl("posts"));
+  const data = await res.json();
+  if(data && typeof data === "object"){
+   const loaded = Object.values(data).map(p => ({
+    ...p,
+    likes: Number(p.likes) || 0,
+    comments: Array.isArray(p.comments) ? p.comments : (p.comments ? Object.values(p.comments) : [])
+   }));
+   if(loaded.length){
+    posts = shufflePosts(loaded);
+    saveCache();
+    render();
+    if(selectedPost){
+     const updated = posts.find(x => x.id === selectedPost.id);
+     if(updated){ selectedPost = updated; refreshDetailUI(); }
     }
-    return true;
+   }
+  }else{
+   for(const p of posts){ await savePostToFirebase(p); }
+  }
+ }catch(e){}
+}
+
+async function savePostToFirebase(post){
+ if(!FIREBASE_DB_URL) return;
+ try{
+  await fetch(dbUrl("posts/" + encodeURIComponent(post.id)), {
+   method:"PUT",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(post)
   });
+ }catch(e){}
 }
 
-function updateHeading() {
-  const h = document.getElementById("heading");
-  if (searchQuery) h.textContent = 'Results for "' + searchQuery + '"';
-  else if (currentCategory) h.textContent = currentCategory + " Prompts";
-  else if (currentSub) h.textContent = currentSub + " Prompts";
-  else if (currentGender !== "All") h.textContent = currentGender + " AI Prompts";
-  else h.textContent = "Discover your next idea \u2728";
+async function deletePostFromFirebase(id){
+ if(!FIREBASE_DB_URL) return;
+ try{ await fetch(dbUrl("posts/" + encodeURIComponent(id)), { method:"DELETE" }); }catch(e){}
 }
 
-function renderGallery() {
-  updateHeading();
-  const gallery = document.getElementById("gallery");
-  const empty = document.getElementById("empty");
-  const list = getFilteredImages();
-  gallery.innerHTML = "";
-  if (list.length === 0) {
-    empty.classList.add("show");
-  } else {
-    empty.classList.remove("show");
-    list.forEach(item => gallery.appendChild(createPinElement(item)));
-  }
+let toastTimer;
+function showToast(msg){
+ const t = document.getElementById("toast");
+ t.textContent = msg;
+ t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=> t.classList.remove("show"), 2000);
 }
 
-function openDetail(id) {
-  const item = images.find(x => x.id === id);
-  if (!item) return;
-  currentPinId = id;
-  document.getElementById("detailImg").src = item.image;
-  document.getElementById("detailTitle").textContent = item.title;
-  document.getElementById("detailPrompt").textContent = item.prompt;
-  const copyBtn = document.getElementById("detailCopy");
-  copyBtn.textContent = "Copy Prompt";
-  copyBtn.classList.remove("copied");
-  copyBtn.onclick = () => copyText(item.prompt, copyBtn);
-
-  const relatedEl = document.getElementById("related");
-  relatedEl.innerHTML = "";
-  const rel = images.filter(x => x.id !== id && (x.category === item.category || x.gender === item.gender)).slice(0, 6);
-  rel.forEach(r => relatedEl.appendChild(createPinElement(r)));
-
-  document.getElementById("homeView").style.display = "none";
-  document.getElementById("detail").classList.add("show");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function getColCount(){
+ const w = window.innerWidth;
+ if(w >= 1150) return 5;
+ if(w >= 860) return 4;
+ if(w >= 600) return 3;
+ return 2;
 }
 
-function goBack() {
-  document.getElementById("detail").classList.remove("show");
-  document.getElementById("homeView").style.display = "block";
-  currentPinId = null;
+function renderMasonry(container, list, highlightSearch){
+ container.innerHTML = "";
+ const colCount = getColCount();
+ lastColCount = colCount;
+ const cols = [];
+ for(let i = 0; i < colCount; i++){
+  const col = document.createElement("div");
+  col.className = "masonry-col";
+  container.appendChild(col);
+  cols.push(col);
+ }
+ list.forEach((item, idx)=>{
+  cols[idx % colCount].appendChild(createCard(item, highlightSearch));
+ });
 }
 
-function sharePin() {
-  const url = window.location.origin + window.location.pathname + (currentPinId ? "?pin=" + encodeURIComponent(currentPinId) : "");
-  const btn = document.querySelector(".share-btn");
-  if (navigator.share) {
-    navigator.share({ title: document.getElementById("detailTitle").textContent, url }).catch(() => copyText(url, btn));
-  } else {
-    copyText(url, btn);
-  }
-}
+function createCard(item, highlightSearch){
+ const card = document.createElement("article");
+ card.className = "pin" + (highlightSearch ? " search-hit" : "");
 
-function resetHome() {
-  currentGender = "All";
-  currentCategory = "";
-  currentSub = "";
-  searchQuery = "";
-  document.getElementById("search").value = "";
-  document.querySelectorAll("#mainTabs button").forEach((b, i) => b.classList.toggle("active", i === 0));
-  goBack();
-  renderSubTabs();
-  renderGallery();
-}
+ const imgWrap = document.createElement("div");
+ imgWrap.className = "pin-img-wrap";
 
-function openInfo(type) {
-  const data = infoContent[type] || infoContent.about;
-  document.getElementById("infoTitle").textContent = data.title;
-  document.getElementById("infoText").textContent = data.text;
-  document.getElementById("infoModal").classList.add("show");
-}
+ const img = document.createElement("img");
+ img.src = item.image;
+ img.alt = item.title;
+ img.loading = "lazy";
+ img.onload = ()=> imgWrap.classList.add("loaded");
+ img.onerror = ()=> imgWrap.classList.add("loaded");
+ imgWrap.appendChild(img);
 
-function closeInfo() {
-  document.getElementById("infoModal").classList.remove("show");
-}
+ const badges = document.createElement("div");
+ badges.className = "card-badges";
+ const isNew = item.createdAt && (Date.now() - item.createdAt < 86400000);
+ if(isNew){
+  const b = document.createElement("span");
+  b.className = "badge-new";
+  b.textContent = "NEW";
+  badges.appendChild(b);
+ }
+ if(item.trending){
+  const b = document.createElement("span");
+  b.className = "badge-trend";
+  b.textContent = "Trending 🔥";
+  badges.appendChild(b);
+ }
+ if(badges.children.length) imgWrap.appendChild(badges);
 
-function openOwnerModal() {
-  document.getElementById("passError").style.display = "none";
-  document.getElementById("ownerPassInput").value = "";
-  document.getElementById("ownerLoginView").style.display = isOwner ? "none" : "block";
-  document.getElementById("ownerPanelView").style.display = isOwner ? "block" : "none";
-  document.getElementById("ownerModal").classList.add("show");
-}
+ if(isOwner){
+  const ctrl = document.createElement("div");
+  ctrl.className = "owner-card-btns";
 
-function closeOwnerModal() {
-  document.getElementById("ownerModal").classList.remove("show");
-}
+  const editBtn = document.createElement("button");
+  editBtn.className = "pin-edit";
+  editBtn.textContent = "Edit";
+  editBtn.onclick = (e)=>{ e.stopPropagation(); openPostEditor(item); };
 
-function checkOwnerLogin() {
-  const val = document.getElementById("ownerPassInput").value.trim();
-  if (val === OWNER_PASS) {
-    isOwner = true;
-    try { localStorage.setItem(OWNER_KEY, "1"); } catch(e) {}
-    updateProfileUI();
-    document.getElementById("passError").style.display = "none";
-    document.getElementById("ownerLoginView").style.display = "none";
-    document.getElementById("ownerPanelView").style.display = "block";
-    renderGallery();
-  } else {
-    document.getElementById("passError").style.display = "block";
-  }
-}
-
-function logoutOwner() {
-  isOwner = false;
-  try { localStorage.removeItem(OWNER_KEY); } catch(e) {}
-  updateProfileUI();
-  closeOwnerModal();
-  renderGallery();
-}
-
-function addNewPost() {
-  const title = document.getElementById("newTitle").value.trim();
-  const gender = document.getElementById("newGender").value;
-  const category = document.getElementById("newCat").value;
-  const sub = document.getElementById("newSub").value;
-  const image = document.getElementById("newImg").value.trim();
-  const prompt = document.getElementById("newPrompt").value.trim();
-  if (!title || !image || !prompt) {
-    alert("Please fill in Title, Image URL, and Prompt.");
-    return;
-  }
-  const newItem = {
-    id: "custom-" + Date.now(),
-    gender,
-    category,
-    sub,
-    title,
-    image,
-    prompt
+  const delBtn = document.createElement("button");
+  delBtn.className = "pin-del";
+  delBtn.textContent = "Del";
+  delBtn.onclick = async (e)=>{
+   e.stopPropagation();
+   if(confirm("Delete \"" + item.title + "\"?")){
+    posts = posts.filter(p => p.id !== item.id);
+    saveCache();
+    render();
+    await deletePostFromFirebase(item.id);
+    showToast("Post deleted ✓");
+   }
   };
-  images.unshift(newItem);
-  saveImages();
-  document.getElementById("newTitle").value = "";
-  document.getElementById("newImg").value = "";
-  document.getElementById("newPrompt").value = "";
-  closeOwnerModal();
-  resetHome();
+
+  ctrl.append(editBtn, delBtn);
+  imgWrap.appendChild(ctrl);
+ }
+
+ const foot = document.createElement("div");
+ foot.className = "pin-foot";
+
+ const isLiked = likedIds.includes(item.id);
+ const likeBtn = document.createElement("button");
+ likeBtn.className = "pin-card-like" + (isLiked ? " liked" : "");
+ likeBtn.textContent = (isLiked ? "♥ " : "♡ ") + (item.likes || 0);
+ likeBtn.onclick = (e)=>{ e.stopPropagation(); toggleLike(item.id); };
+
+ const catTag = document.createElement("span");
+ catTag.className = "pin-cat-tag";
+ catTag.textContent = "For " + item.category;
+
+ foot.append(likeBtn, catTag);
+ card.append(imgWrap, foot);
+ card.onclick = ()=> openPin(item, true);
+ return card;
 }
 
-function exportData() {
-  const blob = new Blob([JSON.stringify(images, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "ms-ai-zone-prompts.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
+async function toggleLike(id){
+ const post = posts.find(p => p.id === id);
+ if(!post) return;
+ if(likedIds.includes(id)){
+  likedIds = likedIds.filter(x => x !== id);
+  post.likes = Math.max(0, (post.likes || 1) - 1);
+ }else{
+  likedIds.push(id);
+  post.likes = (post.likes || 0) + 1;
+ }
+ saveLiked();
+ saveCache();
+ render();
+ if(selectedPost && selectedPost.id === id) refreshDetailUI();
+ await savePostToFirebase(post);
 }
 
-document.querySelectorAll("#mainTabs button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#mainTabs button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentGender = btn.dataset.gender || "All";
-    currentCategory = btn.dataset.category || "";
-    currentSub = "";
-    goBack();
-    renderSubTabs();
-    renderGallery();
-  });
+function render(){
+ const key = search.value.toLowerCase().trim();
+ const filtered = posts.filter(item=>{
+  const catMatch = activeCat === "All" || item.category === activeCat;
+  const searchMatch = (item.title + " " + item.prompt + " " + item.category).toLowerCase().includes(key);
+  return catMatch && searchMatch;
+ });
+ renderMasonry(gallery, filtered, key.length > 0);
+ document.getElementById("empty").style.display = filtered.length ? "none" : "block";
+}
+
+document.querySelectorAll("#catGroup button").forEach(btn=>{
+ btn.onclick = ()=>{
+  document.querySelectorAll("#catGroup button").forEach(b=> b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCat = btn.dataset.cat;
+  render();
+ };
 });
 
-document.getElementById("search").addEventListener("input", (e) => {
-  searchQuery = e.target.value.trim().toLowerCase();
-  if (document.getElementById("detail").classList.contains("show")) goBack();
-  renderGallery();
+search.addEventListener("input", render);
+window.addEventListener("resize", ()=>{
+ if(getColCount() !== lastColCount){
+  render();
+  if(selectedPost) renderRelated(selectedPost);
+ }
 });
 
-document.getElementById("ownerPassInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") checkOwnerLogin();
+function refreshDetailUI(){
+ if(!selectedPost) return;
+ const isLiked = likedIds.includes(selectedPost.id);
+ const likeBtn = document.getElementById("detailLikeBtn");
+ likeBtn.className = "act-btn btn-like" + (isLiked ? " liked" : "");
+ likeBtn.textContent = (isLiked ? "♥ Liked (" : "♡ Like (") + (selectedPost.likes || 0) + ")";
+ const comments = selectedPost.comments || [];
+ document.getElementById("detailCommentBtn").textContent = "💬 Comment (" + comments.length + ")";
+ renderComments();
+}
+
+function openPin(item, changeURL){
+ selectedPost = item;
+ document.getElementById("detailImg").src = item.image;
+ document.getElementById("detailTitle").textContent = item.title;
+ document.getElementById("detailPrompt").textContent = item.prompt;
+ document.getElementById("commentSection").classList.remove("show");
+ document.getElementById("howBox").classList.remove("show");
+ refreshDetailUI();
+ detail.classList.add("show");
+ detail.scrollTop = 0;
+ document.body.style.overflow = "hidden";
+ if(changeURL){
+  try{ history.pushState({pin:item.id}, "", "?pin=" + encodeURIComponent(item.id)); }catch(e){}
+ }
+ renderRelated(item);
+}
+
+function renderRelated(item){
+ const related = document.getElementById("related");
+ const sameCat = posts.filter(p => p.id !== item.id && p.category === item.category);
+ const others = posts.filter(p => p.id !== item.id && p.category !== item.category);
+ renderMasonry(related, [...sameCat, ...others].slice(0, 10), false);
+}
+
+function toggleDetailLike(){ if(selectedPost) toggleLike(selectedPost.id); }
+function toggleCommentBox(){ document.getElementById("commentSection").classList.toggle("show"); }
+function toggleHowTo(){ document.getElementById("howBox").classList.toggle("show"); }
+
+function renderComments(){
+ const list = document.getElementById("commentList");
+ const comments = (selectedPost && selectedPost.comments) ? selectedPost.comments : [];
+ if(!comments.length){
+  list.innerHTML = `<p style="font-size:11.5px;color:#888;text-align:center;padding:6px">No comments yet. Facing any problem? Ask below!</p>`;
+  return;
+ }
+ list.innerHTML = "";
+ comments.forEach(c=>{
+  const div = document.createElement("div");
+  div.className = "comment-item";
+  const top = document.createElement("div");
+  top.className = "c-top";
+  const name = document.createElement("span");
+  name.className = "c-name";
+  name.textContent = c.name || "Visitor";
+  if(c.isOwner){
+   const badge = document.createElement("span");
+   badge.className = "owner-badge";
+   badge.textContent = "Owner";
+   name.appendChild(badge);
+  }
+  top.appendChild(name);
+  const text = document.createElement("div");
+  text.className = "c-text";
+  text.textContent = c.text;
+  div.append(top, text);
+
+  if(c.reply){
+   const rep = document.createElement("div");
+   rep.className = "c-reply-box";
+   rep.innerHTML = `<span class="owner-badge">Owner</span> `;
+   rep.appendChild(document.createTextNode(c.reply));
+   div.appendChild(rep);
+  }
+
+  if(isOwner){
+   const acts = document.createElement("div");
+   acts.className = "c-owner-acts";
+   const rBtn = document.createElement("button");
+   rBtn.className = "c-reply-btn";
+   rBtn.textContent = c.reply ? "Edit Reply" : "Reply";
+   rBtn.onclick = async ()=>{
+    const ans = prompt("Owner Reply:", c.reply || "");
+    if(ans !== null){
+     c.reply = ans.trim();
+     saveCache();
+     renderComments();
+     await savePostToFirebase(selectedPost);
+     showToast("Reply saved ✓");
+    }
+   };
+   const dBtn = document.createElement("button");
+   dBtn.className = "c-del-btn";
+   dBtn.textContent = "Delete";
+   dBtn.onclick = async ()=>{
+    if(confirm("Delete this comment?")){
+     selectedPost.comments = selectedPost.comments.filter(x => x.id !== c.id);
+     saveCache();
+     refreshDetailUI();
+     await savePostToFirebase(selectedPost);
+     showToast("Comment deleted");
+    }
+   };
+   acts.append(rBtn, dBtn);
+   div.appendChild(acts);
+  }
+  list.appendChild(div);
+ });
+}
+
+async function submitComment(){
+ if(!selectedPost) return;
+ const input = document.getElementById("commentInput");
+ const nameInput = document.getElementById("commentName");
+ const text = input.value.trim();
+ if(!text){ showToast("Please write a comment!"); return; }
+ if(!Array.isArray(selectedPost.comments)) selectedPost.comments = [];
+ selectedPost.comments.unshift({
+  id:"c-" + Date.now(),
+  name: isOwner ? "MS AI Zone" : (nameInput.value.trim() || "Visitor"),
+  isOwner: isOwner,
+  text: text,
+  reply: ""
+ });
+ input.value = "";
+ saveCache();
+ refreshDetailUI();
+ await savePostToFirebase(selectedPost);
+ showToast("Comment posted ✓");
+}
+
+function copyDetailPrompt(){
+ if(!selectedPost) return;
+ const btn = document.getElementById("detailCopyBtn");
+ copyText(selectedPost.prompt, ()=>{
+  btn.textContent = "Copied ✓";
+  btn.classList.add("copied");
+  showToast("Prompt copied ✓");
+  setTimeout(()=>{ btn.textContent = "📋 Copy"; btn.classList.remove("copied"); }, 1600);
+ });
+}
+
+function copyText(text, cb){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(cb).catch(()=> fallbackCopy(text, cb));
+ }else{ fallbackCopy(text, cb); }
+}
+
+function fallbackCopy(text, cb){
+ const ta = document.createElement("textarea");
+ ta.value = text;
+ ta.style.position = "fixed";
+ ta.style.opacity = "0";
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand("copy");
+ document.body.removeChild(ta);
+ cb();
+}
+
+function openZoom(){
+ if(!selectedPost) return;
+ document.getElementById("zoomImg").src = selectedPost.image;
+ document.getElementById("zoomModal").classList.add("show");
+}
+function closeZoom(){ document.getElementById("zoomModal").classList.remove("show"); }
+
+function goHome(){
+ closeDetail();
+ activeCat = "All";
+ search.value = "";
+ document.querySelectorAll("#catGroup button").forEach(b=> b.classList.remove("active"));
+ document.querySelector('#catGroup button[data-cat="All"]').classList.add("active");
+ if(location.search.includes("pin=")){
+  try{ history.pushState({}, "", location.pathname); }catch(e){}
+ }
+ render();
+ window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function goBack(){
+ if(location.search.includes("pin=")){ history.back(); }
+ else{ closeDetail(); }
+}
+
+function closeDetail(){
+ detail.classList.remove("show");
+ document.body.style.overflow = "";
+ selectedPost = null;
+}
+
+window.addEventListener("popstate", ()=>{
+ const id = new URLSearchParams(location.search).get("pin");
+ if(id){
+  const item = posts.find(p => p.id === id);
+  if(item) openPin(item, false);
+ }else{ closeDetail(); }
 });
 
-updateProfileUI();
-renderSubTabs();
-renderGallery();
+async function sharePin(){
+ if(!selectedPost) return;
+ const url = location.href;
+ try{
+  if(navigator.share){ await navigator.share({title:selectedPost.title, text:selectedPost.prompt, url}); }
+  else{ copyText(url, ()=> showToast("Direct link copied ✓")); }
+ }catch(e){}
+}
 
-const urlParams = new URLSearchParams(window.location.search);
-const pinParam = urlParams.get("pin");
-if (pinParam) openDetail(pinParam);
+function openOwnerModal(){
+ document.getElementById("passError").style.display = "none";
+ document.getElementById("ownerPassInput").value = "";
+ if(isOwner){ openPostEditor(null); }
+ else{
+  document.getElementById("ownerLoginView").style.display = "block";
+  document.getElementById("ownerPanelView").style.display = "none";
+  document.getElementById("ownerModal").classList.add("show");
+  setTimeout(()=> document.getElementById("ownerPassInput").focus(), 100);
+ }
+}
+
+function openPostEditor(item){
+ if(!isOwner){ openOwnerModal(); return; }
+ document.getElementById("ownerLoginView").style.display = "none";
+ document.getElementById("ownerPanelView").style.display = "block";
+ if(item){
+  editingId = item.id;
+  document.getElementById("editorTitle").textContent = "✏️ Edit Post";
+  document.getElementById("savePostBtn").textContent = "Save Changes";
+  document.getElementById("postTitle").value = item.title;
+  document.getElementById("postCat").value = item.category;
+  document.getElementById("postImg").value = item.image;
+  document.getElementById("postPrompt").value = item.prompt;
+  document.getElementById("postTrending").checked = !!item.trending;
+ }else{
+  editingId = null;
+  document.getElementById("editorTitle").textContent = "👑 Add New Post";
+  document.getElementById("savePostBtn").textContent = "+ Publish Post";
+  document.getElementById("postTitle").value = "";
+  document.getElementById("postCat").value = activeCat === "Boys" ? "Boys" : "Girls";
+  document.getElementById("postImg").value = "";
+  document.getElementById("postPrompt").value = "";
+  document.getElementById("postTrending").checked = false;
+ }
+ previewPostImg();
+ document.getElementById("ownerModal").classList.add("show");
+}
+
+function closeOwnerModal(){ document.getElementById("ownerModal").classList.remove("show"); }
+
+function checkOwnerLogin(){
+ const pass = document.getElementById("ownerPassInput").value.trim();
+ if(pass === OWNER_PASS){
+  isOwner = true;
+  sessionStorage.setItem("ms_owner_logged", "true");
+  updateOwnerUI();
+  render();
+  if(selectedPost) refreshDetailUI();
+  openPostEditor(null);
+  showToast("Owner Mode Active 👑");
+ }else{ document.getElementById("passError").style.display = "block"; }
+}
+
+function logoutOwner(){
+ isOwner = false;
+ sessionStorage.removeItem("ms_owner_logged");
+ updateOwnerUI();
+ closeOwnerModal();
+ render();
+ if(selectedPost) refreshDetailUI();
+ showToast("Logged out");
+}
+
+function previewPostImg(){
+ const url = document.getElementById("postImg").value.trim();
+ const img = document.getElementById("imgPreview");
+ if(url){ img.src = url; img.style.display = "block"; }
+ else{ img.style.display = "none"; }
+}
+
+function handleLocalUpload(e){
+ const file = e.target.files[0];
+ if(!file) return;
+ const reader = new FileReader();
+ reader.onload = (ev)=>{
+  const img = new Image();
+  img.onload = ()=>{
+   const canvas = document.createElement("canvas");
+   const maxW = 650;
+   const scale = Math.min(1, maxW / img.width);
+   canvas.width = img.width * scale;
+   canvas.height = img.height * scale;
+   canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+   document.getElementById("postImg").value = canvas.toDataURL("image/jpeg", 0.72);
+   previewPostImg();
+   showToast("Photo ready ✓");
+  };
+  img.src = ev.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+async function savePostForm(){
+ const title = document.getElementById("postTitle").value.trim();
+ const category = document.getElementById("postCat").value;
+ const image = document.getElementById("postImg").value.trim();
+ const prompt = document.getElementById("postPrompt").value.trim();
+ const trending = document.getElementById("postTrending").checked;
+ if(!title || !image || !prompt){ showToast("Fill Title, Image & Prompt!"); return; }
+
+ let postObj;
+ if(editingId){
+  const idx = posts.findIndex(p => p.id === editingId);
+  if(idx !== -1){
+   postObj = { ...posts[idx], title, category, image, prompt, trending };
+   posts[idx] = postObj;
+  }
+  showToast("Post updated ✓");
+ }else{
+  postObj = {
+   id: "post-" + Date.now(),
+   category,
+   title,
+   image,
+   prompt,
+   likes: 0,
+   trending,
+   createdAt: Date.now(),
+   comments: []
+  };
+  posts.unshift(postObj);
+  showToast("Published ✓");
+ }
+
+ saveCache();
+ render();
+ closeOwnerModal();
+ if(postObj) await savePostToFirebase(postObj);
+}
+
+function loadDirectLink(){
+ const id = new URLSearchParams(location.search).get("pin");
+ if(id){
+  const item = posts.find(p => p.id === id);
+  if(item) openPin(item, false);
+ }
+}
+
+posts = shufflePosts(posts);
+updateOwnerUI();
+render();
+loadDirectLink();
+syncFromFirebase();
 </script>
+
 </body>
 </html>
