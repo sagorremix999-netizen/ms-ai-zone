@@ -2,375 +2,2256 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MS AI Zone - AI Image Prompts</title>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0614" />
+  <meta name="description" content="MS AI Zone — Dream · Create · Explore AI Image Prompts." />
+  <title>MS AI Zone — Dream · Create · Explore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #222; padding-bottom: 68px; -webkit-tap-highlight-color: transparent; }
-    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #eee; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .logo { font-size: 1.25rem; font-weight: 800; color: #e60023; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
-    .search-wrap { flex: 1; min-width: 180px; }
-    .search-wrap input { width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid #ddd; background: #f4f4f4; font-size: 0.92rem; outline: none; }
-    .search-wrap input:focus { border-color: #e60023; background: #fff; }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn { border: none; border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
-    .btn-ghost { background: #f2f2f2; color: #222; }
-    .btn-ghost:hover { background: #e5e5e5; }
-    .btn-primary { background: #e60023; color: #fff; }
-    .btn-primary:hover { background: #ad081b; }
-    .ig-pill { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
-    .cat-bar { display: flex; gap: 8px; padding: 12px 14px 4px; overflow-x: auto; }
-    .cat-btn { border: none; border-radius: 999px; padding: 8px 16px; font-size: 0.9rem; font-weight: 600; background: #f2f2f2; color: #333; cursor: pointer; }
-    .cat-btn.active { background: #111; color: #fff; }
-    .admin-bar { display: none; padding: 8px 14px; background: #fff4f5; border-bottom: 1px solid #ffd6da; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; }
-    .admin-bar.show { display: flex; }
-    .masonry { column-count: 2; column-gap: 12px; padding: 12px 14px; }
-    @media (min-width: 640px) { .masonry { column-count: 3; } }
-    @media (min-width: 960px) { .masonry { column-count: 4; } }
-    @media (min-width: 1280px) { .masonry { column-count: 5; } }
-    .card { break-inside: avoid; margin-bottom: 14px; border-radius: 16px; overflow: hidden; background: #fafafa; border: 1px solid #eee; cursor: pointer; position: relative; transition: transform 0.15s; }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
-    .card img { width: 100%; display: block; object-fit: cover; background: #eaeaea; }
-    .badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; z-index: 2; }
-    .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: #fff; }
-    .badge-new { background: #10b981; }
-    .badge-trend { background: #f59e0b; }
-    .card-body { padding: 10px; }
-    .card-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; color: #111; }
-    .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #666; }
-    .empty { text-align: center; padding: 48px 16px; color: #777; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 20px; max-width: 680px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; position: relative; }
-    .modal-close { position: sticky; top: 0; float: right; border: none; background: #eee; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
-    .detail-img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 14px; background: #111; cursor: zoom-in; margin: 8px 0 12px; }
-    .prompt-box { background: #f6f6f6; border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; font-size: 0.88rem; line-height: 1.45; white-space: pre-wrap; margin: 10px 0; }
-    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
-    .comments-sec { border-top: 1px solid #eee; padding-top: 12px; }
-    .comment-item { background: #f9f9f9; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.86rem; }
-    .comment-reply { margin-top: 6px; padding-left: 10px; border-left: 3px solid #e60023; color: #333; font-size: 0.83rem; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 10px; font-size: 0.9rem; font-family: inherit; }
-    .zoom-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 200; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+    :root {
+      color-scheme: dark;
+      --bg: #0b0614;
+      --bg-card: #150d24;
+      --bg-input: #11091f;
+      --surface: rgba(24, 15, 42, 0.9);
+      --line: rgba(182, 130, 255, 0.22);
+      --line-strong: rgba(196, 140, 255, 0.5);
+      --text: #f8f5ff;
+      --muted: #a99bc2;
+      --purple: #9333ea;
+      --purple-light: #c084fc;
+      --pink: #ec4899;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --orange: #f97316;
+      --glow: 0 8px 26px rgba(147, 51, 234, 0.45);
+      --grad: linear-gradient(145deg, #a855f7 0%, #8b5cf6 45%, #d946ef 100%);
+      --grad-green: linear-gradient(145deg, #4ade80 0%, #16a34a 100%);
+      --insta-grad: linear-gradient(135deg, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5 100%);
+      --gloss-3d:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(28, 7, 54, 0.45),
+        0 6px 16px rgba(0, 0, 0, 0.55),
+        0 0 20px rgba(168, 85, 247, 0.38);
+      --surface-3d:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.45),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      overflow-x: hidden;
+      padding-bottom: 98px;
+      position: relative;
+    }
+
+    /* Ambient Breathing Neon Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.34;
+      will-change: transform, opacity;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -80px;
+      background: radial-gradient(circle, #9333ea, transparent 70%);
+      animation: breathe1 11s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 320px; height: 320px;
+      top: 18%; right: -110px;
+      background: radial-gradient(circle, #ec4899, transparent 70%);
+      animation: breathe2 14s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 360px; height: 360px;
+      bottom: -100px; left: 20%;
+      background: radial-gradient(circle, #6d28d9, transparent 70%);
+      animation: breathe1 16s ease-in-out infinite reverse;
+    }
+    @keyframes breathe1 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.28; }
+      50% { transform: translate(24px, 18px) scale(1.14); opacity: 0.42; }
+    }
+    @keyframes breathe2 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.22; }
+      50% { transform: translate(-22px, 24px) scale(1.16); opacity: 0.38; }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    @keyframes instaPulse {
+      0%, 100% { transform: translateY(0px) scale(1); box-shadow: inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 6px rgba(60,0,40,0.45), 0 8px 22px rgba(214, 41, 118, 0.55); }
+      50% { transform: translateY(-4px) scale(1.04); box-shadow: inset 0 2px 3px rgba(255,255,255,0.6), inset 0 -3px 6px rgba(60,0,40,0.45), 0 12px 28px rgba(214, 41, 118, 0.8); }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .btn-3d {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px) scale(0.94) !important;
+      filter: brightness(1.08);
+    }
+
+    /* Full-width Edge-to-Edge Shell for Larger Images */
+    .app-shell {
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      padding: 0 3px;
+    }
+
+    /* Clean Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 6, 20, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.16);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .header-inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.22rem;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(40, 5, 75, 0.65);
+      box-shadow: var(--gloss-3d);
+      flex-shrink: 0;
+      animation: floatSoft 3.8s ease-in-out infinite;
+    }
+    .brand-info { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(168, 85, 247, 0.35);
+    }
+    .brand-title span {
+      background: linear-gradient(135deg, #e9d5ff, #c084fc 50%, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-size: 0.61rem; color: var(--muted); font-weight: 600; margin-top: 2px; white-space: nowrap; }
+    .admin-pill-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(217, 70, 239, 0.35));
+      border: 1px solid rgba(233, 213, 255, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 3px 10px rgba(147, 51, 234, 0.4);
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: #fff;
+      width: fit-content;
+    }
+    body.admin-mode .brand-sub { display: none; }
+    body.admin-mode .admin-pill-badge { display: inline-flex; }
+
+    /* Header Right: + (Admin Only), M (Admin Login), Menu */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hdr-plus-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: none;
+      place-items: center;
+      background: var(--grad);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: var(--gloss-3d);
+    }
+    body.admin-mode .hdr-plus-btn { display: grid; }
+
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--grad);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--gloss-3d);
+    }
+    .dots-btn {
+      width: 30px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      font-size: 1.25rem;
+    }
+
+    /* MS Admin Dropdown */
+    .menu-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 215px;
+      padding: 10px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #21133b, #120922);
+      border: 1px solid var(--line-strong);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 18px 42px rgba(0, 0, 0, 0.7), var(--glow);
+      z-index: 80;
+    }
+    .menu-dropdown[hidden] { display: none; }
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 13px;
+      text-align: left;
+      transition: background 0.18s;
+    }
+    .menu-item:hover { background: rgba(168, 85, 247, 0.22); }
+    .menu-ms-box {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--grad);
+      box-shadow: var(--gloss-3d);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .menu-item strong { display: block; font-size: 0.85rem; }
+    .menu-item small { display: block; font-size: 0.68rem; color: var(--muted); }
+
+    /* Welcome Admin Banner (Admin Only) */
+    .admin-welcome-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      margin: 10px 4px 8px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(109, 40, 217, 0.45), rgba(28, 15, 52, 0.92));
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--surface-3d);
+      font-size: 0.78rem;
+    }
+    body.admin-mode .admin-welcome-banner { display: flex; }
+    .admin-welcome-banner strong { color: #fff; }
+    .admin-welcome-banner span { color: #dfd0f5; }
+
+    /* Active Search Filter Tag */
+    .active-search-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 13px;
+      margin: 0 4px 10px;
+      border-radius: 14px;
+      background: rgba(147, 51, 234, 0.18);
+      border: 1px solid var(--line-strong);
+      font-size: 0.78rem;
+    }
+    .active-search-bar.show { display: flex; }
+    .active-search-bar button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Category & Sort Row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 10px 4px 12px;
+    }
+    .category-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 3px 1px;
+    }
+    .category-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, #251740, #140b24);
+      border: 1px solid rgba(196, 140, 255, 0.25);
+      box-shadow: var(--surface-3d);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e5daf7;
+      white-space: nowrap;
+    }
+    .cat-pill.active {
+      background: var(--grad);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--gloss-3d);
+    }
+    .sort-pill {
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, #251740, #140b24);
+      border: 1px solid rgba(196, 140, 255, 0.28);
+      box-shadow: var(--surface-3d);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* GUARANTEED 2-Column (Left & Right) Masonry Grid */
+    .masonry, .more-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      align-items: start;
+    }
+    @media (min-width: 720px) {
+      .masonry, .more-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    @media (min-width: 1040px) {
+      .masonry {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+    .masonry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    @media (min-width: 720px) { .masonry-col { gap: 10px; } }
+
+    .pin-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid rgba(196, 140, 255, 0.24);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        0 10px 24px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .pin-card:hover {
+      border-color: rgba(216, 180, 254, 0.65);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Purple Shimmer Skeleton Loader */
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      background: linear-gradient(110deg, #190f2e 25%, #2b184d 50%, #190f2e 75%);
+      background-size: 200% 100%;
+      animation: shimmerWave 1.4s ease-in-out infinite;
+    }
+    .card-img-wrap.loaded {
+      min-height: 0;
+      animation: none;
+      background: var(--bg-card);
+    }
+    @keyframes shimmerWave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .pin-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 255px;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+    .pin-card img.ready { opacity: 1; }
+    .pin-card:hover img.ready { transform: scale(1.03); }
+
+    .img-fallback-box {
+      min-height: 255px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 12px 46px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 25%, rgba(147, 51, 234, 0.38), #140b24 75%);
+      color: var(--purple-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* 3D Glossy Badges on Card */
+    .card-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      gap: 5px;
+      z-index: 3;
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.61rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.45);
+    }
+    .badge-new { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .badge-trend { background: linear-gradient(135deg, #fb923c, #ea580c); }
+
+    /* Admin 3D Edit/Delete Icons on Card */
+    .card-admin-actions {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: none;
+      gap: 6px;
+      z-index: 4;
+    }
+    body.admin-mode .card-admin-actions { display: flex; }
+    .card-circle-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: rgba(18, 10, 32, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.5);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+    .card-circle-btn.edit:hover { background: var(--purple); }
+    .card-circle-btn.del:hover { background: #dc2626; }
+
+    /* Bottom Overlay on Card (Only Likes + Share) */
+    .card-bottom {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .card-like-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 8, 26, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 4px 10px rgba(0,0,0,0.45);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      pointer-events: auto;
+    }
+    .card-share-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: rgba(14, 8, 26, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 4px 10px rgba(0,0,0,0.45);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      pointer-events: auto;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      margin: 12px 4px 0;
+    }
+
+    /* 3D Floating Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 60;
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(31, 18, 56, 0.94), rgba(14, 8, 26, 0.96));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
+        0 14px 36px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(147, 51, 234, 0.24);
+    }
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 15px;
+      color: var(--muted);
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+    .bnav-btn svg {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .bnav-btn.active {
+      color: #fff;
+      background: linear-gradient(155deg, rgba(168, 85, 247, 0.42), rgba(109, 40, 217, 0.24));
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 4px 12px rgba(147, 51, 234, 0.32);
+    }
+    .bnav-btn.active svg {
+      transform: translateY(-1px) scale(1.08);
+      filter: drop-shadow(0 4px 8px rgba(192, 132, 252, 0.65));
+    }
+
+    /* Center 3D Glowing Floating Instagram Button */
+    .bnav-insta {
+      width: 50px;
+      height: 50px;
+      margin: -22px auto 0;
+      border-radius: 50%;
+      background: var(--insta-grad);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      border: 3px solid #160c29;
+      animation: instaPulse 3.4s ease-in-out infinite;
+    }
+    .bnav-insta svg {
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    }
+
+    /* ============================================================
+       NEW TOP FROSTED-BLUR SEARCH OVERLAY WITH HISTORY & SLIDE-DOWN DISMISS
+       ============================================================ */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      /* Translucent frosted blur so previous UI stays softly visible behind */
+      background: rgba(11, 6, 20, 0.46);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      padding: max(14px, env(safe-area-inset-top)) 14px 24px;
+      opacity: 0;
+      transition: opacity 0.26s ease;
+    }
+    .search-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+    .search-overlay.closing {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .search-top-panel {
+      width: min(640px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: searchPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .search-overlay.closing .search-top-panel {
+      animation: searchPanelDownOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes searchPanelIn {
+      from { transform: translateY(-22px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes searchPanelDownOut {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(130px) scale(0.96); opacity: 0; }
+    }
+
+    .search-bar-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input-shell {
+      position: relative;
+      flex: 1;
+    }
+    .search-input-shell svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .search-input-shell input {
+      width: 100%;
+      height: 46px;
+      padding: 0 38px 0 42px;
+      border-radius: 999px;
+      background: rgba(23, 14, 42, 0.78);
+      border: 1.5px solid var(--line-strong);
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.48),
+        0 8px 24px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(168, 85, 247, 0.25);
+      font-size: 0.9rem;
+      color: #fff;
+      outline: none;
+    }
+    .search-input-shell input::placeholder { color: #b9a9d4; }
+    .search-input-shell input:focus {
+      border-color: var(--purple-light);
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.48),
+        0 0 24px rgba(192, 132, 252, 0.42);
+    }
+    .search-input-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e9d5ff;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+    }
+    .search-input-clear[hidden] { display: none; }
+
+    /* Top-Right Corner 3D Close (✕) Button */
+    .search-close-x {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(155deg, rgba(48, 28, 84, 0.92), rgba(22, 12, 40, 0.92));
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      box-shadow: var(--surface-3d);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Search History Section (Transparent Glass Over Blurred UI) */
+    .history-section {
+      background: rgba(20, 12, 36, 0.45);
+      border: 1px solid rgba(196, 140, 255, 0.22);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      letter-spacing: 0.03em;
+    }
+    .history-clear-all {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+    .history-clear-all:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 48vh;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(196, 140, 255, 0.14);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .history-item:hover {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(196, 140, 255, 0.38);
+    }
+    .history-term-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f3ecff;
+      min-width: 0;
+    }
+    .history-term-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .history-del-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: var(--muted);
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .history-del-btn:hover { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .history-empty {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    /* Modals & Smooth Mobile Slide-Up Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(5, 2, 12, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 14px; }
+    }
+    .modal-backdrop.open { display: flex; animation: fadeBg 0.2s ease; }
+    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+
+    .dialog-card {
+      width: min(460px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 12px 18px max(22px, env(safe-area-inset-bottom));
+      border-radius: 26px 26px 0 0;
+      background: linear-gradient(165deg, #21123b, #110820 75%);
+      border-top: 1px solid rgba(216, 180, 254, 0.45);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.22), 0 -12px 50px rgba(0, 0, 0, 0.75), var(--glow);
+      animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 640px) {
+      .dialog-card { border-radius: 24px; border: 1px solid var(--line-strong); padding: 18px; }
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(45px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(216, 180, 254, 0.35);
+      margin: 0 auto 12px;
+    }
+    @media (min-width: 640px) { .sheet-handle { display: none; } }
+
+    /* Detail Fullscreen Modal */
+    .detail-backdrop { padding: 0; align-items: stretch; }
+    .detail-sheet {
+      width: min(760px, 100%);
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 720px) {
+      .detail-backdrop { padding: 14px; align-items: center; }
+      .detail-sheet { height: 94vh; border-radius: 26px; border: 1px solid var(--line-strong); box-shadow: 0 24px 70px rgba(0,0,0,0.75); }
+    }
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(11, 6, 20, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .detail-topbar .back-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(160deg, #251740, #140b24);
+      border: 1px solid var(--line);
+      box-shadow: var(--surface-3d);
+      display: grid; place-items: center; font-size: 1.15rem;
+    }
+    .detail-topbar .mini-brand { display: flex; align-items: center; gap: 7px; margin-right: auto; font-weight: 800; font-size: 0.95rem; }
+    .detail-topbar .mini-logo { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); box-shadow: var(--gloss-3d); display: grid; place-items: center; font-size: 0.85rem; }
+    .detail-topbar .mini-brand span { color: var(--purple-light); }
+
+    .detail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 3px 40px;
+    }
+    .detail-hero-img {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #130b22;
+      border: 1px solid rgba(196, 140, 255, 0.3);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68);
+      cursor: pointer;
+      user-select: none;
+    }
+    .detail-hero-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      max-height: 78vh;
+      object-fit: cover;
+    }
+    .detail-hero-fallback {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, rgba(147, 51, 234, 0.35), #130b22 75%);
+      color: var(--purple-light);
+      font-weight: 700;
+    }
+    .zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(14, 8, 26, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f3e8ff;
+    }
+
+    .detail-inner-pad { padding: 0 6px; }
+
+    /* 3D Pop-up Floating Heart Burst */
+    .heart-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.9));
+    }
+    .heart-burst.pop {
+      animation: heartPop 0.85s cubic-bezier(0.17, 0.89, 0.32, 1.35) forwards;
+    }
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+      35% { transform: translate(-50%, -55%) scale(1.25); opacity: 1; }
+      65% { transform: translate(-50%, -65%) scale(1.05); opacity: 0.95; }
+      100% { transform: translate(-50%, -95%) scale(1.4); opacity: 0; }
+    }
+
+    /* Detail 3D Action Bar */
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 11px 0 12px;
+      flex-wrap: wrap;
+    }
+    .act-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, #271844, #140b24);
+      border: 1px solid rgba(196, 140, 255, 0.28);
+      box-shadow: var(--surface-3d);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .act-pill.save-btn {
+      margin-left: auto;
+      background: var(--grad);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      box-shadow: var(--gloss-3d);
+    }
+    .act-pill.admin-only { display: none; }
+    body.admin-mode .act-pill.admin-only { display: inline-flex; }
+
+    /* Compact Prompt Box */
+    .sec-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+    .copy-stat-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .prompt-card {
+      position: relative;
+      padding: 9px 34px 9px 11px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #110920, #190e2e);
+      border: 1px solid var(--line-strong);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+      font-size: 0.79rem;
+      line-height: 1.4;
+      color: #ede5fb;
+      white-space: pre-wrap;
+      max-height: 82px;
+      overflow-y: auto;
+      margin-bottom: 9px;
+    }
+    .prompt-mini-copy {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      color: var(--purple-light);
+      padding: 3px;
+    }
+    .btn-full-purple {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--grad);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--gloss-3d);
+    }
+    .btn-full-purple.copied-state {
+      background: var(--grad-green);
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5),
+        inset 0 -3px 6px rgba(5, 60, 25, 0.45),
+        0 6px 20px rgba(34, 197, 94, 0.55);
+    }
+
+    /* Comments */
+    .comments-block { margin-top: 16px; }
+    .comment-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .comment-input-row input {
+      flex: 1;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #10081e, #1a0f2e);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .send-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--grad);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: var(--gloss-3d);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .comment-item {
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: linear-gradient(160deg, rgba(35, 22, 60, 0.65), rgba(18, 10, 32, 0.75));
+      border: 1px solid var(--line);
+      font-size: 0.79rem;
+      margin-bottom: 7px;
+    }
+    .admin-reply {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-left: 2.5px solid var(--purple-light);
+      border-radius: 0 8px 8px 0;
+      background: rgba(147, 51, 234, 0.16);
+      font-size: 0.75rem;
+    }
+    .comment-tools { display: flex; gap: 6px; margin-top: 6px; }
+    .mini-chip { padding: 3px 9px; border-radius: 7px; border: 1px solid var(--line); font-size: 0.68rem; color: var(--purple-light); }
+
+    /* More to Explore (Guaranteed Large Left & Right 2-Column) */
+    .more-explore-wrap { margin-top: 18px; }
+    .more-grid { margin-top: 10px; }
+    .more-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 255px;
+      object-fit: cover;
+    }
+
+    /* Dialog Header & Form */
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .dialog-head h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .close-x { font-size: 1.45rem; color: var(--muted); padding: 2px 6px; }
+
+    .edit-top-grid {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .preview-thumb {
+      width: 108px;
+      height: 154px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #120a20;
+      border: 1px solid var(--line-strong);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+    .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .preview-thumb img.loaded { display: block; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.74rem; font-weight: 700; color: #d7c7ee; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--purple-light); }
+    .field textarea { resize: vertical; min-height: 84px; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sel-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, #251740, #140b24);
+      border: 1px solid var(--line);
+      box-shadow: var(--surface-3d);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #d8c8f0;
+    }
+    .sel-pill.active {
+      background: var(--grad);
+      border-color: rgba(255,255,255,0.35);
+      box-shadow: var(--gloss-3d);
+      color: #fff;
+    }
+
+    .dialog-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn-cancel {
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #271a42, #150d26);
+      border: 1px solid var(--line);
+      box-shadow: var(--surface-3d);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Zoom Overlay */
+    .zoom-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.96);
+      padding: 8px;
+    }
     .zoom-overlay.open { display: flex; }
-    .zoom-overlay img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+    .zoom-overlay img { max-width: 98vw; max-height: 96vh; object-fit: contain; }
+
+    /* 3D Glossy Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translate(-50%, 16px);
+      z-index: 150;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #3b196b, #1d0c38);
+      border: 1px solid rgba(216, 180, 254, 0.48);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 10px 28px rgba(0,0,0,0.6), var(--glow);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">MS AI Zone</div>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search prompts, styles, boys, girls..." />
-    </div>
-    <div class="header-actions">
-      <button class="btn btn-ghost" onclick="openModal('howToModal')">How to use?</button>
-      <a class="btn ig-pill" href="https://www.instagram.com/ms_ai_zone/" target="_blank" rel="noopener">Follow @ms_ai_zone</a>
-      <button class="btn btn-ghost" id="adminAuthBtn" onclick="handleAdminAuthClick()">Admin</button>
+
+  <!-- Shared 3D SVG Gradients -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="g3dPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f0abfc"/>
+        <stop offset="50%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#6d28d9"/>
+      </linearGradient>
+      <linearGradient id="g3dPink" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fda4af"/>
+        <stop offset="50%" stop-color="#f43f5e"/>
+        <stop offset="100%" stop-color="#be123c"/>
+      </linearGradient>
+      <linearGradient id="g3dCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="50%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Ambient Breathing Background Glow -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Clean Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="./" class="brand">
+        <div class="brand-logo">M</div>
+        <div class="brand-info">
+          <div class="brand-title">MS AI <span>Zone</span></div>
+          <div class="brand-sub">Dream · Create · Explore</div>
+          <div class="admin-pill-badge">👑 Admin Mode</div>
+        </div>
+      </a>
+
+      <!-- Right: + (Admin Only), M (Admin Login), Menu -->
+      <div class="header-right">
+        <button class="hdr-plus-btn btn-3d" id="topAddBtn" aria-label="Add New Post" title="Add New Post">＋</button>
+        <button class="avatar-btn btn-3d" id="headerAdminBtn" aria-label="MS Admin Access" title="MS Admin Login">M</button>
+        <button class="dots-btn btn-3d" id="menuToggleBtn" aria-label="Menu">⋮</button>
+        <div class="menu-dropdown" id="menuDropdown" hidden>
+          <button class="menu-item" id="menuAdminBtn">
+            <span class="menu-ms-box">M</span>
+            <span><strong>MS</strong><small>MS Admin Access</small></span>
+          </button>
+          <button class="menu-item" id="menuLogoutBtn" style="display:none">
+            <span class="menu-ms-box" style="background:linear-gradient(135deg,#f87171,#dc2626)">⎋</span>
+            <span><strong>Logout</strong><small>Exit Admin Mode</small></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <div class="admin-bar" id="adminBar">
-    <span>Admin Logged In</span>
-    <div style="display:flex;gap:8px;">
-      <button class="btn btn-primary" onclick="openModal('uploadModal')">+ New Post</button>
-      <button class="btn btn-ghost" onclick="logoutAdmin()">Logout</button>
+  <main class="app-shell">
+    <!-- Admin Welcome Banner -->
+    <div class="admin-welcome-banner">
+      <span>👑</span>
+      <div><strong>Welcome Admin!</strong> <span>Manage your posts easily.</span></div>
+    </div>
+
+    <!-- Category Filter Pills + Popularity Sort -->
+    <div class="filter-row">
+      <div class="category-bar">
+        <button class="cat-pill btn-3d active" data-category="All">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>
+          All
+        </button>
+        <button class="cat-pill btn-3d" data-category="Girls">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#g3dPink)" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="9" r="5.5"/><line x1="12" y1="14.5" x2="12" y2="21"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+          For Girls
+        </button>
+        <button class="cat-pill btn-3d" data-category="Boys">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#g3dCyan)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><line x1="14" y1="10" x2="20" y2="4"/><polyline points="15 4 20 4 20 9"/></svg>
+          For Boys
+        </button>
+      </div>
+      <button class="sort-pill btn-3d" id="sortToggleBtn" title="Switch Sort">⚡ Latest</button>
+    </div>
+
+    <!-- Active Search Chip -->
+    <div class="active-search-bar" id="activeSearchBar">
+      <span id="activeSearchText"></span>
+      <button type="button" id="clearExploreFilter">Clear ×</button>
+    </div>
+
+    <!-- Large 2-Column Masonry Image Feed -->
+    <div id="masonryGrid" class="masonry"></div>
+    <div id="emptyState" class="empty-state">No prompts found.</div>
+  </main>
+
+  <!-- 3D Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn btn-3d active" id="navHome">
+      <svg viewBox="0 0 24 24" fill="url(#g3dPurple)"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14.5v-6h-5v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn btn-3d" id="navExplore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g3dCyan)" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7.5" fill="rgba(56,189,248,0.16)"/><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"/></svg>
+      <span>Explore</span>
+    </button>
+    <a class="bnav-insta btn-3d" href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer" aria-label="Follow @ms_ai_zone on Instagram" title="Instagram: @ms_ai_zone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" ry="5.5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <circle cx="17.5" cy="6.5" r="0.8" fill="#fff"></circle>
+      </svg>
+    </a>
+    <button class="bnav-btn btn-3d" id="navSaved">
+      <svg viewBox="0 0 24 24" fill="url(#g3dPink)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span>Saved</span>
+    </button>
+    <button class="bnav-btn btn-3d" id="navProfile">
+      <svg viewBox="0 0 24 24" fill="url(#g3dPurple)"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- NEW Top Frosted-Blur Search Overlay (No Search/Reset Buttons, Shows History, Top-Right ✕ Slides Down) -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search prompts">
+    <div class="search-top-panel" id="searchTopPanel">
+      <form class="search-bar-header" id="exploreForm">
+        <div class="search-input-shell">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="url(#g3dCyan)" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"/></svg>
+          <input type="search" id="exploreSearchInput" placeholder="Search AI prompts..." enterkeyhint="search" autocomplete="off" />
+          <button type="button" class="search-input-clear" id="searchInputClearBtn" hidden aria-label="Clear text">×</button>
+        </div>
+        <button type="button" class="search-close-x btn-3d" id="closeSearchOverlayBtn" aria-label="Close search">✕</button>
+      </form>
+
+      <div class="history-section">
+        <div class="history-header">
+          <span>🕒 Recent Searches</span>
+          <button type="button" class="history-clear-all" id="clearAllHistoryBtn" hidden>Clear All</button>
+        </div>
+        <div class="history-list" id="searchHistoryList"></div>
+      </div>
     </div>
   </div>
 
-  <div class="cat-bar">
-    <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">All</button>
-    <button class="cat-btn" data-cat="girls" onclick="setCategory('girls', this)">Girls</button>
-    <button class="cat-btn" data-cat="boys" onclick="setCategory('boys', this)">Boys</button>
-  </div>
-
-  <main id="feed" class="masonry"></main>
-  <div id="emptyState" class="empty" style="display:none;">No prompts found.</div>
-
-  <!-- Post Detail Modal -->
-  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
-      <h2 id="detailTitle" style="font-size:1.15rem;margin-bottom:4px;"></h2>
-      <div id="detailBadges" style="display:flex;gap:6px;margin-bottom:6px;"></div>
-      <img id="detailImg" class="detail-img" src="" alt="AI Prompt" onclick="openZoom(this.src)" title="Click to zoom full screen" />
-      <div class="prompt-box" id="detailPrompt"></div>
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="copyPrompt()">Copy Prompt</button>
-        <button class="btn btn-ghost" id="likeBtn" onclick="toggleLike()">&#10084; Like (<span id="detailLikes">0</span>)</button>
-        <button class="btn btn-ghost" onclick="openZoom(document.getElementById('detailImg').src)">Full Screen</button>
-        <button class="btn btn-ghost" id="deletePostBtn" style="display:none;color:#e60023;" onclick="deleteCurrentPost()">Delete Post</button>
+  <!-- Image Detail Fullscreen Modal -->
+  <div class="modal-backdrop detail-backdrop" id="detailModal">
+    <div class="detail-sheet">
+      <div class="detail-topbar">
+        <button class="back-btn btn-3d" data-close="detailModal">←</button>
+        <div class="mini-brand"><span class="mini-logo">M</span> MS AI <span>Zone</span></div>
+        <button class="dots-btn btn-3d" id="detailCopyLinkBtn" title="Copy Link">•••</button>
+        <button class="avatar-btn btn-3d" id="detailAdminBtn" style="width:31px;height:31px;font-size:0.8rem" title="MS Admin">M</button>
       </div>
-      <div class="comments-sec">
-        <h3 style="font-size:0.95rem;margin-bottom:8px;">Comments</h3>
-        <div id="commentsList"></div>
-        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
-          <input type="text" id="commentName" placeholder="Your name (optional)" style="flex:1;min-width:120px;padding:8px;border:1px solid #ddd;border-radius:8px;" />
-          <input type="text" id="commentText" placeholder="Write a comment..." style="flex:2;min-width:180px;padding:8px;border:1px solid #ddd;border-radius:8px;" />
-          <button class="btn btn-primary" onclick="submitComment()">Post</button>
+
+      <div class="detail-scroll" id="detailScroll">
+        <div class="detail-hero-img" id="detailImgBox">
+          <img id="detailImg" src="" alt="AI Prompt" />
+          <div class="detail-hero-fallback" id="detailHeroFallback" style="display:none">
+            <span style="font-size:2.2rem">✦</span>
+            <span id="detailFallbackTitle">AI Prompt</span>
+          </div>
+          <div class="heart-burst" id="heartBurst">
+            <svg width="88" height="88" viewBox="0 0 24 24" fill="url(#g3dPink)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <button type="button" class="zoom-chip btn-3d" id="openZoomBtn">⤢ Zoom</button>
+        </div>
+
+        <div class="detail-inner-pad">
+          <div class="detail-actions">
+            <button class="act-pill btn-3d" id="likeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="url(#g3dPink)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span id="likeCount">0</span>
+            </button>
+            <button class="act-pill btn-3d" id="commentJumpBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="url(#g3dCyan)"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+              <span id="commentCountTop">0</span>
+            </button>
+            <button class="act-pill btn-3d" id="shareBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="url(#g3dPurple)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share
+            </button>
+            <button class="act-pill btn-3d admin-only" id="detailEditBtn">✎ Edit</button>
+            <button class="act-pill btn-3d admin-only" id="detailDelBtn" style="color:#fda4af">🗑</button>
+            <button class="act-pill btn-3d save-btn" id="saveBtn">🔖 Save</button>
+          </div>
+
+          <div class="sec-head-row">
+            <div class="sec-label">✦ AI Prompt</div>
+            <div class="copy-stat-chip" id="copyCountChip">📋 0 copies</div>
+          </div>
+          <div class="prompt-card">
+            <div id="detailPrompt"></div>
+            <button class="prompt-mini-copy btn-3d" id="miniCopyBtn" title="Copy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <button class="btn-full-purple btn-3d" id="copyPromptBtn">❐ Copy Prompt</button>
+
+          <div class="comments-block" id="commentsSection">
+            <div class="sec-label" style="color:#fff">💬 Comments (<span id="commentCountTitle">0</span>)</div>
+            <form class="comment-input-row" id="commentForm">
+              <input type="text" id="commentInput" placeholder="Write a comment..." maxlength="240" required />
+              <button type="submit" class="send-circle btn-3d" aria-label="Send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </form>
+            <div id="commentsList"></div>
+          </div>
+        </div>
+
+        <div class="more-explore-wrap">
+          <div class="sec-label" style="padding:0 6px">✦ More to Explore</div>
+          <div class="more-grid" id="moreGrid"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- How to Use Modal -->
-  <div class="modal-backdrop" id="howToModal" onclick="if(event.target===this)closeModal('howToModal')">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal('howToModal')">&times;</button>
-      <h2 style="margin-bottom:10px;">How to use MS AI Zone?</h2>
-      <ol style="padding-left:18px;line-height:1.7;font-size:0.93rem;">
-        <li>Browse the Pinterest-style gallery or filter by <b>All / Girls / Boys</b> or search by keyword.</li>
-        <li>Tap any image to view it clearly (tap again for <b>Full-Screen Zoom</b>).</li>
-        <li>Click <b>Copy Prompt</b> to copy the exact AI prompt.</li>
-        <li>Paste the prompt into <b>Gemini, ChatGPT, or Bing Image Creator</b> along with your photo or idea to generate your image!</li>
-        <li>Follow <a href="https://www.instagram.com/ms_ai_zone/" target="_blank" style="color:#e60023;font-weight:600;">@ms_ai_zone</a> on Instagram for daily updates.</li>
-      </ol>
-    </div>
-  </div>
-
   <!-- Admin Login Modal -->
-  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
-    <div class="modal" style="max-width:400px;">
-      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
-      <h2 style="margin-bottom:12px;">Admin Login</h2>
-      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="admin@example.com" /></div>
-      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Password" /></div>
-      <div id="loginErr" style="color:#e60023;font-size:0.85rem;margin-bottom:8px;"></div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loginAdmin()">Sign In</button>
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3>👑 MS Admin Access</h3>
+        <button class="close-x" data-close="adminLoginModal">×</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="field"><label>Admin Email</label><input type="email" id="adminEmail" required /></div>
+        <div class="field"><label>Admin Password</label><input type="password" id="adminPass" required /></div>
+        <button type="submit" class="btn-full-purple btn-3d">Sign In as Admin</button>
+      </form>
     </div>
   </div>
 
-  <!-- Admin Upload Modal -->
-  <div class="modal-backdrop" id="uploadModal" onclick="if(event.target===this)closeModal('uploadModal')">
-    <div class="modal" style="max-width:460px;">
-      <button class="modal-close" onclick="closeModal('uploadModal')">&times;</button>
-      <h2 style="margin-bottom:12px;">Upload New Prompt</h2>
-      <div class="form-group"><label>Title</label><input type="text" id="upTitle" placeholder="e.g. Cinematic Neon Portrait" /></div>
-      <div class="form-group"><label>Image URL</label><input type="url" id="upImg" placeholder="https://..." /></div>
-      <div class="form-group"><label>Category</label>
-        <select id="upCat"><option value="girls">Girls</option><option value="boys">Boys</option></select>
+  <!-- Add / Edit Post Modal -->
+  <div class="modal-backdrop" id="postEditorModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3 id="editorHeading">✎ Edit Post</h3>
+        <button class="close-x" data-close="postEditorModal">×</button>
       </div>
-      <div class="form-group"><label>Prompt</label><textarea id="upPrompt" rows="4" placeholder="Enter AI image prompt..."></textarea></div>
-      <div style="display:flex;gap:14px;margin-bottom:12px;font-size:0.88rem;">
-        <label><input type="checkbox" id="upNew" checked /> NEW Badge</label>
-        <label><input type="checkbox" id="upTrend" /> Trending Badge</label>
-      </div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="uploadPost()">Publish Post</button>
+      <form id="postEditorForm">
+        <div class="edit-top-grid">
+          <div class="preview-thumb">
+            <img id="editorPreviewImg" alt="Preview" />
+            <span id="editorPreviewPlaceholder">Preview</span>
+          </div>
+          <div>
+            <div class="field">
+              <label>Title <span style="color:var(--muted);font-weight:500">(Auto if blank)</span></label>
+              <input type="text" id="edTitle" placeholder="Auto-generated from prompt..." maxlength="100" />
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <div class="pill-group" id="edCatGroup">
+                <button type="button" class="sel-pill btn-3d active" data-val="All">All</button>
+                <button type="button" class="sel-pill btn-3d" data-val="Girls">For Girls</button>
+                <button type="button" class="sel-pill btn-3d" data-val="Boys">For Boys</button>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>Badge</label>
+              <div class="pill-group" id="edBadgeGroup">
+                <button type="button" class="sel-pill btn-3d active" data-val="none">None</button>
+                <button type="button" class="sel-pill btn-3d" data-val="new">★ New</button>
+                <button type="button" class="sel-pill btn-3d" data-val="trending">🔥 Trending</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Image URL</label>
+          <input type="url" id="edImgUrl" placeholder="https://example.com/image.jpg" required />
+        </div>
+        <div class="field">
+          <label>Prompt</label>
+          <textarea id="edPrompt" placeholder="Write the AI prompt here..." required></textarea>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="submit" class="btn-full-purple btn-3d" id="editorSubmitBtn">💾 Save Changes</button>
+          <button type="button" class="btn-cancel btn-3d" data-close="postEditorModal">Cancel</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Full-Screen Image Zoom -->
-  <div class="zoom-overlay" id="zoomOverlay" onclick="this.classList.remove('open')">
-    <img id="zoomImg" src="" alt="Zoomed Image" />
+  <!-- Google Profile Modal (Strictly Normal User Login) -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="dialog-card" style="text-align:center">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3>User Profile</h3>
+        <button class="close-x" data-close="profileModal">×</button>
+      </div>
+      <div id="profSignedOut">
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px">Sign in with your Google account for upcoming user features. You can still like and comment without signing in.</p>
+        <button class="btn-full-purple btn-3d" id="googleSignInBtn">Continue with Google</button>
+      </div>
+      <div id="profSignedIn" style="display:none">
+        <img id="profPhoto" style="width:70px;height:70px;border-radius:50%;border:2px solid var(--purple-light);box-shadow:var(--glow);margin:0 auto 10px;display:block" src="" alt="" />
+        <h4 id="profName" style="margin-bottom:4px"></h4>
+        <p id="profEmail" style="font-size:0.78rem;color:var(--muted);margin-bottom:14px"></p>
+        <button class="btn-cancel btn-3d" id="googleSignOutBtn" style="width:100%">Sign Out</button>
+      </div>
+    </div>
   </div>
 
-  <script>
-    const ADMIN_UID = "iIAqxTFXVIesTYl9XfB9ywtoZIE3";
+  <!-- Fullscreen Zoom -->
+  <div class="zoom-overlay" id="zoomOverlay"><img id="zoomImg" src="" alt="Zoom" /></div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getDatabase, ref, onValue, push, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
     const firebaseConfig = {
       apiKey: "AIzaSyCwQKiFLmfmclaYQh3ytb47-mnYR-3xnp8",
-      authDomain: "ms-ai-zone" + ".firebaseapp.com",
+      authDomain: "ms-ai-zone.firebaseapp.com",
       databaseURL: "https://ms-ai-zone-default-rtdb.firebaseio.com",
       projectId: "ms-ai-zone",
-      storageBucket: "ms-ai-zone" + ".firebasestorage.app",
+      storageBucket: "ms-ai-zone.appspot.com",
       messagingSenderId: "791154498172",
       appId: "1:791154498172:web:7f282cae35ffd5b40387f9",
       measurementId: "G-YH3QLFMW73"
     };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    const auth = firebase.auth();
+    const ADMIN_UID = "iIAqxTFXVIesTYl9XfB9ywtoZIE3";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
 
     let allPosts = {};
-    let currentCat = "all";
+    let activeCategory = "All";
+    let sortMode = "latest";
+    let searchQuery = "";
+    let showSavedOnly = false;
     let currentPostId = null;
+    let editingPostId = null;
+    let currentUser = null;
     let isAdmin = false;
+    let selectedCat = "All";
+    let selectedBadge = "none";
+    let toastTimer = null;
+    let copyBtnTimer = null;
+    let lastTapTime = 0;
+    let previousBnavId = "navHome";
+    let savedScrollY = 0;
 
-    auth.onAuthStateChanged(user => {
-      isAdmin = !!(user && user.uid === ADMIN_UID);
-      document.getElementById("adminBar").classList.toggle("show", isAdmin);
-      document.getElementById("adminAuthBtn").textContent = isAdmin ? "Admin On" : "Admin";
-      if (currentPostId) openDetail(currentPostId);
-    });
+    const savedKey = "ms_ai_zone_saved_posts";
+    const likedKey = "ms_ai_zone_liked_posts";
+    const roleKey = "ms_ai_zone_login_mode";
+    const historyKey = "ms_ai_zone_search_history";
 
-    db.ref("posts").on("value", snap => {
-      allPosts = snap.val() || {};
-      renderFeed();
-      if (currentPostId && allPosts[currentPostId]) renderComments(allPosts[currentPostId]);
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderFeed);
-
-    function setCategory(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderFeed();
+    const $ = id => document.getElementById(id);
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
     }
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+    function formatCount(n) {
+      n = Number(n) || 0;
+      return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
+    }
+    function normalizeCat(c) {
+      c = String(c || "").toLowerCase();
+      if (c === "girls" || c === "for girls") return "Girls";
+      if (c === "boys" || c === "for boys") return "Boys";
+      return "All";
+    }
+    function autoTitleFromPrompt(promptText) {
+      const cleaned = String(promptText || "")
+        .replace(/[^\w\s-]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 5)
+        .join(" ");
+      if (!cleaned) return "AI Creative Prompt";
+      return cleaned.replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+    function getSaved() { try { return JSON.parse(localStorage.getItem(savedKey) || "[]"); } catch { return []; } }
+    function setSaved(arr) { localStorage.setItem(savedKey, JSON.stringify([...new Set(arr)])); }
+    function getLiked() { try { return JSON.parse(localStorage.getItem(likedKey) || "{}"); } catch { return {}; } }
+    function getSearchHistory() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(historyKey) || "[]");
+        return Array.isArray(arr) ? arr.filter(x => typeof x === "string" && x.trim()) : [];
+      } catch { return []; }
+    }
+    function saveSearchTerm(term) {
+      term = term.trim();
+      if (!term) return;
+      const list = getSearchHistory().filter(x => x.toLowerCase() !== term.toLowerCase());
+      list.unshift(term);
+      localStorage.setItem(historyKey, JSON.stringify(list.slice(0, 12)));
+    }
+    function deleteSearchTerm(term) {
+      const list = getSearchHistory().filter(x => x !== term);
+      localStorage.setItem(historyKey, JSON.stringify(list));
+      renderSearchHistory();
+    }
+    function postUrl(id) { const u = new URL(location.href); u.searchParams.set("pin", id); return u.href; }
 
-    function renderFeed() {
-      const feed = document.getElementById("feed");
-      const empty = document.getElementById("emptyState");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      feed.innerHTML = "";
-      const entries = Object.entries(allPosts).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-      let count = 0;
-      entries.forEach(([id, p]) => {
-        const cat = (p.category || "").toLowerCase();
-        if (currentCat !== "all" && cat !== currentCat) return;
-        const hay = `${p.title || ""} ${p.prompt || ""} ${cat}`.toLowerCase();
-        if (q && !hay.includes(q)) return;
-        count++;
-        const isNew = p.isNew || (p.createdAt && Date.now() - p.createdAt < 7 * 86400000);
-        const isTrend = p.isTrending || (p.likes || 0) >= 10;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.onclick = () => openDetail(id);
-        card.innerHTML = `
-          <div class="badges">
-            ${isNew ? '<span class="badge badge-new">NEW</span>' : ''}
-            ${isTrend ? '<span class="badge badge-trend">Trending</span>' : ''}
-          </div>
-          <img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" />
-          <div class="card-body">
-            <div class="card-title">${esc(p.title || "AI Prompt")}</div>
-            <div class="card-meta">
-              <span>${esc(p.category || "All")}</span>
-              <span>&#10084; ${p.likes || 0}</span>
-            </div>
-          </div>`;
-        feed.appendChild(card);
+    function attach3DTilt(card) {
+      card.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse") return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(1)}deg) rotateY(${(x * 8).toFixed(1)}deg) translateY(-3px)`;
       });
-      empty.style.display = count ? "none" : "block";
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
     }
 
-    function openDetail(id) {
-      currentPostId = id;
-      const p = allPosts[id];
-      if (!p) return;
-      document.getElementById("detailTitle").textContent = p.title || "AI Prompt";
-      document.getElementById("detailImg").src = p.imageUrl || "";
-      document.getElementById("detailPrompt").textContent = p.prompt || "";
-      document.getElementById("detailLikes").textContent = p.likes || 0;
-      document.getElementById("deletePostBtn").style.display = isAdmin ? "inline-flex" : "none";
-      renderComments(p);
-      openModal("detailModal");
+    function updateSearchBarUI() {
+      const q = searchQuery.trim();
+      $("activeSearchBar").classList.toggle("show", Boolean(q));
+      if (q) $("activeSearchText").textContent = `Showing results for "${q}"`;
     }
 
-    function renderComments(p) {
-      const list = document.getElementById("commentsList");
-      list.innerHTML = "";
-      const comments = p.comments ? Object.entries(p.comments) : [];
-      if (!comments.length) {
-        list.innerHTML = '<div style="color:#888;font-size:0.85rem;">No comments yet. Be the first!</div>';
+    function renderSearchHistory() {
+      const listEl = $("searchHistoryList");
+      const items = getSearchHistory();
+      $("clearAllHistoryBtn").hidden = items.length === 0;
+      listEl.innerHTML = "";
+      if (!items.length) {
+        listEl.innerHTML = '<div class="history-empty">No recent searches yet.</div>';
         return;
       }
-      comments.forEach(([cid, c]) => {
+      items.forEach(term => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `
+          <button type="button" class="history-term-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span>${escapeHtml(term)}</span>
+          </button>
+          <button type="button" class="history-del-btn" aria-label="Remove">×</button>
+        `;
+        row.querySelector(".history-term-btn").onclick = () => applySearchAndClose(term);
+        row.querySelector(".history-del-btn").onclick = e => {
+          e.stopPropagation();
+          deleteSearchTerm(term);
+        };
+        listEl.appendChild(row);
+      });
+    }
+
+    function openSearchOverlay() {
+      savedScrollY = window.scrollY;
+      const overlay = $("searchOverlay");
+      overlay.classList.remove("closing");
+      overlay.classList.add("open");
+      $("exploreSearchInput").value = searchQuery;
+      $("searchInputClearBtn").hidden = !searchQuery;
+      renderSearchHistory();
+      setTimeout(() => $("exploreSearchInput").focus(), 90);
+    }
+
+    function closeSearchOverlay(restoreNav = true) {
+      const overlay = $("searchOverlay");
+      if (!overlay.classList.contains("open") || overlay.classList.contains("closing")) return;
+      $("exploreSearchInput").blur();
+      overlay.classList.add("closing");
+      setTimeout(() => {
+        overlay.classList.remove("open", "closing");
+        if (restoreNav) setBnav(previousBnavId);
+        window.scrollTo({ top: savedScrollY, behavior: "instant" });
+      }, 270);
+    }
+
+    function applySearchAndClose(term) {
+      searchQuery = term.trim();
+      if (searchQuery) saveSearchTerm(searchQuery);
+      showSavedOnly = false;
+      renderGrid();
+      const overlay = $("searchOverlay");
+      $("exploreSearchInput").blur();
+      overlay.classList.add("closing");
+      setTimeout(() => {
+        overlay.classList.remove("open", "closing");
+        setBnav("navHome");
+      }, 260);
+    }
+
+    function buildPinCard(id, p, isRelated = false) {
+      const card = document.createElement("article");
+      card.className = isRelated ? "more-card pin-card" : "pin-card";
+      const badges = `${p.isNew ? '<span class="badge badge-new">★ NEW</span>' : ""}${p.isTrending ? '<span class="badge badge-trend">🔥 TRENDING</span>' : ""}`;
+      card.innerHTML = `
+        ${badges ? `<div class="card-badges">${badges}</div>` : ""}
+        ${!isRelated ? `
+        <div class="card-admin-actions">
+          <button type="button" class="card-circle-btn btn-3d edit" title="Edit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+          <button type="button" class="card-circle-btn btn-3d del" title="Delete">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>` : ""}
+        <div class="card-img-wrap">
+          <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title || "AI Prompt")}" loading="lazy" />
+        </div>
+        <div class="card-bottom">
+          <div class="card-like-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="url(#g3dPink)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            ${formatCount(p.likes)}
+          </div>
+          <button type="button" class="card-share-btn btn-3d" title="Share">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+        </div>
+      `;
+      const wrap = card.querySelector(".card-img-wrap");
+      const imgEl = card.querySelector("img");
+      const markLoaded = () => { imgEl.classList.add("ready"); wrap.classList.add("loaded"); };
+      if (imgEl.complete && imgEl.naturalWidth > 0) markLoaded();
+      imgEl.onload = markLoaded;
+      imgEl.onerror = () => {
+        wrap.classList.add("loaded");
+        const fb = document.createElement("div");
+        fb.className = "img-fallback-box";
+        fb.innerHTML = `<span style="font-size:1.5rem">✦</span><span>${escapeHtml(p.title || "AI Prompt")}</span>`;
+        imgEl.replaceWith(fb);
+      };
+      attach3DTilt(card);
+      card.addEventListener("click", () => openDetail(id));
+      card.querySelector(".edit")?.addEventListener("click", e => { e.stopPropagation(); openPostEditor(id); });
+      card.querySelector(".del")?.addEventListener("click", e => { e.stopPropagation(); deletePost(id); });
+      card.querySelector(".card-share-btn").addEventListener("click", e => { e.stopPropagation(); sharePost(id, p.title); });
+      return card;
+    }
+
+    function renderGrid() {
+      updateSearchBarUI();
+      const grid = $("masonryGrid");
+      const savedSet = new Set(getSaved());
+      const q = searchQuery.trim().toLowerCase();
+      const entries = Object.entries(allPosts)
+        .filter(([, p]) => p && typeof p === "object")
+        .sort((a, b) => {
+          if (sortMode === "popular") {
+            const scoreA = (Number(a[1].likes) || 0) + (Number(a[1].copies) || 0) * 2;
+            const scoreB = (Number(b[1].likes) || 0) + (Number(b[1].copies) || 0) * 2;
+            return scoreB - scoreA;
+          }
+          return (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0);
+        })
+        .filter(([id, p]) => {
+          const catOk = activeCategory === "All" || normalizeCat(p.category) === activeCategory;
+          const qOk = !q || `${p.title || ""} ${p.prompt || ""}`.toLowerCase().includes(q);
+          const sOk = !showSavedOnly || savedSet.has(id);
+          return catOk && qOk && sOk;
+        });
+
+      grid.innerHTML = "";
+      $("emptyState").style.display = entries.length ? "none" : "block";
+      distributeToColumns(grid, entries, false);
+    }
+
+    function getColCount() {
+      if (window.innerWidth >= 1040) return 4;
+      if (window.innerWidth >= 720) return 3;
+      return 2;
+    }
+
+    function distributeToColumns(container, entries, isRelated) {
+      if (!entries.length) return;
+      const colCount = isRelated ? (window.innerWidth >= 720 ? 3 : 2) : getColCount();
+      const cols = Array.from({ length: colCount }, () => {
+        const col = document.createElement("div");
+        col.className = "masonry-col";
+        container.appendChild(col);
+        return col;
+      });
+      entries.forEach(([id, p], idx) => {
+        cols[idx % colCount].appendChild(buildPinCard(id, p, isRelated));
+      });
+    }
+
+    function triggerHeartBurst() {
+      const el = $("heartBurst");
+      el.classList.remove("pop");
+      void el.offsetWidth;
+      el.classList.add("pop");
+    }
+
+    async function likeCurrentPost() {
+      if (!currentPostId) return;
+      triggerHeartBurst();
+      const liked = getLiked();
+      if (liked[currentPostId]) { showToast("Already liked!"); return; }
+      await runTransaction(ref(db, `posts/${currentPostId}/likes`), v => (Number(v) || 0) + 1);
+      liked[currentPostId] = true;
+      localStorage.setItem(likedKey, JSON.stringify(liked));
+      showToast("Liked! ♥");
+    }
+
+    async function copyCurrentPrompt() {
+      const text = $("detailPrompt").textContent;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+      }
+      const btn = $("copyPromptBtn");
+      btn.classList.add("copied-state");
+      btn.textContent = "✓ Copied!";
+      clearTimeout(copyBtnTimer);
+      copyBtnTimer = setTimeout(() => {
+        btn.classList.remove("copied-state");
+        btn.textContent = "❐ Copy Prompt";
+      }, 2000);
+      showToast("Prompt copied!");
+      if (currentPostId) {
+        runTransaction(ref(db, `posts/${currentPostId}/copies`), v => (Number(v) || 0) + 1).catch(() => {});
+      }
+    }
+
+    function openDetail(id, pushState = true) {
+      const p = allPosts[id];
+      if (!p) return;
+      currentPostId = id;
+      if (pushState) history.pushState({ pin: id }, "", postUrl(id));
+
+      const img = $("detailImg");
+      const fb = $("detailHeroFallback");
+      $("detailFallbackTitle").textContent = p.title || "AI Prompt";
+      img.style.display = "block";
+      fb.style.display = "none";
+      img.onerror = () => {
+        img.style.display = "none";
+        fb.style.display = "flex";
+      };
+      img.src = p.imageUrl || "";
+      $("zoomImg").src = p.imageUrl || "";
+
+      $("detailPrompt").textContent = p.prompt || "";
+      $("likeCount").textContent = formatCount(p.likes);
+      $("copyCountChip").textContent = `📋 ${formatCount(p.copies || 0)} copies`;
+      const cCount = Object.keys(p.comments || {}).length;
+      $("commentCountTop").textContent = cCount;
+      $("commentCountTitle").textContent = cCount;
+      updateSaveBtn();
+      renderComments(p.comments || {});
+      renderMore(id, p);
+      $("detailScroll").scrollTop = 0;
+      $("detailModal").classList.add("open");
+    }
+
+    function updateSaveBtn() {
+      const isSaved = getSaved().includes(currentPostId);
+      $("saveBtn").innerHTML = isSaved ? "🔖 Saved" : "🔖 Save";
+    }
+
+    function renderComments(obj) {
+      const list = $("commentsList");
+      const items = Object.entries(obj).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+      list.innerHTML = items.length ? "" : '<div style="font-size:0.78rem;color:var(--muted)">No comments yet.</div>';
+      items.forEach(([cid, c]) => {
         const div = document.createElement("div");
         div.className = "comment-item";
-        div.innerHTML = `
-          <div><b>${esc(c.author || "Visitor")}:</b> ${esc(c.text)}</div>
-          ${c.reply ? `<div class="comment-reply"><b>Admin:</b> ${esc(c.reply)}</div>` : ""}
-          ${isAdmin ? `<div style="margin-top:6px;display:flex;gap:6px;">
-            <button class="btn btn-ghost" style="padding:3px 9px;font-size:0.75rem;" onclick="replyComment('${cid}')">Reply</button>
-            <button class="btn btn-ghost" style="padding:3px 9px;font-size:0.75rem;color:#e60023;" onclick="deleteComment('${cid}')">Delete</button>
-          </div>` : ""}`;
+        div.innerHTML = `<div>${escapeHtml(c.text)}</div>${c.adminReply ? `<div class="admin-reply"><strong>Admin:</strong> ${escapeHtml(c.adminReply)}</div>` : ""}`;
+        if (isAdmin) {
+          const tools = document.createElement("div");
+          tools.className = "comment-tools";
+          const rep = document.createElement("button");
+          rep.className = "mini-chip"; rep.textContent = "Reply";
+          rep.onclick = async () => {
+            const r = prompt("Admin Reply:", c.adminReply || "");
+            if (r !== null) await update(ref(db, `posts/${currentPostId}/comments/${cid}`), { adminReply: r.trim() });
+          };
+          const del = document.createElement("button");
+          del.className = "mini-chip"; del.textContent = "Delete";
+          del.onclick = async () => { await remove(ref(db, `posts/${currentPostId}/comments/${cid}`)); };
+          tools.append(rep, del);
+          div.appendChild(tools);
+        }
         list.appendChild(div);
       });
     }
 
-    function copyPrompt() {
-      const txt = document.getElementById("detailPrompt").textContent;
-      navigator.clipboard.writeText(txt).then(() => alert("Prompt copied!"));
+    function renderMore(id, p) {
+      const box = $("moreGrid");
+      const cat = normalizeCat(p.category);
+      let related = Object.entries(allPosts).filter(([oid, op]) => oid !== id && op && normalizeCat(op.category) === cat);
+      if (related.length < 4) {
+        const others = Object.entries(allPosts).filter(([oid, op]) => oid !== id && op && normalizeCat(op.category) !== cat);
+        related = [...related, ...others];
+      }
+      box.innerHTML = "";
+      distributeToColumns(box, related.slice(0, 12), true);
     }
 
-    function toggleLike() {
-      if (!currentPostId) return;
-      const key = "liked_" + currentPostId;
-      const liked = localStorage.getItem(key) === "1";
-      db.ref("posts/" + currentPostId + "/likes").transaction(cur => {
-        const val = cur || 0;
-        return liked ? Math.max(0, val - 1) : val + 1;
-      }).then(() => {
-        localStorage.setItem(key, liked ? "0" : "1");
-        if (allPosts[currentPostId]) {
-          document.getElementById("detailLikes").textContent = allPosts[currentPostId].likes || 0;
-        }
-      });
+    async function sharePost(id, title = "MS AI Zone") {
+      const url = postUrl(id);
+      if (navigator.share) {
+        try { await navigator.share({ title, url }); return; } catch {}
+      }
+      navigator.clipboard?.writeText(url);
+      showToast("Post link copied!");
     }
 
-    function submitComment() {
+    async function deletePost(id) {
+      if (!isAdmin) return;
+      if (!confirm("Delete this post?")) return;
+      await remove(ref(db, `posts/${id}`));
+      if (currentPostId === id) closeModal("detailModal");
+      showToast("Post deleted");
+    }
+
+    // Post Editor
+    function setPillActive(groupId, val) {
+      document.querySelectorAll(`#${groupId} .sel-pill`).forEach(b => b.classList.toggle("active", b.dataset.val === val));
+    }
+    function updateEditorPreview(url) {
+      const img = $("editorPreviewImg");
+      const ph = $("editorPreviewPlaceholder");
+      if (url) {
+        img.src = url;
+        img.classList.add("loaded");
+        ph.style.display = "none";
+      } else {
+        img.classList.remove("loaded");
+        ph.style.display = "block";
+      }
+    }
+    function openPostEditor(id = null) {
+      if (!isAdmin) { $("adminLoginModal").classList.add("open"); return; }
+      editingPostId = id;
+      if (id && allPosts[id]) {
+        const p = allPosts[id];
+        $("editorHeading").textContent = "✎ Edit Post";
+        $("editorSubmitBtn").textContent = "💾 Save Changes";
+        $("edTitle").value = p.title || "";
+        $("edImgUrl").value = p.imageUrl || "";
+        $("edPrompt").value = p.prompt || "";
+        selectedCat = normalizeCat(p.category);
+        selectedBadge = p.isTrending ? "trending" : p.isNew ? "new" : "none";
+        updateEditorPreview(p.imageUrl);
+      } else {
+        $("editorHeading").textContent = "＋ Add New Post";
+        $("editorSubmitBtn").textContent = "Publish Post";
+        $("postEditorForm").reset();
+        selectedCat = "All";
+        selectedBadge = "new";
+        updateEditorPreview("");
+      }
+      setPillActive("edCatGroup", selectedCat);
+      setPillActive("edBadgeGroup", selectedBadge);
+      $("postEditorModal").classList.add("open");
+    }
+
+    document.querySelectorAll("#edCatGroup .sel-pill").forEach(b => b.onclick = () => { selectedCat = b.dataset.val; setPillActive("edCatGroup", selectedCat); });
+    document.querySelectorAll("#edBadgeGroup .sel-pill").forEach(b => b.onclick = () => { selectedBadge = b.dataset.val; setPillActive("edBadgeGroup", selectedBadge); });
+    $("edImgUrl").addEventListener("input", e => updateEditorPreview(e.target.value.trim()));
+
+    $("postEditorForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const promptVal = $("edPrompt").value.trim();
+      const titleVal = $("edTitle").value.trim() || autoTitleFromPrompt(promptVal);
+      const payload = {
+        title: titleVal,
+        imageUrl: $("edImgUrl").value.trim(),
+        prompt: promptVal,
+        category: selectedCat,
+        isNew: selectedBadge === "new",
+        isTrending: selectedBadge === "trending"
+      };
+      if (editingPostId) {
+        await update(ref(db, `posts/${editingPostId}`), { ...payload, updatedAt: Date.now() });
+        showToast("Post updated!");
+      } else {
+        await push(ref(db, "posts"), { ...payload, likes: Math.floor(Math.random() * 220) + 31, copies: 0, actualLikes: 0, createdAt: Date.now() });
+        showToast("Post published!");
+      }
+      closeModal("postEditorModal");
+    });
+
+    function closeModal(id) {
+      $(id)?.classList.remove("open");
+      if (id === "detailModal") {
+        currentPostId = null;
+        const u = new URL(location.href); u.searchParams.delete("pin");
+        history.replaceState({}, "", u);
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeModal(b.dataset.close));
+    document.querySelectorAll(".modal-backdrop").forEach(bg => bg.addEventListener("click", e => {
+      if (e.target === bg) closeModal(bg.id);
+    }));
+
+    document.querySelectorAll(".cat-pill").forEach(b => b.onclick = () => {
+      showSavedOnly = false;
+      activeCategory = b.dataset.category;
+      document.querySelectorAll(".cat-pill").forEach(x => x.classList.toggle("active", x === b));
+      renderGrid();
+    });
+
+    $("sortToggleBtn").onclick = () => {
+      sortMode = sortMode === "latest" ? "popular" : "latest";
+      $("sortToggleBtn").textContent = sortMode === "latest" ? "⚡ Latest" : "🔥 Popular";
+      renderGrid();
+    };
+
+    // NEW Top Frosted-Blur Search Overlay Events
+    $("exploreForm").onsubmit = e => {
+      e.preventDefault();
+      applySearchAndClose($("exploreSearchInput").value);
+    };
+    $("exploreSearchInput").oninput = e => {
+      $("searchInputClearBtn").hidden = !e.target.value;
+    };
+    $("searchInputClearBtn").onclick = () => {
+      $("exploreSearchInput").value = "";
+      $("searchInputClearBtn").hidden = true;
+      $("exploreSearchInput").focus();
+    };
+    $("closeSearchOverlayBtn").onclick = () => closeSearchOverlay(true);
+    $("searchOverlay").addEventListener("click", e => {
+      if (e.target === $("searchOverlay")) closeSearchOverlay(true);
+    });
+    $("clearAllHistoryBtn").onclick = () => {
+      localStorage.removeItem(historyKey);
+      renderSearchHistory();
+    };
+    $("clearExploreFilter").onclick = () => {
+      searchQuery = "";
+      $("exploreSearchInput").value = "";
+      renderGrid();
+    };
+
+    // Top MS Icon & Three-Dot Menu = Strictly Admin Login / Access
+    function handleAdminTrigger() {
+      $("menuDropdown").hidden = true;
+      if (isAdmin) openPostEditor(null);
+      else $("adminLoginModal").classList.add("open");
+    }
+    $("headerAdminBtn").onclick = handleAdminTrigger;
+    $("detailAdminBtn").onclick = handleAdminTrigger;
+    $("menuAdminBtn").onclick = handleAdminTrigger;
+    $("menuToggleBtn").onclick = e => { e.stopPropagation(); $("menuDropdown").hidden = !$("menuDropdown").hidden; };
+    document.addEventListener("click", () => { $("menuDropdown").hidden = true; });
+    $("menuLogoutBtn").onclick = async () => {
+      localStorage.removeItem(roleKey);
+      await signOut(auth);
+      showToast("Admin logged out");
+    };
+
+    $("topAddBtn").onclick = () => openPostEditor(null);
+
+    // Bottom Navigation
+    function setBnav(id) {
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.id === id));
+      if (id !== "navExplore") previousBnavId = id;
+    }
+    $("navHome").onclick = () => { showSavedOnly = false; activeCategory = "All"; searchQuery = ""; $("exploreSearchInput").value = ""; document.querySelectorAll(".cat-pill").forEach(x => x.classList.toggle("active", x.dataset.category === "All")); renderGrid(); scrollTo({ top: 0, behavior: "smooth" }); setBnav("navHome"); };
+    $("navExplore").onclick = () => { setBnav("navExplore"); openSearchOverlay(); };
+    $("navSaved").onclick = () => { showSavedOnly = true; renderGrid(); setBnav("navSaved"); };
+    $("navProfile").onclick = () => { $("profileModal").classList.add("open"); setBnav("navProfile"); };
+
+    // Double-Tap Image to Like with 3D Heart Burst + Zoom Button
+    $("detailImgBox").addEventListener("click", e => {
+      if (e.target.closest("#openZoomBtn")) return;
+      const now = Date.now();
+      if (now - lastTapTime < 320) {
+        likeCurrentPost();
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now;
+      }
+    });
+    $("openZoomBtn").onclick = () => $("zoomOverlay").classList.add("open");
+    $("zoomOverlay").onclick = () => $("zoomOverlay").classList.remove("open");
+
+    $("copyPromptBtn").onclick = copyCurrentPrompt;
+    $("miniCopyBtn").onclick = copyCurrentPrompt;
+    $("likeBtn").onclick = likeCurrentPost;
+    $("shareBtn").onclick = () => currentPostId && sharePost(currentPostId, allPosts[currentPostId]?.title);
+    $("detailCopyLinkBtn").onclick = () => currentPostId && sharePost(currentPostId, allPosts[currentPostId]?.title);
+    $("detailEditBtn").onclick = () => currentPostId && openPostEditor(currentPostId);
+    $("detailDelBtn").onclick = () => currentPostId && deletePost(currentPostId);
+    $("commentJumpBtn").onclick = () => $("commentsSection").scrollIntoView({ behavior: "smooth" });
+
+    $("saveBtn").onclick = () => {
       if (!currentPostId) return;
-      const author = document.getElementById("commentName").value.trim() || "Visitor";
-      const text = document.getElementById("commentText").value.trim();
+      let s = getSaved();
+      s = s.includes(currentPostId) ? s.filter(x => x !== currentPostId) : [...s, currentPostId];
+      setSaved(s); updateSaveBtn();
+      showToast(s.includes(currentPostId) ? "Saved!" : "Removed from Saved");
+    };
+
+    $("commentForm").onsubmit = async e => {
+      e.preventDefault();
+      if (!currentPostId) return;
+      const text = $("commentInput").value.trim();
       if (!text) return;
-      db.ref("posts/" + currentPostId + "/comments").push({
-        author, text, createdAt: Date.now()
-      }).then(() => {
-        document.getElementById("commentText").value = "";
-      });
-    }
+      await push(ref(db, `posts/${currentPostId}/comments`), { text, createdAt: Date.now() });
+      $("commentInput").value = "";
+      showToast("Comment added!");
+    };
 
-    function replyComment(cid) {
-      const r = prompt("Enter admin reply:");
-      if (r !== null && r.trim()) {
-        db.ref(`posts/${currentPostId}/comments/${cid}/reply`).set(r.trim());
+    // STRICTLY SEPARATED AUTH: Admin Login (Email/Password) vs Normal User Login (Google)
+    $("adminLoginForm").onsubmit = async e => {
+      e.preventDefault();
+      try {
+        localStorage.setItem(roleKey, "admin");
+        await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPass").value);
+        if (auth.currentUser?.uid !== ADMIN_UID) {
+          localStorage.removeItem(roleKey);
+          await signOut(auth);
+          showToast("Not an Admin account");
+          return;
+        }
+        closeModal("adminLoginModal");
+        showToast("Admin Mode Activated!");
+      } catch (err) {
+        localStorage.removeItem(roleKey);
+        showToast(err.message);
       }
-    }
+    };
 
-    function deleteComment(cid) {
-      if (confirm("Delete this comment?")) {
-        db.ref(`posts/${currentPostId}/comments/${cid}`).remove();
+    $("googleSignInBtn").onclick = async () => {
+      try {
+        localStorage.setItem(roleKey, "user");
+        await signInWithPopup(auth, googleProvider);
+        showToast("Signed in as User!");
+      } catch (err) {
+        showToast(err.message);
       }
-    }
+    };
+    $("googleSignOutBtn").onclick = async () => {
+      localStorage.removeItem(roleKey);
+      await signOut(auth);
+      showToast("Signed out");
+    };
 
-    function deleteCurrentPost() {
-      if (currentPostId && confirm("Delete this post?")) {
-        db.ref("posts/" + currentPostId).remove().then(() => {
-          closeModal("detailModal");
-          currentPostId = null;
-        });
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
+      const savedRole = localStorage.getItem(roleKey);
+      const isPasswordOnly = Boolean(
+        user &&
+        user.providerData.some(p => p.providerId === "password") &&
+        !user.providerData.some(p => p.providerId === "google.com")
+      );
+
+      isAdmin = Boolean(
+        user &&
+        user.uid === ADMIN_UID &&
+        (savedRole === "admin" || (savedRole !== "user" && isPasswordOnly))
+      );
+
+      document.body.classList.toggle("admin-mode", isAdmin);
+      $("menuLogoutBtn").style.display = isAdmin ? "flex" : "none";
+
+      const normalUser = Boolean(user && !isAdmin);
+      $("profSignedOut").style.display = normalUser ? "none" : "block";
+      $("profSignedIn").style.display = normalUser ? "block" : "none";
+      if (normalUser) {
+        $("profName").textContent = user.displayName || "User";
+        $("profEmail").textContent = user.email || "";
+        $("profPhoto").src = user.photoURL || "";
       }
-    }
+      renderGrid();
+    });
 
-    function uploadPost() {
-      const title = document.getElementById("upTitle").value.trim();
-      const imageUrl = document.getElementById("upImg").value.trim();
-      const category = document.getElementById("upCat").value;
-      const promptText = document.getElementById("upPrompt").value.trim();
-      const isNew = document.getElementById("upNew").checked;
-      const isTrending = document.getElementById("upTrend").checked;
-      if (!title || !imageUrl || !promptText) return alert("Please fill title, image URL, and prompt.");
-      db.ref("posts").push({
-        title, imageUrl, category, prompt: promptText, isNew, isTrending, likes: 0, createdAt: Date.now()
-      }).then(() => {
-        closeModal("uploadModal");
-        document.getElementById("upTitle").value = "";
-        document.getElementById("upImg").value = "";
-        document.getElementById("upPrompt").value = "";
-      });
-    }
-
-    function handleAdminAuthClick() {
-      if (isAdmin) openModal("uploadModal");
-      else openModal("loginModal");
-    }
-
-    function loginAdmin() {
-      const email = document.getElementById("loginEmail").value.trim();
-      const pass = document.getElementById("loginPass").value;
-      auth.signInWithEmailAndPassword(email, pass)
-        .then(() => { closeModal("loginModal"); document.getElementById("loginErr").textContent = ""; })
-        .catch(e => { document.getElementById("loginErr").textContent = e.message; });
-    }
-
-    function logoutAdmin() { auth.signOut(); }
-    function openZoom(src) { document.getElementById("zoomImg").src = src; document.getElementById("zoomOverlay").classList.add("open"); }
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    onValue(ref(db, "posts"), snap => {
+      allPosts = snap.val() || {};
+      renderGrid();
+      if (currentPostId && allPosts[currentPostId]) openDetail(currentPostId, false);
+      const pin = new URLSearchParams(location.search).get("pin");
+      if (pin && allPosts[pin] && !currentPostId) openDetail(pin, false);
+    });
   </script>
 </body>
 </html>
