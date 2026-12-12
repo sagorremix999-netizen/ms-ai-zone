@@ -1,1644 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MS AI Zone - AI Image Prompts</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
- background:#fff;
- color:#222;
- padding-bottom:68px;
- -webkit-tap-highlight-color:transparent;
-}
-
-header{
- display:flex;
- align-items:center;
- gap:10px;
- padding:10px 14px;
- position:sticky;
- top:0;
- background:#fff;
- z-index:20;
- border-bottom:1px solid #f0f0f0;
-}
-
-.logo{
- font-size:18px;
- font-weight:800;
- white-space:nowrap;
- letter-spacing:-0.4px;
- cursor:pointer;
- flex-shrink:0;
-}
-
-.logo span{color:#e60023}
-
-.search{
- flex:1;
- height:38px;
- border-radius:999px;
- background:#f1f1f1;
- display:flex;
- align-items:center;
- padding:0 12px;
- gap:7px;
- min-width:0;
-}
-
-.search span{font-size:14px;color:#666;flex-shrink:0}
-
-.search input{
- width:100%;
- border:0;
- outline:0;
- background:transparent;
- font-size:13px;
- color:#222;
-}
-
-.profile{
- width:36px;
- height:36px;
- min-width:36px;
- flex-shrink:0;
- border-radius:50%;
- border:0;
- background:#18181b;
- color:#fff;
- display:grid;
- place-items:center;
- font-size:15px;
- font-weight:800;
- cursor:pointer;
- user-select:none;
- transition:transform .15s, background .2s;
-}
-
-.profile:active{transform:scale(.92)}
-.profile.owner-active{
- background:#e60023;
- box-shadow:0 0 0 3px rgba(230,0,35,0.22);
-}
-
-.owner-bar{
- display:none;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- flex-wrap:wrap;
- background:#18181b;
- color:#fff;
- padding:8px 14px;
- font-size:11.5px;
-}
-
-.owner-bar.show{display:flex}
-.owner-bar-actions{display:flex;gap:6px;flex-wrap:wrap}
-
-.owner-bar button{
- border:0;
- padding:5px 11px;
- border-radius:999px;
- font-size:11px;
- font-weight:700;
- cursor:pointer;
-}
-
-.ob-add{background:#e60023;color:#fff}
-.ob-logout{background:#444;color:#fff}
-
-.home-controls{
- display:flex;
- align-items:center;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
- padding:12px 12px 10px;
-}
-
-.cat-group{
- display:flex;
- align-items:center;
- gap:7px;
-}
-
-.cat-group button{
- border:0;
- background:#efefef;
- color:#222;
- padding:8px 16px;
- border-radius:999px;
- font-size:12.5px;
- font-weight:700;
- cursor:pointer;
- transition:background .2s, color .2s;
-}
-
-.cat-group button.active{
- background:#18181b;
- color:#fff;
-}
-
-.ig-pill{
- display:inline-flex;
- align-items:center;
- gap:6px;
- text-decoration:none;
- background:#fff;
- color:#111;
- padding:4px 11px 4px 5px;
- border-radius:999px;
- border:1.5px solid #e5e5e5;
- font-size:11px;
- font-weight:700;
- box-shadow:0 2px 7px rgba(0,0,0,0.05);
- transition:transform .15s, border-color .2s;
-}
-
-.ig-pill:hover{border-color:#dc2743}
-.ig-pill:active{transform:scale(.95)}
-
-.ig-badge-icon{
- width:21px;
- height:21px;
- border-radius:50%;
- background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
- color:#fff;
- display:grid;
- place-items:center;
- flex-shrink:0;
-}
-
-.ig-badge-icon svg{width:11px;height:11px;fill:currentColor}
-
-.masonry-grid{
- display:flex;
- align-items:flex-start;
- gap:10px;
- padding:2px 10px 20px;
- width:100%;
-}
-
-.masonry-col{
- flex:1;
- min-width:0;
- display:flex;
- flex-direction:column;
- gap:12px;
-}
-
-.pin{
- width:100%;
- cursor:pointer;
- position:relative;
- border-radius:16px;
- background:#fff;
- transition:transform .15s, box-shadow .2s;
-}
-
-.pin.search-hit{
- box-shadow:0 0 0 2.5px #e60023;
- padding:3px;
-}
-
-.pin-img-wrap{
- position:relative;
- width:100%;
- border-radius:15px;
- overflow:hidden;
- background:linear-gradient(90deg,#f0f0f0 25%,#e6e6e6 50%,#f0f0f0 75%);
- background-size:200% 100%;
- animation:shimmer 1.3s infinite;
- min-height:140px;
-}
-
-.pin-img-wrap.loaded{
- animation:none;
- background:#f4f4f4;
- min-height:auto;
-}
-
-@keyframes shimmer{
- 0%{background-position:200% 0}
- 100%{background-position:-200% 0}
-}
-
-.pin img{
- display:block;
- width:100%;
- height:auto;
- object-fit:cover;
- opacity:0;
- transition:opacity .25s ease;
-}
-
-.pin-img-wrap.loaded img{opacity:1}
-
-.card-badges{
- position:absolute;
- top:8px;
- left:8px;
- display:flex;
- flex-direction:column;
- gap:4px;
- z-index:2;
-}
-
-.badge-new{
- background:#e60023;
- color:#fff;
- font-size:9px;
- font-weight:800;
- padding:3px 7px;
- border-radius:999px;
- letter-spacing:0.4px;
- width:max-content;
-}
-
-.badge-trend{
- background:rgba(24,24,27,0.88);
- color:#fff;
- font-size:9px;
- font-weight:700;
- padding:3px 7px;
- border-radius:999px;
- width:max-content;
-}
-
-.owner-card-btns{
- position:absolute;
- top:8px;
- right:8px;
- display:flex;
- gap:4px;
- z-index:3;
-}
-
-.pin-edit,.pin-del{
- border:0;
- color:#fff;
- padding:4px 8px;
- border-radius:999px;
- font-size:9.5px;
- font-weight:700;
- cursor:pointer;
-}
-
-.pin-edit{background:rgba(17,24,39,0.9)}
-.pin-del{background:rgba(230,0,35,0.92)}
-
-.pin-foot{
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:7px 4px 2px;
-}
-
-.pin-card-like{
- display:inline-flex;
- align-items:center;
- gap:5px;
- border:1px solid #ececec;
- background:#fafafa;
- color:#333;
- padding:4px 10px;
- border-radius:999px;
- font-size:11.5px;
- font-weight:700;
- cursor:pointer;
-}
-
-.pin-card-like.liked{
- background:#fff0f3;
- border-color:#ffc2ce;
- color:#e60023;
-}
-
-.pin-cat-tag{font-size:10px;color:#888;font-weight:600}
-
-.empty{
- display:none;
- text-align:center;
- padding:48px 16px;
- color:#777;
-}
-
-.empty h3{font-size:15px;color:#333;margin-bottom:4px}
-.empty p{font-size:12px}
-
-.detail{
- display:none;
- position:fixed;
- inset:0;
- z-index:40;
- background:#fff;
- overflow-y:auto;
- padding-bottom:74px;
-}
-
-.detail.show{display:block}
-
-.detail-header{
- position:sticky;
- top:0;
- background:#fff;
- border-bottom:1px solid #eee;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:10px 14px;
- z-index:5;
-}
-
-.back-btn,.share-btn{
- border:0;
- background:#f1f1f1;
- color:#222;
- padding:7px 13px;
- border-radius:999px;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
-}
-
-.detail-main{
- max-width:920px;
- margin:12px auto;
- padding:0 14px;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:20px;
- align-items:start;
-}
-
-.detail-img-box{
- position:relative;
- border-radius:16px;
- overflow:hidden;
- background:#f5f5f5;
- cursor:zoom-in;
-}
-
-.detail-img{
- width:100%;
- max-height:620px;
- object-fit:contain;
- display:block;
-}
-
-.zoom-hint{
- position:absolute;
- bottom:8px;
- right:8px;
- background:rgba(0,0,0,0.62);
- color:#fff;
- font-size:10px;
- font-weight:700;
- padding:4px 8px;
- border-radius:999px;
-}
-
-.detail-info h2{font-size:18px;margin-bottom:10px;color:#111}
-
-.action-list{
- display:flex;
- flex-direction:column;
- gap:9px;
- margin-bottom:14px;
-}
-
-.action-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- background:#f8f8f8;
- border:1px solid #ececec;
- padding:9px 12px;
- border-radius:13px;
-}
-
-.action-label{font-size:13px;font-weight:700;color:#222}
-
-.act-btn{
- border:0;
- padding:7px 14px;
- border-radius:999px;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
- display:inline-flex;
- align-items:center;
- gap:5px;
- transition:transform .12s;
-}
-
-.act-btn:active{transform:scale(.94)}
-.btn-like{background:#fff;border:1px solid #ddd;color:#222}
-.btn-like.liked{background:#e60023;border-color:#e60023;color:#fff}
-.btn-comment{background:#18181b;color:#fff}
-.btn-copy{background:#e60023;color:#fff}
-.btn-copy.copied{background:#10b981}
-
-.prompt-box{
- background:#fafafa;
- border:1px solid #ececec;
- border-radius:12px;
- padding:11px;
- font-size:12.5px;
- line-height:1.55;
- color:#444;
- margin-bottom:12px;
-}
-
-.detail-extra{
- display:flex;
- align-items:center;
- flex-wrap:wrap;
- gap:8px;
- margin-bottom:12px;
-}
-
-.how-btn{
- border:1px solid #ddd;
- background:#fff;
- color:#333;
- padding:6px 12px;
- border-radius:999px;
- font-size:11.5px;
- font-weight:700;
- cursor:pointer;
-}
-
-.how-box{
- display:none;
- background:#fffbeb;
- border:1px solid #fde68a;
- color:#78350f;
- padding:10px 12px;
- border-radius:12px;
- font-size:12px;
- line-height:1.5;
- margin-bottom:12px;
-}
-
-.how-box.show{display:block}
-
-.comment-section{
- display:none;
- background:#f9fafb;
- border:1px solid #e5e7eb;
- border-radius:14px;
- padding:12px;
- margin-bottom:14px;
-}
-
-.comment-section.show{display:block}
-
-.comment-form{
- display:flex;
- flex-direction:column;
- gap:7px;
- margin-bottom:10px;
-}
-
-.comment-form input{
- width:100%;
- padding:8px 11px;
- border:1px solid #ddd;
- border-radius:10px;
- font-size:12.5px;
- outline:none;
- background:#fff;
-}
-
-.comment-send-row{display:flex;gap:7px}
-.comment-send-row input{flex:1}
-
-.comment-send-btn{
- border:0;
- background:#18181b;
- color:#fff;
- padding:8px 14px;
- border-radius:10px;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
-}
-
-.comment-list{
- display:flex;
- flex-direction:column;
- gap:8px;
- max-height:240px;
- overflow-y:auto;
-}
-
-.comment-item{
- background:#fff;
- border:1px solid #eee;
- border-radius:10px;
- padding:8px 10px;
- font-size:12px;
-}
-
-.c-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:3px;
-}
-
-.c-name{font-weight:700;color:#111;display:flex;align-items:center;gap:5px}
-
-.owner-badge{
- background:#e60023;
- color:#fff;
- font-size:9px;
- padding:2px 6px;
- border-radius:999px;
- font-weight:800;
-}
-
-.c-text{color:#444;line-height:1.45}
-.c-owner-acts{display:flex;gap:8px;margin-top:5px}
-
-.c-owner-acts button{
- border:0;
- background:none;
- font-size:10.5px;
- font-weight:700;
- cursor:pointer;
- padding:0;
-}
-
-.c-reply-btn{color:#2563eb}
-.c-del-btn{color:#e60023}
-
-.c-reply-box{
- margin-top:6px;
- padding:6px 8px;
- background:#fef2f2;
- border-left:3px solid #e60023;
- border-radius:6px;
- font-size:11.5px;
- color:#333;
-}
-
-.related-heading{
- text-align:center;
- margin:18px 0 12px;
- font-size:16px;
- font-weight:800;
-}
-
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- height:56px;
- background:rgba(255,255,255,0.96);
- backdrop-filter:blur(8px);
- border-top:1px solid #eee;
- display:flex;
- align-items:center;
- justify-content:center;
- z-index:55;
-}
-
-.home-nav-btn{
- display:inline-flex;
- align-items:center;
- gap:7px;
- border:0;
- background:#18181b;
- color:#fff;
- padding:9px 26px;
- border-radius:999px;
- font-size:13px;
- font-weight:700;
- cursor:pointer;
- box-shadow:0 3px 10px rgba(0,0,0,0.16);
-}
-
-.home-nav-btn:active{transform:scale(.95)}
-
-.zoom-modal{
- position:fixed;
- inset:0;
- z-index:80;
- background:rgba(0,0,0,0.92);
- display:none;
- align-items:center;
- justify-content:center;
- padding:12px;
-}
-
-.zoom-modal.show{display:flex}
-.zoom-modal img{max-width:100%;max-height:92vh;border-radius:12px;object-fit:contain}
-
-.zoom-close{
- position:fixed;
- top:14px;
- right:16px;
- width:36px;
- height:36px;
- border-radius:50%;
- border:0;
- background:rgba(255,255,255,0.2);
- color:#fff;
- font-size:22px;
- cursor:pointer;
-}
-
-.modal-bg{
- position:fixed;
- inset:0;
- z-index:70;
- background:rgba(0,0,0,0.62);
- display:none;
- align-items:center;
- justify-content:center;
- padding:14px;
-}
-
-.modal-bg.show{display:flex}
-
-.modal-box{
- background:#fff;
- border-radius:18px;
- max-width:420px;
- width:100%;
- padding:18px;
- position:relative;
- max-height:90vh;
- overflow-y:auto;
-}
-
-.modal-box h3{margin-bottom:8px;font-size:16px}
-.modal-box p{font-size:12.5px;color:#555;line-height:1.5}
-
-.modal-close{
- position:absolute;
- top:10px;
- right:14px;
- border:0;
- background:none;
- font-size:22px;
- color:#444;
- cursor:pointer;
-}
-
-.owner-form{
- display:flex;
- flex-direction:column;
- gap:9px;
- margin-top:10px;
-}
-
-.owner-form label{font-size:11px;font-weight:700;color:#555;margin-bottom:-5px}
-
-.owner-form input,
-.owner-form select,
-.owner-form textarea{
- width:100%;
- padding:9px 11px;
- border:1px solid #dcdcdc;
- border-radius:10px;
- font-size:13px;
- outline:none;
- background:#fff;
-}
-
-.owner-form textarea{min-height:82px;resize:vertical}
-
-.check-row{
- display:flex;
- align-items:center;
- gap:8px;
- font-size:12.5px;
- font-weight:700;
- color:#222;
- padding:4px 0;
-}
-
-.check-row input{width:auto}
-.upload-row{display:flex;align-items:center;gap:8px}
-
-.upload-label{
- background:#f1f1f1;
- color:#222;
- padding:8px 11px;
- border-radius:10px;
- font-size:11.5px;
- font-weight:700;
- cursor:pointer;
- white-space:nowrap;
- border:1px dashed #bbb;
-}
-
-.img-preview{
- width:100%;
- max-height:140px;
- object-fit:cover;
- border-radius:10px;
- display:none;
- border:1px solid #eee;
-}
-
-.btn-primary{
- border:0;
- background:#e60023;
- color:#fff;
- padding:10px;
- border-radius:999px;
- font-weight:700;
- font-size:13px;
- cursor:pointer;
-}
-
-.err-msg{color:#e60023;font-size:11.5px;font-weight:700;display:none}
-
-footer{
- text-align:center;
- padding:22px 14px 10px;
- border-top:1px solid #eee;
- color:#888;
- font-size:11.5px;
-}
-
-footer h3{font-size:14.5px;color:#222;margin-bottom:4px}
-
-.toast{
- position:fixed;
- bottom:70px;
- left:50%;
- transform:translateX(-50%) translateY(15px);
- background:#18181b;
- color:#fff;
- padding:8px 16px;
- border-radius:999px;
- font-size:12px;
- font-weight:700;
- opacity:0;
- pointer-events:none;
- z-index:95;
- transition:opacity .2s, transform .2s;
-}
-
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-@media(max-width:720px){
- .detail-main{grid-template-columns:1fr;gap:14px}
- .masonry-grid{gap:9px;padding:2px 9px 20px}
- .masonry-col{gap:11px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS AI Zone - AI Image Prompts</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #222; padding-bottom: 68px; -webkit-tap-highlight-color: transparent; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #eee; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: #e60023; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
+    .search-wrap { flex: 1; min-width: 180px; }
+    .search-wrap input { width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid #ddd; background: #f4f4f4; font-size: 0.92rem; outline: none; }
+    .search-wrap input:focus { border-color: #e60023; background: #fff; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+    .btn-ghost { background: #f2f2f2; color: #222; }
+    .btn-ghost:hover { background: #e5e5e5; }
+    .btn-primary { background: #e60023; color: #fff; }
+    .btn-primary:hover { background: #ad081b; }
+    .ig-pill { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+    .cat-bar { display: flex; gap: 8px; padding: 12px 14px 4px; overflow-x: auto; }
+    .cat-btn { border: none; border-radius: 999px; padding: 8px 16px; font-size: 0.9rem; font-weight: 600; background: #f2f2f2; color: #333; cursor: pointer; }
+    .cat-btn.active { background: #111; color: #fff; }
+    .admin-bar { display: none; padding: 8px 14px; background: #fff4f5; border-bottom: 1px solid #ffd6da; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; }
+    .admin-bar.show { display: flex; }
+    .masonry { column-count: 2; column-gap: 12px; padding: 12px 14px; }
+    @media (min-width: 640px) { .masonry { column-count: 3; } }
+    @media (min-width: 960px) { .masonry { column-count: 4; } }
+    @media (min-width: 1280px) { .masonry { column-count: 5; } }
+    .card { break-inside: avoid; margin-bottom: 14px; border-radius: 16px; overflow: hidden; background: #fafafa; border: 1px solid #eee; cursor: pointer; position: relative; transition: transform 0.15s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    .card img { width: 100%; display: block; object-fit: cover; background: #eaeaea; }
+    .badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; z-index: 2; }
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: #fff; }
+    .badge-new { background: #10b981; }
+    .badge-trend { background: #f59e0b; }
+    .card-body { padding: 10px; }
+    .card-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; color: #111; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #666; }
+    .empty { text-align: center; padding: 48px 16px; color: #777; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 20px; max-width: 680px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; position: relative; }
+    .modal-close { position: sticky; top: 0; float: right; border: none; background: #eee; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .detail-img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 14px; background: #111; cursor: zoom-in; margin: 8px 0 12px; }
+    .prompt-box { background: #f6f6f6; border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; font-size: 0.88rem; line-height: 1.45; white-space: pre-wrap; margin: 10px 0; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+    .comments-sec { border-top: 1px solid #eee; padding-top: 12px; }
+    .comment-item { background: #f9f9f9; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.86rem; }
+    .comment-reply { margin-top: 6px; padding-left: 10px; border-left: 3px solid #e60023; color: #333; font-size: 0.83rem; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 10px; font-size: 0.9rem; font-family: inherit; }
+    .zoom-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 200; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+    .zoom-overlay.open { display: flex; }
+    .zoom-overlay img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="logo">MS AI Zone</div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search prompts, styles, boys, girls..." />
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" onclick="openModal('howToModal')">How to use?</button>
+      <a class="btn ig-pill" href="https://www.instagram.com/ms_ai_zone/" target="_blank" rel="noopener">Follow @ms_ai_zone</a>
+      <button class="btn btn-ghost" id="adminAuthBtn" onclick="handleAdminAuthClick()">Admin</button>
+    </div>
+  </header>
 
-<header>
- <div class="logo" onclick="goHome()">MS <span>AI Zone</span></div>
-
- <div class="search">
-  <span>⌕</span>
-  <input id="search" placeholder="Search prompts...">
- </div>
-
- <button class="profile" id="profileBtn" onclick="openOwnerModal()" title="Owner Access">M</button>
-</header>
-
-<div class="owner-bar" id="ownerBar">
- <span>👑 Owner Mode</span>
- <div class="owner-bar-actions">
-  <button class="ob-add" onclick="openPostEditor(null)">+ Add Post</button>
-  <button class="ob-logout" onclick="logoutOwner()">Logout</button>
- </div>
-</div>
-
-<div class="home-controls">
- <div class="cat-group" id="catGroup">
-  <button class="active" data-cat="All">All</button>
-  <button data-cat="Girls">For Girls</button>
-  <button data-cat="Boys">For Boys</button>
- </div>
-
- <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?lqvp=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">
-  <span class="ig-badge-icon">
-   <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-  </span>
-  <span>Follow our site</span>
- </a>
-</div>
-
-<div class="masonry-grid" id="gallery"></div>
-
-<div class="empty" id="empty">
- <h3>No images found!</h3>
- <p>Try another search keyword or switch category.</p>
-</div>
-
-<footer>
- <h3>MS AI Zone</h3>
- <p>© 2026 MS AI Zone • Discover AI Prompts</p>
-</footer>
-
-<div class="detail" id="detail">
- <div class="detail-header">
-  <button class="back-btn" onclick="goBack()">← Back</button>
-  <div class="logo" onclick="goHome()">MS <span>AI Zone</span></div>
-  <button class="share-btn" onclick="sharePin()">↗ Share</button>
- </div>
-
- <div class="detail-main">
-  <div class="detail-img-box" onclick="openZoom()">
-   <img class="detail-img" id="detailImg">
-   <span class="zoom-hint">🔍 Tap to zoom</span>
+  <div class="admin-bar" id="adminBar">
+    <span>Admin Logged In</span>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="openModal('uploadModal')">+ New Post</button>
+      <button class="btn btn-ghost" onclick="logoutAdmin()">Logout</button>
+    </div>
   </div>
 
-  <div class="detail-info">
-   <h2 id="detailTitle"></h2>
-
-   <div class="action-list">
-    <div class="action-row">
-     <span class="action-label">Like</span>
-     <button class="act-btn btn-like" id="detailLikeBtn" onclick="toggleDetailLike()">♡ Like (0)</button>
-    </div>
-
-    <div class="action-row">
-     <span class="action-label">Any problem</span>
-     <button class="act-btn btn-comment" id="detailCommentBtn" onclick="toggleCommentBox()">💬 Comment (0)</button>
-    </div>
-
-    <div class="action-row">
-     <span class="action-label">Copy prompt</span>
-     <button class="act-btn btn-copy" id="detailCopyBtn" onclick="copyDetailPrompt()">📋 Copy</button>
-    </div>
-   </div>
-
-   <div class="comment-section" id="commentSection">
-    <div class="comment-form">
-     <input type="text" id="commentName" placeholder="Your name (optional)">
-     <div class="comment-send-row">
-      <input type="text" id="commentInput" placeholder="Write your problem or comment..." onkeydown="if(event.key==='Enter')submitComment()">
-      <button class="comment-send-btn" onclick="submitComment()">Send</button>
-     </div>
-    </div>
-    <div class="comment-list" id="commentList"></div>
-   </div>
-
-   <div class="prompt-box" id="detailPrompt"></div>
-
-   <div class="detail-extra">
-    <button class="how-btn" onclick="toggleHowTo()">❓ How to use?</button>
-    <a class="ig-pill" href="https://www.instagram.com/ms_ai_zone?lqvp=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">
-     <span class="ig-badge-icon">
-      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-     </span>
-     <span>Follow our site</span>
-    </a>
-   </div>
-
-   <div class="how-box" id="howBox">
-    <strong>How to create your photo:</strong><br>
-    1. Tap <b>Copy</b> above to copy the prompt.<br>
-    2. Open ChatGPT / Gemini, upload your photo, paste the prompt & generate!
-   </div>
-  </div>
- </div>
-
- <h2 class="related-heading">More like this ✨</h2>
- <div class="masonry-grid" id="related"></div>
-</div>
-
-<nav class="bottom-nav">
- <button class="home-nav-btn" onclick="goHome()">🏠 Home</button>
-</nav>
-
-<div class="zoom-modal" id="zoomModal" onclick="closeZoom()">
- <button class="zoom-close" onclick="closeZoom()">&times;</button>
- <img id="zoomImg" alt="Zoomed preview">
-</div>
-
-<div class="modal-bg" id="ownerModal" onclick="if(event.target===this)closeOwnerModal()">
- <div class="modal-box">
-  <button class="modal-close" onclick="closeOwnerModal()">&times;</button>
-
-  <div id="ownerLoginView">
-   <h3>🔐 Owner Access</h3>
-   <p>Enter password to add, edit, delete posts or reply to comments.</p>
-   <div class="owner-form">
-    <input type="password" id="ownerPassInput" placeholder="Enter Password" onkeydown="if(event.key==='Enter')checkOwnerLogin()">
-    <span class="err-msg" id="passError">Wrong password! Try again.</span>
-    <button class="btn-primary" onclick="checkOwnerLogin()">Login as Owner</button>
-   </div>
+  <div class="cat-bar">
+    <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">All</button>
+    <button class="cat-btn" data-cat="girls" onclick="setCategory('girls', this)">Girls</button>
+    <button class="cat-btn" data-cat="boys" onclick="setCategory('boys', this)">Boys</button>
   </div>
 
-  <div id="ownerPanelView" style="display:none">
-   <h3 id="editorTitle">👑 Add New Post</h3>
-   <div class="owner-form">
-    <label>Title / Search Keyword</label>
-    <input type="text" id="postTitle" placeholder="e.g. Black Shirt Look 01">
+  <main id="feed" class="masonry"></main>
+  <div id="emptyState" class="empty" style="display:none;">No prompts found.</div>
 
-    <label>Category (Automatically appears in All too)</label>
-    <select id="postCat">
-     <option value="Girls">For Girls</option>
-     <option value="Boys">For Boys</option>
-    </select>
-
-    <label>Image URL or Pick from Phone</label>
-    <div class="upload-row">
-     <input type="text" id="postImg" placeholder="https://..." oninput="previewPostImg()">
-     <label class="upload-label">📁 Phone<input type="file" accept="image/*" style="display:none" onchange="handleLocalUpload(event)"></label>
+  <!-- Post Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+      <h2 id="detailTitle" style="font-size:1.15rem;margin-bottom:4px;"></h2>
+      <div id="detailBadges" style="display:flex;gap:6px;margin-bottom:6px;"></div>
+      <img id="detailImg" class="detail-img" src="" alt="AI Prompt" onclick="openZoom(this.src)" title="Click to zoom full screen" />
+      <div class="prompt-box" id="detailPrompt"></div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="copyPrompt()">Copy Prompt</button>
+        <button class="btn btn-ghost" id="likeBtn" onclick="toggleLike()">&#10084; Like (<span id="detailLikes">0</span>)</button>
+        <button class="btn btn-ghost" onclick="openZoom(document.getElementById('detailImg').src)">Full Screen</button>
+        <button class="btn btn-ghost" id="deletePostBtn" style="display:none;color:#e60023;" onclick="deleteCurrentPost()">Delete Post</button>
+      </div>
+      <div class="comments-sec">
+        <h3 style="font-size:0.95rem;margin-bottom:8px;">Comments</h3>
+        <div id="commentsList"></div>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+          <input type="text" id="commentName" placeholder="Your name (optional)" style="flex:1;min-width:120px;padding:8px;border:1px solid #ddd;border-radius:8px;" />
+          <input type="text" id="commentText" placeholder="Write a comment..." style="flex:2;min-width:180px;padding:8px;border:1px solid #ddd;border-radius:8px;" />
+          <button class="btn btn-primary" onclick="submitComment()">Post</button>
+        </div>
+      </div>
     </div>
-    <img id="imgPreview" class="img-preview" alt="Preview">
-
-    <label>AI Prompt</label>
-    <textarea id="postPrompt" placeholder="Write full prompt here..."></textarea>
-
-    <label class="check-row">
-     <input type="checkbox" id="postTrending"> Show "Trending 🔥" badge
-    </label>
-
-    <button class="btn-primary" id="savePostBtn" onclick="savePostForm()">+ Publish Post</button>
-   </div>
   </div>
- </div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <!-- How to Use Modal -->
+  <div class="modal-backdrop" id="howToModal" onclick="if(event.target===this)closeModal('howToModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('howToModal')">&times;</button>
+      <h2 style="margin-bottom:10px;">How to use MS AI Zone?</h2>
+      <ol style="padding-left:18px;line-height:1.7;font-size:0.93rem;">
+        <li>Browse the Pinterest-style gallery or filter by <b>All / Girls / Boys</b> or search by keyword.</li>
+        <li>Tap any image to view it clearly (tap again for <b>Full-Screen Zoom</b>).</li>
+        <li>Click <b>Copy Prompt</b> to copy the exact AI prompt.</li>
+        <li>Paste the prompt into <b>Gemini, ChatGPT, or Bing Image Creator</b> along with your photo or idea to generate your image!</li>
+        <li>Follow <a href="https://www.instagram.com/ms_ai_zone/" target="_blank" style="color:#e60023;font-weight:600;">@ms_ai_zone</a> on Instagram for daily updates.</li>
+      </ol>
+    </div>
+  </div>
 
-<script>
-const OWNER_PASS = "sagorremix";
-const FIREBASE_DB_URL = "https://ms-ai-zone-default-rtdb.firebaseio.com/";
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
+    <div class="modal" style="max-width:400px;">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <h2 style="margin-bottom:12px;">Admin Login</h2>
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="admin@example.com" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Password" /></div>
+      <div id="loginErr" style="color:#e60023;font-size:0.85rem;margin-bottom:8px;"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loginAdmin()">Sign In</button>
+    </div>
+  </div>
 
-const defaultPosts = [
- {
-  id:"girl-01",
-  category:"Girls",
-  title:"Dreamy Sunlight Portrait",
-  image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=780&fit=crop",
-  prompt:"Ultra realistic female portrait, natural skin texture, soft golden sunlight, cinematic photography, 85mm lens, shallow depth of field.",
-  likes:24,
-  trending:true,
-  createdAt:Date.now() - 3600000,
-  comments:[]
- },
- {
-  id:"boy-01",
-  category:"Boys",
-  title:"Dark Shadow Attitude",
-  image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=760&fit=crop",
-  prompt:"Confident young man wearing a black leather jacket under dramatic moody lighting, intense expression, dark aesthetic, crisp 8k portrait.",
-  likes:31,
-  trending:true,
-  createdAt:Date.now() - 7200000,
-  comments:[]
- },
- {
-  id:"girl-02",
-  category:"Girls",
-  title:"Golden Hour Saree Look",
-  image:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=820&fit=crop",
-  prompt:"Graceful Indian traditional portrait, elegant silk saree with delicate jewelry, warm sunset golden lighting, soft bokeh background.",
-  likes:18,
-  trending:false,
-  createdAt:Date.now() - 86400000 * 3,
-  comments:[]
- },
- {
-  id:"boy-02",
-  category:"Boys",
-  title:"Urban Streetwear Boy",
-  image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=640&fit=crop",
-  prompt:"Ultra realistic stylish young man wearing modern streetwear jacket, soft city bokeh lights, natural skin details, cinematic DSLR photography.",
-  likes:15,
-  trending:false,
-  createdAt:Date.now() - 86400000 * 4,
-  comments:[]
- },
- {
-  id:"girl-03",
-  category:"Girls",
-  title:"Neon Anime Girl",
-  image:"https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&h=700&fit=crop",
-  prompt:"Sharp modern Japanese anime illustration of a stylish girl with glowing expressive eyes, vibrant cyberpunk night lighting, crisp cel shading.",
-  likes:29,
-  trending:false,
-  createdAt:Date.now() - 86400000 * 2,
-  comments:[]
- },
- {
-  id:"boy-03",
-  category:"Boys",
-  title:"Cyber Anime Hero",
-  image:"https://images.unsplash.com/photo-1614583225154-5fcdda07019e?w=600&h=800&fit=crop",
-  prompt:"Sharp modern Japanese anime boy standing under neon rain at night, glowing cyan accents, dramatic wind in hair, cinematic anime key visual.",
-  likes:22,
-  trending:false,
-  createdAt:Date.now() - 86400000 * 2,
-  comments:[]
- }
-];
+  <!-- Admin Upload Modal -->
+  <div class="modal-backdrop" id="uploadModal" onclick="if(event.target===this)closeModal('uploadModal')">
+    <div class="modal" style="max-width:460px;">
+      <button class="modal-close" onclick="closeModal('uploadModal')">&times;</button>
+      <h2 style="margin-bottom:12px;">Upload New Prompt</h2>
+      <div class="form-group"><label>Title</label><input type="text" id="upTitle" placeholder="e.g. Cinematic Neon Portrait" /></div>
+      <div class="form-group"><label>Image URL</label><input type="url" id="upImg" placeholder="https://..." /></div>
+      <div class="form-group"><label>Category</label>
+        <select id="upCat"><option value="girls">Girls</option><option value="boys">Boys</option></select>
+      </div>
+      <div class="form-group"><label>Prompt</label><textarea id="upPrompt" rows="4" placeholder="Enter AI image prompt..."></textarea></div>
+      <div style="display:flex;gap:14px;margin-bottom:12px;font-size:0.88rem;">
+        <label><input type="checkbox" id="upNew" checked /> NEW Badge</label>
+        <label><input type="checkbox" id="upTrend" /> Trending Badge</label>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="uploadPost()">Publish Post</button>
+    </div>
+  </div>
 
-let posts = JSON.parse(localStorage.getItem("ms_ai_cache_v6")) || [...defaultPosts];
-let likedIds = JSON.parse(localStorage.getItem("ms_ai_liked_v6")) || [];
-let isOwner = sessionStorage.getItem("ms_owner_logged") === "true";
-let activeCat = "All";
-let selectedPost = null;
-let editingId = null;
-let lastColCount = 0;
+  <!-- Full-Screen Image Zoom -->
+  <div class="zoom-overlay" id="zoomOverlay" onclick="this.classList.remove('open')">
+    <img id="zoomImg" src="" alt="Zoomed Image" />
+  </div>
 
-const gallery = document.getElementById("gallery");
-const search = document.getElementById("search");
-const detail = document.getElementById("detail");
-const profileBtn = document.getElementById("profileBtn");
-const ownerBar = document.getElementById("ownerBar");
+  <script>
+    const ADMIN_UID = "iIAqxTFXVIesTYl9XfB9ywtoZIE3";
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwQKiFLmfmclaYQh3ytb47-mnYR-3xnp8",
+      authDomain: "ms-ai-zone" + ".firebaseapp.com",
+      databaseURL: "https://ms-ai-zone-default-rtdb.firebaseio.com",
+      projectId: "ms-ai-zone",
+      storageBucket: "ms-ai-zone" + ".firebasestorage.app",
+      messagingSenderId: "791154498172",
+      appId: "1:791154498172:web:7f282cae35ffd5b40387f9",
+      measurementId: "G-YH3QLFMW73"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const auth = firebase.auth();
 
-function saveCache(){
- try{ localStorage.setItem("ms_ai_cache_v6", JSON.stringify(posts)); }catch(e){}
-}
+    let allPosts = {};
+    let currentCat = "all";
+    let currentPostId = null;
+    let isAdmin = false;
 
-function saveLiked(){
- localStorage.setItem("ms_ai_liked_v6", JSON.stringify(likedIds));
-}
+    auth.onAuthStateChanged(user => {
+      isAdmin = !!(user && user.uid === ADMIN_UID);
+      document.getElementById("adminBar").classList.toggle("show", isAdmin);
+      document.getElementById("adminAuthBtn").textContent = isAdmin ? "Admin On" : "Admin";
+      if (currentPostId) openDetail(currentPostId);
+    });
 
-function updateOwnerUI(){
- profileBtn.classList.toggle("owner-active", isOwner);
- ownerBar.classList.toggle("show", isOwner);
-}
+    db.ref("posts").on("value", snap => {
+      allPosts = snap.val() || {};
+      renderFeed();
+      if (currentPostId && allPosts[currentPostId]) renderComments(allPosts[currentPostId]);
+    });
 
-function shufflePosts(arr){
- const list = [...arr];
- for(let i = list.length - 1; i > 0; i--){
-  const j = Math.floor(Math.random() * (i + 1));
-  [list[i], list[j]] = [list[j], list[i]];
- }
- return list;
-}
+    document.getElementById("searchInput").addEventListener("input", renderFeed);
 
-function dbUrl(path){
- return FIREBASE_DB_URL.replace(/\/$/, "") + "/" + path + ".json";
-}
-
-async function syncFromFirebase(){
- if(!FIREBASE_DB_URL) return;
- try{
-  const res = await fetch(dbUrl("posts"));
-  const data = await res.json();
-  if(data && typeof data === "object"){
-   const loaded = Object.values(data).map(p => ({
-    ...p,
-    likes: Number(p.likes) || 0,
-    comments: Array.isArray(p.comments) ? p.comments : (p.comments ? Object.values(p.comments) : [])
-   }));
-   if(loaded.length){
-    posts = shufflePosts(loaded);
-    saveCache();
-    render();
-    if(selectedPost){
-     const updated = posts.find(x => x.id === selectedPost.id);
-     if(updated){ selectedPost = updated; refreshDetailUI(); }
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFeed();
     }
-   }
-  }else{
-   for(const p of posts){ await savePostToFirebase(p); }
-  }
- }catch(e){}
-}
 
-async function savePostToFirebase(post){
- if(!FIREBASE_DB_URL) return;
- try{
-  await fetch(dbUrl("posts/" + encodeURIComponent(post.id)), {
-   method:"PUT",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(post)
-  });
- }catch(e){}
-}
-
-async function deletePostFromFirebase(id){
- if(!FIREBASE_DB_URL) return;
- try{ await fetch(dbUrl("posts/" + encodeURIComponent(id)), { method:"DELETE" }); }catch(e){}
-}
-
-let toastTimer;
-function showToast(msg){
- const t = document.getElementById("toast");
- t.textContent = msg;
- t.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer = setTimeout(()=> t.classList.remove("show"), 2000);
-}
-
-function getColCount(){
- const w = window.innerWidth;
- if(w >= 1150) return 5;
- if(w >= 860) return 4;
- if(w >= 600) return 3;
- return 2;
-}
-
-function renderMasonry(container, list, highlightSearch){
- container.innerHTML = "";
- const colCount = getColCount();
- lastColCount = colCount;
- const cols = [];
- for(let i = 0; i < colCount; i++){
-  const col = document.createElement("div");
-  col.className = "masonry-col";
-  container.appendChild(col);
-  cols.push(col);
- }
- list.forEach((item, idx)=>{
-  cols[idx % colCount].appendChild(createCard(item, highlightSearch));
- });
-}
-
-function createCard(item, highlightSearch){
- const card = document.createElement("article");
- card.className = "pin" + (highlightSearch ? " search-hit" : "");
-
- const imgWrap = document.createElement("div");
- imgWrap.className = "pin-img-wrap";
-
- const img = document.createElement("img");
- img.src = item.image;
- img.alt = item.title;
- img.loading = "lazy";
- img.onload = ()=> imgWrap.classList.add("loaded");
- img.onerror = ()=> imgWrap.classList.add("loaded");
- imgWrap.appendChild(img);
-
- const badges = document.createElement("div");
- badges.className = "card-badges";
- const isNew = item.createdAt && (Date.now() - item.createdAt < 86400000);
- if(isNew){
-  const b = document.createElement("span");
-  b.className = "badge-new";
-  b.textContent = "NEW";
-  badges.appendChild(b);
- }
- if(item.trending){
-  const b = document.createElement("span");
-  b.className = "badge-trend";
-  b.textContent = "Trending 🔥";
-  badges.appendChild(b);
- }
- if(badges.children.length) imgWrap.appendChild(badges);
-
- if(isOwner){
-  const ctrl = document.createElement("div");
-  ctrl.className = "owner-card-btns";
-
-  const editBtn = document.createElement("button");
-  editBtn.className = "pin-edit";
-  editBtn.textContent = "Edit";
-  editBtn.onclick = (e)=>{ e.stopPropagation(); openPostEditor(item); };
-
-  const delBtn = document.createElement("button");
-  delBtn.className = "pin-del";
-  delBtn.textContent = "Del";
-  delBtn.onclick = async (e)=>{
-   e.stopPropagation();
-   if(confirm("Delete \"" + item.title + "\"?")){
-    posts = posts.filter(p => p.id !== item.id);
-    saveCache();
-    render();
-    await deletePostFromFirebase(item.id);
-    showToast("Post deleted ✓");
-   }
-  };
-
-  ctrl.append(editBtn, delBtn);
-  imgWrap.appendChild(ctrl);
- }
-
- const foot = document.createElement("div");
- foot.className = "pin-foot";
-
- const isLiked = likedIds.includes(item.id);
- const likeBtn = document.createElement("button");
- likeBtn.className = "pin-card-like" + (isLiked ? " liked" : "");
- likeBtn.textContent = (isLiked ? "♥ " : "♡ ") + (item.likes || 0);
- likeBtn.onclick = (e)=>{ e.stopPropagation(); toggleLike(item.id); };
-
- const catTag = document.createElement("span");
- catTag.className = "pin-cat-tag";
- catTag.textContent = "For " + item.category;
-
- foot.append(likeBtn, catTag);
- card.append(imgWrap, foot);
- card.onclick = ()=> openPin(item, true);
- return card;
-}
-
-async function toggleLike(id){
- const post = posts.find(p => p.id === id);
- if(!post) return;
- if(likedIds.includes(id)){
-  likedIds = likedIds.filter(x => x !== id);
-  post.likes = Math.max(0, (post.likes || 1) - 1);
- }else{
-  likedIds.push(id);
-  post.likes = (post.likes || 0) + 1;
- }
- saveLiked();
- saveCache();
- render();
- if(selectedPost && selectedPost.id === id) refreshDetailUI();
- await savePostToFirebase(post);
-}
-
-function render(){
- const key = search.value.toLowerCase().trim();
- const filtered = posts.filter(item=>{
-  const catMatch = activeCat === "All" || item.category === activeCat;
-  const searchMatch = (item.title + " " + item.prompt + " " + item.category).toLowerCase().includes(key);
-  return catMatch && searchMatch;
- });
- renderMasonry(gallery, filtered, key.length > 0);
- document.getElementById("empty").style.display = filtered.length ? "none" : "block";
-}
-
-document.querySelectorAll("#catGroup button").forEach(btn=>{
- btn.onclick = ()=>{
-  document.querySelectorAll("#catGroup button").forEach(b=> b.classList.remove("active"));
-  btn.classList.add("active");
-  activeCat = btn.dataset.cat;
-  render();
- };
-});
-
-search.addEventListener("input", render);
-window.addEventListener("resize", ()=>{
- if(getColCount() !== lastColCount){
-  render();
-  if(selectedPost) renderRelated(selectedPost);
- }
-});
-
-function refreshDetailUI(){
- if(!selectedPost) return;
- const isLiked = likedIds.includes(selectedPost.id);
- const likeBtn = document.getElementById("detailLikeBtn");
- likeBtn.className = "act-btn btn-like" + (isLiked ? " liked" : "");
- likeBtn.textContent = (isLiked ? "♥ Liked (" : "♡ Like (") + (selectedPost.likes || 0) + ")";
- const comments = selectedPost.comments || [];
- document.getElementById("detailCommentBtn").textContent = "💬 Comment (" + comments.length + ")";
- renderComments();
-}
-
-function openPin(item, changeURL){
- selectedPost = item;
- document.getElementById("detailImg").src = item.image;
- document.getElementById("detailTitle").textContent = item.title;
- document.getElementById("detailPrompt").textContent = item.prompt;
- document.getElementById("commentSection").classList.remove("show");
- document.getElementById("howBox").classList.remove("show");
- refreshDetailUI();
- detail.classList.add("show");
- detail.scrollTop = 0;
- document.body.style.overflow = "hidden";
- if(changeURL){
-  try{ history.pushState({pin:item.id}, "", "?pin=" + encodeURIComponent(item.id)); }catch(e){}
- }
- renderRelated(item);
-}
-
-function renderRelated(item){
- const related = document.getElementById("related");
- const sameCat = posts.filter(p => p.id !== item.id && p.category === item.category);
- const others = posts.filter(p => p.id !== item.id && p.category !== item.category);
- renderMasonry(related, [...sameCat, ...others].slice(0, 10), false);
-}
-
-function toggleDetailLike(){ if(selectedPost) toggleLike(selectedPost.id); }
-function toggleCommentBox(){ document.getElementById("commentSection").classList.toggle("show"); }
-function toggleHowTo(){ document.getElementById("howBox").classList.toggle("show"); }
-
-function renderComments(){
- const list = document.getElementById("commentList");
- const comments = (selectedPost && selectedPost.comments) ? selectedPost.comments : [];
- if(!comments.length){
-  list.innerHTML = `<p style="font-size:11.5px;color:#888;text-align:center;padding:6px">No comments yet. Facing any problem? Ask below!</p>`;
-  return;
- }
- list.innerHTML = "";
- comments.forEach(c=>{
-  const div = document.createElement("div");
-  div.className = "comment-item";
-  const top = document.createElement("div");
-  top.className = "c-top";
-  const name = document.createElement("span");
-  name.className = "c-name";
-  name.textContent = c.name || "Visitor";
-  if(c.isOwner){
-   const badge = document.createElement("span");
-   badge.className = "owner-badge";
-   badge.textContent = "Owner";
-   name.appendChild(badge);
-  }
-  top.appendChild(name);
-  const text = document.createElement("div");
-  text.className = "c-text";
-  text.textContent = c.text;
-  div.append(top, text);
-
-  if(c.reply){
-   const rep = document.createElement("div");
-   rep.className = "c-reply-box";
-   rep.innerHTML = `<span class="owner-badge">Owner</span> `;
-   rep.appendChild(document.createTextNode(c.reply));
-   div.appendChild(rep);
-  }
-
-  if(isOwner){
-   const acts = document.createElement("div");
-   acts.className = "c-owner-acts";
-   const rBtn = document.createElement("button");
-   rBtn.className = "c-reply-btn";
-   rBtn.textContent = c.reply ? "Edit Reply" : "Reply";
-   rBtn.onclick = async ()=>{
-    const ans = prompt("Owner Reply:", c.reply || "");
-    if(ans !== null){
-     c.reply = ans.trim();
-     saveCache();
-     renderComments();
-     await savePostToFirebase(selectedPost);
-     showToast("Reply saved ✓");
+    function renderFeed() {
+      const feed = document.getElementById("feed");
+      const empty = document.getElementById("emptyState");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      feed.innerHTML = "";
+      const entries = Object.entries(allPosts).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      let count = 0;
+      entries.forEach(([id, p]) => {
+        const cat = (p.category || "").toLowerCase();
+        if (currentCat !== "all" && cat !== currentCat) return;
+        const hay = `${p.title || ""} ${p.prompt || ""} ${cat}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        count++;
+        const isNew = p.isNew || (p.createdAt && Date.now() - p.createdAt < 7 * 86400000);
+        const isTrend = p.isTrending || (p.likes || 0) >= 10;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openDetail(id);
+        card.innerHTML = `
+          <div class="badges">
+            ${isNew ? '<span class="badge badge-new">NEW</span>' : ''}
+            ${isTrend ? '<span class="badge badge-trend">Trending</span>' : ''}
+          </div>
+          <img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-title">${esc(p.title || "AI Prompt")}</div>
+            <div class="card-meta">
+              <span>${esc(p.category || "All")}</span>
+              <span>&#10084; ${p.likes || 0}</span>
+            </div>
+          </div>`;
+        feed.appendChild(card);
+      });
+      empty.style.display = count ? "none" : "block";
     }
-   };
-   const dBtn = document.createElement("button");
-   dBtn.className = "c-del-btn";
-   dBtn.textContent = "Delete";
-   dBtn.onclick = async ()=>{
-    if(confirm("Delete this comment?")){
-     selectedPost.comments = selectedPost.comments.filter(x => x.id !== c.id);
-     saveCache();
-     refreshDetailUI();
-     await savePostToFirebase(selectedPost);
-     showToast("Comment deleted");
+
+    function openDetail(id) {
+      currentPostId = id;
+      const p = allPosts[id];
+      if (!p) return;
+      document.getElementById("detailTitle").textContent = p.title || "AI Prompt";
+      document.getElementById("detailImg").src = p.imageUrl || "";
+      document.getElementById("detailPrompt").textContent = p.prompt || "";
+      document.getElementById("detailLikes").textContent = p.likes || 0;
+      document.getElementById("deletePostBtn").style.display = isAdmin ? "inline-flex" : "none";
+      renderComments(p);
+      openModal("detailModal");
     }
-   };
-   acts.append(rBtn, dBtn);
-   div.appendChild(acts);
-  }
-  list.appendChild(div);
- });
-}
 
-async function submitComment(){
- if(!selectedPost) return;
- const input = document.getElementById("commentInput");
- const nameInput = document.getElementById("commentName");
- const text = input.value.trim();
- if(!text){ showToast("Please write a comment!"); return; }
- if(!Array.isArray(selectedPost.comments)) selectedPost.comments = [];
- selectedPost.comments.unshift({
-  id:"c-" + Date.now(),
-  name: isOwner ? "MS AI Zone" : (nameInput.value.trim() || "Visitor"),
-  isOwner: isOwner,
-  text: text,
-  reply: ""
- });
- input.value = "";
- saveCache();
- refreshDetailUI();
- await savePostToFirebase(selectedPost);
- showToast("Comment posted ✓");
-}
+    function renderComments(p) {
+      const list = document.getElementById("commentsList");
+      list.innerHTML = "";
+      const comments = p.comments ? Object.entries(p.comments) : [];
+      if (!comments.length) {
+        list.innerHTML = '<div style="color:#888;font-size:0.85rem;">No comments yet. Be the first!</div>';
+        return;
+      }
+      comments.forEach(([cid, c]) => {
+        const div = document.createElement("div");
+        div.className = "comment-item";
+        div.innerHTML = `
+          <div><b>${esc(c.author || "Visitor")}:</b> ${esc(c.text)}</div>
+          ${c.reply ? `<div class="comment-reply"><b>Admin:</b> ${esc(c.reply)}</div>` : ""}
+          ${isAdmin ? `<div style="margin-top:6px;display:flex;gap:6px;">
+            <button class="btn btn-ghost" style="padding:3px 9px;font-size:0.75rem;" onclick="replyComment('${cid}')">Reply</button>
+            <button class="btn btn-ghost" style="padding:3px 9px;font-size:0.75rem;color:#e60023;" onclick="deleteComment('${cid}')">Delete</button>
+          </div>` : ""}`;
+        list.appendChild(div);
+      });
+    }
 
-function copyDetailPrompt(){
- if(!selectedPost) return;
- const btn = document.getElementById("detailCopyBtn");
- copyText(selectedPost.prompt, ()=>{
-  btn.textContent = "Copied ✓";
-  btn.classList.add("copied");
-  showToast("Prompt copied ✓");
-  setTimeout(()=>{ btn.textContent = "📋 Copy"; btn.classList.remove("copied"); }, 1600);
- });
-}
+    function copyPrompt() {
+      const txt = document.getElementById("detailPrompt").textContent;
+      navigator.clipboard.writeText(txt).then(() => alert("Prompt copied!"));
+    }
 
-function copyText(text, cb){
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text).then(cb).catch(()=> fallbackCopy(text, cb));
- }else{ fallbackCopy(text, cb); }
-}
+    function toggleLike() {
+      if (!currentPostId) return;
+      const key = "liked_" + currentPostId;
+      const liked = localStorage.getItem(key) === "1";
+      db.ref("posts/" + currentPostId + "/likes").transaction(cur => {
+        const val = cur || 0;
+        return liked ? Math.max(0, val - 1) : val + 1;
+      }).then(() => {
+        localStorage.setItem(key, liked ? "0" : "1");
+        if (allPosts[currentPostId]) {
+          document.getElementById("detailLikes").textContent = allPosts[currentPostId].likes || 0;
+        }
+      });
+    }
 
-function fallbackCopy(text, cb){
- const ta = document.createElement("textarea");
- ta.value = text;
- ta.style.position = "fixed";
- ta.style.opacity = "0";
- document.body.appendChild(ta);
- ta.select();
- document.execCommand("copy");
- document.body.removeChild(ta);
- cb();
-}
+    function submitComment() {
+      if (!currentPostId) return;
+      const author = document.getElementById("commentName").value.trim() || "Visitor";
+      const text = document.getElementById("commentText").value.trim();
+      if (!text) return;
+      db.ref("posts/" + currentPostId + "/comments").push({
+        author, text, createdAt: Date.now()
+      }).then(() => {
+        document.getElementById("commentText").value = "";
+      });
+    }
 
-function openZoom(){
- if(!selectedPost) return;
- document.getElementById("zoomImg").src = selectedPost.image;
- document.getElementById("zoomModal").classList.add("show");
-}
-function closeZoom(){ document.getElementById("zoomModal").classList.remove("show"); }
+    function replyComment(cid) {
+      const r = prompt("Enter admin reply:");
+      if (r !== null && r.trim()) {
+        db.ref(`posts/${currentPostId}/comments/${cid}/reply`).set(r.trim());
+      }
+    }
 
-function goHome(){
- closeDetail();
- activeCat = "All";
- search.value = "";
- document.querySelectorAll("#catGroup button").forEach(b=> b.classList.remove("active"));
- document.querySelector('#catGroup button[data-cat="All"]').classList.add("active");
- if(location.search.includes("pin=")){
-  try{ history.pushState({}, "", location.pathname); }catch(e){}
- }
- render();
- window.scrollTo({top:0, behavior:"smooth"});
-}
+    function deleteComment(cid) {
+      if (confirm("Delete this comment?")) {
+        db.ref(`posts/${currentPostId}/comments/${cid}`).remove();
+      }
+    }
 
-function goBack(){
- if(location.search.includes("pin=")){ history.back(); }
- else{ closeDetail(); }
-}
+    function deleteCurrentPost() {
+      if (currentPostId && confirm("Delete this post?")) {
+        db.ref("posts/" + currentPostId).remove().then(() => {
+          closeModal("detailModal");
+          currentPostId = null;
+        });
+      }
+    }
 
-function closeDetail(){
- detail.classList.remove("show");
- document.body.style.overflow = "";
- selectedPost = null;
-}
+    function uploadPost() {
+      const title = document.getElementById("upTitle").value.trim();
+      const imageUrl = document.getElementById("upImg").value.trim();
+      const category = document.getElementById("upCat").value;
+      const promptText = document.getElementById("upPrompt").value.trim();
+      const isNew = document.getElementById("upNew").checked;
+      const isTrending = document.getElementById("upTrend").checked;
+      if (!title || !imageUrl || !promptText) return alert("Please fill title, image URL, and prompt.");
+      db.ref("posts").push({
+        title, imageUrl, category, prompt: promptText, isNew, isTrending, likes: 0, createdAt: Date.now()
+      }).then(() => {
+        closeModal("uploadModal");
+        document.getElementById("upTitle").value = "";
+        document.getElementById("upImg").value = "";
+        document.getElementById("upPrompt").value = "";
+      });
+    }
 
-window.addEventListener("popstate", ()=>{
- const id = new URLSearchParams(location.search).get("pin");
- if(id){
-  const item = posts.find(p => p.id === id);
-  if(item) openPin(item, false);
- }else{ closeDetail(); }
-});
+    function handleAdminAuthClick() {
+      if (isAdmin) openModal("uploadModal");
+      else openModal("loginModal");
+    }
 
-async function sharePin(){
- if(!selectedPost) return;
- const url = location.href;
- try{
-  if(navigator.share){ await navigator.share({title:selectedPost.title, text:selectedPost.prompt, url}); }
-  else{ copyText(url, ()=> showToast("Direct link copied ✓")); }
- }catch(e){}
-}
+    function loginAdmin() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      auth.signInWithEmailAndPassword(email, pass)
+        .then(() => { closeModal("loginModal"); document.getElementById("loginErr").textContent = ""; })
+        .catch(e => { document.getElementById("loginErr").textContent = e.message; });
+    }
 
-function openOwnerModal(){
- document.getElementById("passError").style.display = "none";
- document.getElementById("ownerPassInput").value = "";
- if(isOwner){ openPostEditor(null); }
- else{
-  document.getElementById("ownerLoginView").style.display = "block";
-  document.getElementById("ownerPanelView").style.display = "none";
-  document.getElementById("ownerModal").classList.add("show");
-  setTimeout(()=> document.getElementById("ownerPassInput").focus(), 100);
- }
-}
-
-function openPostEditor(item){
- if(!isOwner){ openOwnerModal(); return; }
- document.getElementById("ownerLoginView").style.display = "none";
- document.getElementById("ownerPanelView").style.display = "block";
- if(item){
-  editingId = item.id;
-  document.getElementById("editorTitle").textContent = "✏️ Edit Post";
-  document.getElementById("savePostBtn").textContent = "Save Changes";
-  document.getElementById("postTitle").value = item.title;
-  document.getElementById("postCat").value = item.category;
-  document.getElementById("postImg").value = item.image;
-  document.getElementById("postPrompt").value = item.prompt;
-  document.getElementById("postTrending").checked = !!item.trending;
- }else{
-  editingId = null;
-  document.getElementById("editorTitle").textContent = "👑 Add New Post";
-  document.getElementById("savePostBtn").textContent = "+ Publish Post";
-  document.getElementById("postTitle").value = "";
-  document.getElementById("postCat").value = activeCat === "Boys" ? "Boys" : "Girls";
-  document.getElementById("postImg").value = "";
-  document.getElementById("postPrompt").value = "";
-  document.getElementById("postTrending").checked = false;
- }
- previewPostImg();
- document.getElementById("ownerModal").classList.add("show");
-}
-
-function closeOwnerModal(){ document.getElementById("ownerModal").classList.remove("show"); }
-
-function checkOwnerLogin(){
- const pass = document.getElementById("ownerPassInput").value.trim();
- if(pass === OWNER_PASS){
-  isOwner = true;
-  sessionStorage.setItem("ms_owner_logged", "true");
-  updateOwnerUI();
-  render();
-  if(selectedPost) refreshDetailUI();
-  openPostEditor(null);
-  showToast("Owner Mode Active 👑");
- }else{ document.getElementById("passError").style.display = "block"; }
-}
-
-function logoutOwner(){
- isOwner = false;
- sessionStorage.removeItem("ms_owner_logged");
- updateOwnerUI();
- closeOwnerModal();
- render();
- if(selectedPost) refreshDetailUI();
- showToast("Logged out");
-}
-
-function previewPostImg(){
- const url = document.getElementById("postImg").value.trim();
- const img = document.getElementById("imgPreview");
- if(url){ img.src = url; img.style.display = "block"; }
- else{ img.style.display = "none"; }
-}
-
-function handleLocalUpload(e){
- const file = e.target.files[0];
- if(!file) return;
- const reader = new FileReader();
- reader.onload = (ev)=>{
-  const img = new Image();
-  img.onload = ()=>{
-   const canvas = document.createElement("canvas");
-   const maxW = 650;
-   const scale = Math.min(1, maxW / img.width);
-   canvas.width = img.width * scale;
-   canvas.height = img.height * scale;
-   canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-   document.getElementById("postImg").value = canvas.toDataURL("image/jpeg", 0.72);
-   previewPostImg();
-   showToast("Photo ready ✓");
-  };
-  img.src = ev.target.result;
- };
- reader.readAsDataURL(file);
-}
-
-async function savePostForm(){
- const title = document.getElementById("postTitle").value.trim();
- const category = document.getElementById("postCat").value;
- const image = document.getElementById("postImg").value.trim();
- const prompt = document.getElementById("postPrompt").value.trim();
- const trending = document.getElementById("postTrending").checked;
- if(!title || !image || !prompt){ showToast("Fill Title, Image & Prompt!"); return; }
-
- let postObj;
- if(editingId){
-  const idx = posts.findIndex(p => p.id === editingId);
-  if(idx !== -1){
-   postObj = { ...posts[idx], title, category, image, prompt, trending };
-   posts[idx] = postObj;
-  }
-  showToast("Post updated ✓");
- }else{
-  postObj = {
-   id: "post-" + Date.now(),
-   category,
-   title,
-   image,
-   prompt,
-   likes: 0,
-   trending,
-   createdAt: Date.now(),
-   comments: []
-  };
-  posts.unshift(postObj);
-  showToast("Published ✓");
- }
-
- saveCache();
- render();
- closeOwnerModal();
- if(postObj) await savePostToFirebase(postObj);
-}
-
-function loadDirectLink(){
- const id = new URLSearchParams(location.search).get("pin");
- if(id){
-  const item = posts.find(p => p.id === id);
-  if(item) openPin(item, false);
- }
-}
-
-posts = shufflePosts(posts);
-updateOwnerUI();
-render();
-loadDirectLink();
-syncFromFirebase();
-</script>
-
+    function logoutAdmin() { auth.signOut(); }
+    function openZoom(src) { document.getElementById("zoomImg").src = src; document.getElementById("zoomOverlay").classList.add("open"); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  </script>
 </body>
 </html>
