@@ -229,6 +229,8 @@
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
+    /* Hide header copyright pill in Admin Mode so + button never crowds mobile header */
+    body.admin-mode .hdr-copyright-btn { display: none; }
     .hdr-copyright-btn svg {
       width: 14px;
       height: 14px;
@@ -1239,6 +1241,7 @@
       place-items: center;
       flex-shrink: 0;
     }
+    .send-circle:disabled { opacity: 0.55; cursor: not-allowed; }
     .comment-item {
       padding: 9px 12px;
       border-radius: 13px;
@@ -1511,7 +1514,7 @@
         </div>
       </a>
 
-      <!-- Right: Copyright Report (Left of M), + (Admin Only), M (Admin Login), Menu -->
+      <!-- Right: Copyright Report (Left of M, hidden in Admin Mode), + (Admin Only), M (Admin Login), Menu -->
       <div class="header-right">
         <button type="button" class="hdr-copyright-btn btn-3d" id="headerCopyrightBtn" aria-label="Copyright Report" title="Copyright & Image Policy">
           <span>Copyright Report</span>
@@ -1745,7 +1748,7 @@
             <div class="sec-label" style="color:#fff">💬 Comments (<span id="commentCountTitle">0</span>)</div>
             <form class="comment-input-row" id="commentForm">
               <input type="text" id="commentInput" placeholder="Write a comment..." maxlength="240" required />
-              <button type="submit" class="send-circle btn-3d" aria-label="Send">
+              <button type="submit" class="send-circle btn-3d" id="commentSendBtn" aria-label="Send">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
               </button>
             </form>
@@ -1810,7 +1813,7 @@
       <form id="adminLoginForm">
         <div class="field"><label>Admin Email</label><input type="email" id="adminEmail" required /></div>
         <div class="field"><label>Admin Password</label><input type="password" id="adminPass" required /></div>
-        <button type="submit" class="btn-full-purple btn-3d">Sign In as Admin</button>
+        <button type="submit" class="btn-full-purple btn-3d" id="adminLoginSubmitBtn">Sign In as Admin</button>
       </form>
     </div>
   </div>
@@ -1977,7 +1980,7 @@
           <textarea id="reportNoteInput" style="min-height:70px" placeholder="Tell us which photo to remove or what needs fixing..." maxlength="260"></textarea>
         </div>
         <div class="dialog-actions">
-          <button type="submit" class="btn-full-purple btn-3d">Submit Report</button>
+          <button type="submit" class="btn-full-purple btn-3d" id="reportSubmitBtn">Submit Report</button>
           <button type="button" class="btn-cancel btn-3d" data-close="reportModal">Cancel</button>
         </div>
       </form>
@@ -2050,8 +2053,9 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getDatabase, ref, onValue, push, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
+    // Your existing MS AI Zone Firebase configuration (already connected)
     const firebaseConfig = {
       apiKey: "AIzaSyCwQKiFLmfmclaYQh3ytb47-mnYR-3xnp8",
       authDomain: "ms-ai-zone.firebaseapp.com",
@@ -2070,6 +2074,7 @@
     const db = getDatabase(app);
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
+    getRedirectResult(auth).catch(() => {});
 
     // Multilingual Content (English Default, Hinglish, বাংলা)
     const COPYRIGHT_CONTENT = {
@@ -2167,12 +2172,14 @@
 
     let allPosts = {};
     let allReports = {};
+    let reportsUnsub = null;
     let activeCategory = "All";
     let sortMode = "latest";
     let searchQuery = "";
     let showSavedOnly = false;
     let visibleLimit = PAGE_SIZE;
     let currentPostId = null;
+    let currentDetailImgUrl = "";
     let editingPostId = null;
     let currentUser = null;
     let isAdmin = false;
@@ -2184,6 +2191,7 @@
     let lastTapTime = 0;
     let previousBnavId = "navHome";
     let savedScrollY = 0;
+    let lastColCount = 0;
     const shortUrlCache = new Map();
 
     const savedKey = "ms_ai_zone_saved_posts";
@@ -2227,6 +2235,11 @@
         .join(" ");
       if (!cleaned) return "AI Creative Prompt";
       return cleaned.replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || "";
+      return /FBAN|FBAV|Instagram|Line|Twitter|Snapchat|WebView/i.test(ua);
     }
 
     // Multilingual Modal Renderers (Always Default to English on Open)
@@ -2525,8 +2538,15 @@
       return card;
     }
 
+    function getColCount() {
+      if (window.innerWidth >= 1040) return 4;
+      if (window.innerWidth >= 720) return 3;
+      return 2;
+    }
+
     function renderGrid() {
       updateSearchBarUI();
+      lastColCount = getColCount();
       const grid = $("masonryGrid");
       const savedSet = new Set(getSaved());
       const q = searchQuery.trim().toLowerCase();
@@ -2559,12 +2579,6 @@
       }
     }
 
-    function getColCount() {
-      if (window.innerWidth >= 1040) return 4;
-      if (window.innerWidth >= 720) return 3;
-      return 2;
-    }
-
     function distributeToColumns(container, entries, isRelated) {
       if (!entries.length) return;
       const colCount = isRelated ? (window.innerWidth >= 720 ? 3 : 2) : getColCount();
@@ -2591,10 +2605,14 @@
       triggerHeartBurst();
       const liked = getLiked();
       if (liked[currentPostId]) { showToast("Already liked!"); return; }
-      await runTransaction(ref(db, `posts/${currentPostId}/likes`), v => (Number(v) || 0) + 1);
-      liked[currentPostId] = true;
-      localStorage.setItem(likedKey, JSON.stringify(liked));
-      showToast("Liked! ♥");
+      try {
+        await runTransaction(ref(db, `posts/${currentPostId}/likes`), v => (Number(v) || 0) + 1);
+        liked[currentPostId] = true;
+        localStorage.setItem(likedKey, JSON.stringify(liked));
+        showToast("Liked! ♥");
+      } catch {
+        showToast("Could not like right now.");
+      }
     }
 
     async function copyCurrentPrompt() {
@@ -2624,22 +2642,31 @@
       }
     }
 
-    function openDetail(id, pushState = true) {
-      const p = allPosts[id];
-      if (!p) return;
-      currentPostId = id;
-      if (pushState) history.pushState({ pin: id }, "", postUrl(id));
+    function applyDetailImage(p) {
       const img = $("detailImg");
       const fb = $("detailHeroFallback");
       $("detailFallbackTitle").textContent = p.title || "AI Prompt";
+      const nextUrl = p.imageUrl || "";
+      if (nextUrl === currentDetailImgUrl && img.style.display !== "none") return;
+      currentDetailImgUrl = nextUrl;
       img.style.display = "block";
       fb.style.display = "none";
       img.onerror = () => {
         img.style.display = "none";
         fb.style.display = "flex";
       };
-      img.src = p.imageUrl || "";
-      $("zoomImg").src = p.imageUrl || "";
+      img.src = nextUrl;
+      $("zoomImg").src = nextUrl;
+    }
+
+    // Live update without resetting scroll or interrupting comment typing
+    function refreshDetailLive(id) {
+      const p = allPosts[id];
+      if (!p) {
+        closeModal("detailModal");
+        return;
+      }
+      applyDetailImage(p);
       $("detailPrompt").textContent = p.prompt || "";
       $("likeCount").textContent = formatCount(p.likes);
       $("copyCountChip").textContent = `📋 ${formatCount(p.copies || 0)} copies`;
@@ -2648,6 +2675,15 @@
       $("commentCountTitle").textContent = cCount;
       updateSaveBtn();
       renderComments(p.comments || {});
+    }
+
+    function openDetail(id, pushState = true) {
+      const p = allPosts[id];
+      if (!p) return;
+      currentPostId = id;
+      currentDetailImgUrl = "";
+      if (pushState) history.pushState({ pin: id }, "", postUrl(id));
+      refreshDetailLive(id);
       renderMore(id, p);
       $("detailScroll").scrollTop = 0;
       $("detailModal").classList.add("open");
@@ -2885,29 +2921,34 @@
       const cat = $("bulkCategory").value;
       $("bulkSubmitBtn").disabled = true;
       $("bulkProgressWrap").classList.add("show");
-      for (let i = 0; i < valid.length; i++) {
-        const item = valid[i];
-        await push(ref(db, "posts"), {
-          title: autoTitleFromPrompt(item.prompt),
-          imageUrl: item.imageUrl,
-          prompt: item.prompt,
-          category: cat,
-          isNew: true,
-          isTrending: false,
-          likes: Math.floor(Math.random() * 180) + 25,
-          copies: 0,
-          actualLikes: 0,
-          createdAt: Date.now() + i
-        });
-        $("bulkProgressFill").style.width = `${Math.round(((i + 1) / valid.length) * 100)}%`;
+      try {
+        for (let i = 0; i < valid.length; i++) {
+          const item = valid[i];
+          await push(ref(db, "posts"), {
+            title: autoTitleFromPrompt(item.prompt),
+            imageUrl: item.imageUrl,
+            prompt: item.prompt,
+            category: cat,
+            isNew: true,
+            isTrending: false,
+            likes: Math.floor(Math.random() * 180) + 25,
+            copies: 0,
+            actualLikes: 0,
+            createdAt: Date.now() + i
+          });
+          $("bulkProgressFill").style.width = `${Math.round(((i + 1) / valid.length) * 100)}%`;
+        }
+        $("bulkLinesInput").value = "";
+        $("bulkUploadStatus").textContent = "";
+        closeModal("bulkPostModal");
+        showToast(`Published ${valid.length} posts!`);
+      } catch (err) {
+        showToast("Bulk publish error: " + (err.message || "Permission denied"));
+      } finally {
+        $("bulkSubmitBtn").disabled = false;
+        $("bulkProgressWrap").classList.remove("show");
+        $("bulkProgressFill").style.width = "0%";
       }
-      $("bulkSubmitBtn").disabled = false;
-      $("bulkProgressWrap").classList.remove("show");
-      $("bulkProgressFill").style.width = "0%";
-      $("bulkLinesInput").value = "";
-      $("bulkUploadStatus").textContent = "";
-      closeModal("bulkPostModal");
-      showToast(`Published ${valid.length} posts!`);
     };
 
     // Report System (Supports BOTH Specific Post Reports & General Copyright Removal)
@@ -2936,14 +2977,15 @@
 
     $("reportForm").onsubmit = async e => {
       e.preventDefault();
-      const targetInfo = $("reportTargetInput").value.trim();
-      const note = $("reportNoteInput").value.trim();
+      $("reportSubmitBtn").disabled = true;
+      const targetInfo = $("reportTargetInput").value.trim().slice(0, 200);
+      const note = $("reportNoteInput").value.trim().slice(0, 260);
       const hasPost = Boolean(currentPostId && allPosts[currentPostId]);
       const payload = {
         postId: hasPost ? currentPostId : "general_copyright",
-        postTitle: hasPost ? (allPosts[currentPostId]?.title || "AI Prompt") : (targetInfo || "General Copyright / Removal"),
+        postTitle: (hasPost ? (allPosts[currentPostId]?.title || "AI Prompt") : (targetInfo || "General Copyright / Removal")).slice(0, 180),
         contactOrTarget: targetInfo,
-        reason: selectedReportReason,
+        reason: selectedReportReason.slice(0, 100),
         note: note,
         createdAt: Date.now()
       };
@@ -2955,7 +2997,7 @@
         if (hasPost) {
           try {
             await push(ref(db, `posts/${currentPostId}/comments`), {
-              text: `[Report: ${payload.reason}] ${payload.note || "Needs review"}`,
+              text: `[Report: ${payload.reason}] ${payload.note || "Needs review"}`.slice(0, 240),
               createdAt: Date.now()
             });
             closeModal("reportModal");
@@ -2965,6 +3007,8 @@
         }
         closeModal("reportModal");
         showToast("Please message @ms_ai_zone on Instagram for instant removal.");
+      } finally {
+        $("reportSubmitBtn").disabled = false;
       }
     };
 
@@ -2974,6 +3018,25 @@
       $("reportsCountBadge").style.display = show ? "inline-block" : "none";
       $("reportsCountBadge").textContent = count;
       $("menuNotifDot").classList.toggle("show", show);
+    }
+
+    function syncReportsListener() {
+      if (isAdmin) {
+        if (!reportsUnsub) {
+          reportsUnsub = onValue(ref(db, "reports"), snap => {
+            allReports = snap.val() || {};
+            updateReportsBadge();
+            if ($("adminReportsModal").classList.contains("open")) renderAdminReports();
+          }, () => {});
+        }
+      } else {
+        if (reportsUnsub) {
+          reportsUnsub();
+          reportsUnsub = null;
+        }
+        allReports = {};
+        updateReportsBadge();
+      }
     }
 
     function renderAdminReports() {
@@ -3019,6 +3082,7 @@
     $("postEditorForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!isAdmin) return;
+      $("editorSubmitBtn").disabled = true;
       const promptVal = $("edPrompt").value.trim();
       const titleVal = $("edTitle").value.trim() || autoTitleFromPrompt(promptVal);
       const payload = {
@@ -3029,25 +3093,64 @@
         isNew: selectedBadge === "new",
         isTrending: selectedBadge === "trending"
       };
-      if (editingPostId) {
-        await update(ref(db, `posts/${editingPostId}`), { ...payload, updatedAt: Date.now() });
-        showToast("Post updated!");
-      } else {
-        await push(ref(db, "posts"), { ...payload, likes: Math.floor(Math.random() * 220) + 31, copies: 0, actualLikes: 0, createdAt: Date.now() });
-        showToast("Post published!");
+      try {
+        if (editingPostId) {
+          await update(ref(db, `posts/${editingPostId}`), { ...payload, updatedAt: Date.now() });
+          showToast("Post updated!");
+        } else {
+          await push(ref(db, "posts"), { ...payload, likes: Math.floor(Math.random() * 220) + 31, copies: 0, actualLikes: 0, createdAt: Date.now() });
+          showToast("Post published!");
+        }
+        closeModal("postEditorModal");
+      } catch (err) {
+        showToast("Save failed: " + (err.message || "Permission denied"));
+      } finally {
+        $("editorSubmitBtn").disabled = false;
       }
-      closeModal("postEditorModal");
     });
 
-    function closeModal(id) {
+    function closeModal(id, updateHistory = true) {
       $(id)?.classList.remove("open");
       if (id === "detailModal") {
         currentPostId = null;
-        const u = new URL(location.href);
-        u.searchParams.delete("pin");
-        history.replaceState({}, "", u);
+        currentDetailImgUrl = "";
+        if (updateHistory) {
+          const u = new URL(location.href);
+          if (u.searchParams.has("pin")) {
+            u.searchParams.delete("pin");
+            history.replaceState({}, "", u);
+          }
+        }
       }
     }
+
+    // Android / Browser Back Button Support for Detail Modal
+    window.addEventListener("popstate", () => {
+      const pin = new URLSearchParams(location.search).get("pin");
+      if (!pin && $("detailModal").classList.contains("open")) {
+        closeModal("detailModal", false);
+      } else if (pin && allPosts[pin] && currentPostId !== pin) {
+        openDetail(pin, false);
+      }
+    });
+
+    // Escape Key Support
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if ($("zoomOverlay").classList.contains("open")) { $("zoomOverlay").classList.remove("open"); return; }
+      if ($("searchOverlay").classList.contains("open")) { closeSearchOverlay(true); return; }
+      const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+      if (openModals.length) closeModal(openModals[openModals.length - 1].id);
+    });
+
+    // Re-balance Masonry Columns on Screen Rotation / Resize
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (getColCount() !== lastColCount) renderGrid();
+      }, 180);
+    });
 
     // Event Listeners
     document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeModal(b.dataset.close));
@@ -3203,14 +3306,22 @@
       if (!currentPostId) return;
       const text = $("commentInput").value.trim();
       if (!text) return;
-      await push(ref(db, `posts/${currentPostId}/comments`), { text, createdAt: Date.now() });
-      $("commentInput").value = "";
-      showToast("Comment added!");
+      $("commentSendBtn").disabled = true;
+      try {
+        await push(ref(db, `posts/${currentPostId}/comments`), { text, createdAt: Date.now() });
+        $("commentInput").value = "";
+        showToast("Comment added!");
+      } catch {
+        showToast("Could not post comment.");
+      } finally {
+        $("commentSendBtn").disabled = false;
+      }
     };
 
-    // STRICTLY SEPARATED AUTH: Admin Login (Email/Password) vs Normal User Login (Google)
+    // STRICTLY SEPARATED AUTH: Admin Login (Email/Password) vs Normal User Login (Google with Instagram Fallback)
     $("adminLoginForm").onsubmit = async e => {
       e.preventDefault();
+      $("adminLoginSubmitBtn").disabled = true;
       try {
         localStorage.setItem(roleKey, "admin");
         await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPass").value);
@@ -3225,16 +3336,31 @@
       } catch (err) {
         localStorage.removeItem(roleKey);
         showToast(err.message);
+      } finally {
+        $("adminLoginSubmitBtn").disabled = false;
       }
     };
 
     $("googleSignInBtn").onclick = async () => {
+      localStorage.setItem(roleKey, "user");
+      if (isInAppBrowser()) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (err) {
+          showToast(err.message);
+          return;
+        }
+      }
       try {
-        localStorage.setItem(roleKey, "user");
         await signInWithPopup(auth, googleProvider);
         showToast("Signed in as User!");
       } catch (err) {
-        showToast(err.message);
+        if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
+          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { showToast(e2.message); }
+        } else {
+          showToast(err.message);
+        }
       }
     };
 
@@ -3268,23 +3394,24 @@
         $("profEmail").textContent = user.email || "";
         $("profPhoto").src = user.photoURL || "";
       }
-      updateReportsBadge();
+      syncReportsListener();
       renderGrid();
+      if (currentPostId && allPosts[currentPostId]) {
+        renderComments(allPosts[currentPostId].comments || {});
+      }
     });
 
     onValue(ref(db, "posts"), snap => {
       allPosts = snap.val() || {};
       renderGrid();
-      if (currentPostId && allPosts[currentPostId]) openDetail(currentPostId, false);
-      const pin = new URLSearchParams(location.search).get("pin");
-      if (pin && allPosts[pin] && !currentPostId) openDetail(pin, false);
+      if (currentPostId) {
+        if (allPosts[currentPostId]) refreshDetailLive(currentPostId);
+        else closeModal("detailModal");
+      } else {
+        const pin = new URLSearchParams(location.search).get("pin");
+        if (pin && allPosts[pin]) openDetail(pin, false);
+      }
     });
-
-    onValue(ref(db, "reports"), snap => {
-      allReports = snap.val() || {};
-      updateReportsBadge();
-      if ($("adminReportsModal").classList.contains("open")) renderAdminReports();
-    }, () => {});
   </script>
 </body>
 </html>
