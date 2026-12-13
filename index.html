@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0614" />
-  <meta name="description" content="MS AI Zone — Dream · Create · Explore AI Image Prompts." />
+  <meta name="description" content="MS AI Zone — Dream · Create · Explore high-quality AI Image Prompts for Girls, Boys, portraits, and creative digital art." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="MS AI Zone — Dream · Create · Explore" />
+  <meta property="og:description" content="Discover, copy, and share curated AI image generation prompts on MS AI Zone." />
+  <meta property="og:type" content="website" />
   <title>MS AI Zone — Dream · Create · Explore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,19 +30,15 @@
       --cyan: #38bdf8;
       --green: #22c55e;
       --orange: #f97316;
+      --red: #f43f5e;
       --glow: 0 8px 26px rgba(147, 51, 234, 0.45);
       --grad: linear-gradient(145deg, #a855f7 0%, #8b5cf6 45%, #d946ef 100%);
       --grad-green: linear-gradient(145deg, #4ade80 0%, #16a34a 100%);
+      --grad-cyan: linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
+      --grad-red: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
       --insta-grad: linear-gradient(135deg, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5 100%);
-      --gloss-3d:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
-        inset 0 -3px 6px rgba(28, 7, 54, 0.45),
-        0 6px 16px rgba(0, 0, 0, 0.55),
-        0 0 20px rgba(168, 85, 247, 0.38);
-      --surface-3d:
-        inset 0 1px 1px rgba(255, 255, 255, 0.22),
-        inset 0 -2px 5px rgba(0, 0, 0, 0.45),
-        0 6px 14px rgba(0, 0, 0, 0.45);
+      --gloss-3d: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45), inset 0 -3px 6px rgba(28, 7, 54, 0.45), 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 20px rgba(168, 85, 247, 0.38);
+      --surface-3d: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -2px 5px rgba(0, 0, 0, 0.45), 0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -49,11 +49,11 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       overflow-x: hidden;
-      padding-bottom: 98px;
+      padding-bottom: 104px;
       position: relative;
     }
 
-    /* Ambient Breathing Neon Background */
+    /* Ambient Breathing Neon Background (Mobile-Optimized GPU Load) */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -64,54 +64,62 @@
     .ambient-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.34;
-      will-change: transform, opacity;
+      filter: blur(65px);
+      opacity: 0.3;
+      will-change: transform;
     }
     .orb-1 {
-      width: 340px; height: 340px;
+      width: 310px; height: 310px;
       top: -90px; left: -80px;
       background: radial-gradient(circle, #9333ea, transparent 70%);
-      animation: breathe1 11s ease-in-out infinite;
+      animation: breathe1 14s ease-in-out infinite;
     }
     .orb-2 {
-      width: 320px; height: 320px;
+      width: 290px; height: 290px;
       top: 18%; right: -110px;
       background: radial-gradient(circle, #ec4899, transparent 70%);
-      animation: breathe2 14s ease-in-out infinite;
+      animation: breathe2 17s ease-in-out infinite;
     }
     .orb-3 {
-      width: 360px; height: 360px;
+      width: 320px; height: 320px;
       bottom: -100px; left: 20%;
       background: radial-gradient(circle, #6d28d9, transparent 70%);
-      animation: breathe1 16s ease-in-out infinite reverse;
+      animation: breathe1 20s ease-in-out infinite reverse;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .brand-logo, .bnav-insta { animation: none !important; }
     }
     @keyframes breathe1 {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.28; }
-      50% { transform: translate(24px, 18px) scale(1.14); opacity: 0.42; }
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, 14px) scale(1.1); }
     }
     @keyframes breathe2 {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.22; }
-      50% { transform: translate(-22px, 24px) scale(1.16); opacity: 0.38; }
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-18px, 20px) scale(1.12); }
     }
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3.5px); }
+      50% { transform: translateY(-3px); }
     }
     @keyframes instaPulse {
-      0%, 100% { transform: translateY(0px) scale(1); box-shadow: inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 6px rgba(60,0,40,0.45), 0 8px 22px rgba(214, 41, 118, 0.55); }
-      50% { transform: translateY(-4px) scale(1.04); box-shadow: inset 0 2px 3px rgba(255,255,255,0.6), inset 0 -3px 6px rgba(60,0,40,0.45), 0 12px 28px rgba(214, 41, 118, 0.8); }
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow: inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 6px rgba(60,0,40,0.45), 0 8px 22px rgba(214, 41, 118, 0.55);
+      }
+      50% {
+        transform: translateY(-3.5px) scale(1.035);
+        box-shadow: inset 0 2px 3px rgba(255,255,255,0.6), inset 0 -3px 6px rgba(60,0,40,0.45), 0 12px 26px rgba(214, 41, 118, 0.78);
+      }
     }
 
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
-
     .btn-3d {
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
     }
     .btn-3d:active {
-      transform: translateY(2px) scale(0.94) !important;
+      transform: translateY(2px) scale(0.95) !important;
       filter: brightness(1.08);
     }
 
@@ -127,10 +135,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 6, 20, 0.82);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      padding: 10px 10px;
+      background: rgba(11, 6, 20, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 10px 8px;
       border-bottom: 1px solid rgba(192, 132, 252, 0.16);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
@@ -140,32 +148,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       background: var(--grad);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       color: #fff;
       text-shadow: 0 2px 6px rgba(40, 5, 75, 0.65);
       box-shadow: var(--gloss-3d);
       flex-shrink: 0;
-      animation: floatSoft 3.8s ease-in-out infinite;
+      animation: floatSoft 4s ease-in-out infinite;
     }
     .brand-info { display: flex; flex-direction: column; min-width: 0; }
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.1;
@@ -178,18 +186,18 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand-sub { font-size: 0.61rem; color: var(--muted); font-weight: 600; margin-top: 2px; white-space: nowrap; }
+    .brand-sub { font-size: 0.58rem; color: var(--muted); font-weight: 600; margin-top: 2px; white-space: nowrap; }
     .admin-pill-badge {
       display: none;
       align-items: center;
       gap: 4px;
       margin-top: 3px;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(217, 70, 239, 0.35));
       border: 1px solid rgba(233, 213, 255, 0.45);
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 3px 10px rgba(147, 51, 234, 0.4);
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 800;
       color: #fff;
       width: fit-content;
@@ -197,67 +205,116 @@
     body.admin-mode .brand-sub { display: none; }
     body.admin-mode .admin-pill-badge { display: inline-flex; }
 
-    /* Header Right: + (Admin Only), M (Admin Login), Menu */
+    /* Header Right: Copyright Report Pill (Left of M), + (Admin Only), M (Admin Login), Menu */
     .header-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       position: relative;
       flex-shrink: 0;
     }
+    .hdr-copyright-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, rgba(44, 24, 78, 0.92), rgba(22, 11, 42, 0.94));
+      border: 1px solid rgba(216, 180, 254, 0.38);
+      box-shadow: var(--surface-3d), 0 0 14px rgba(168, 85, 247, 0.22);
+      color: #f3e8ff;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .hdr-copyright-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .hdr-copyright-btn:hover {
+      border-color: rgba(244, 114, 182, 0.65);
+      box-shadow: var(--surface-3d), 0 0 18px rgba(236, 72, 153, 0.35);
+    }
+    @media (max-width: 375px) {
+      .hdr-copyright-btn { padding: 0 8px; font-size: 0.62rem; gap: 4px; }
+      .brand-title { font-size: 0.94rem; }
+      .brand-sub { font-size: 0.54rem; }
+    }
+
     .hdr-plus-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: none;
       place-items: center;
       background: var(--grad);
       border: 1px solid rgba(255, 255, 255, 0.32);
       color: #fff;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       box-shadow: var(--gloss-3d);
     }
     body.admin-mode .hdr-plus-btn { display: grid; }
 
     .avatar-btn {
-      width: 36px;
-      height: 36px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       background: var(--grad);
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #fff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
       box-shadow: var(--gloss-3d);
     }
     .dots-btn {
-      width: 30px;
-      height: 36px;
+      width: 28px;
+      height: 35px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       color: var(--text);
       font-size: 1.25rem;
+      position: relative;
     }
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+      display: none;
+    }
+    .notif-dot.show { display: block; }
 
-    /* MS Admin Dropdown */
+    /* Dropdown Menu */
     .menu-dropdown {
       position: absolute;
       top: calc(100% + 12px);
       right: 0;
-      width: 215px;
-      padding: 10px;
+      width: 238px;
+      padding: 8px;
       border-radius: 18px;
       background: linear-gradient(160deg, #21133b, #120922);
       border: 1px solid var(--line-strong);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 18px 42px rgba(0, 0, 0, 0.7), var(--glow);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 18px 42px rgba(0, 0, 0, 0.75), var(--glow);
       z-index: 80;
     }
     .menu-dropdown[hidden] { display: none; }
+    .menu-divider {
+      height: 1px;
+      background: rgba(196, 140, 255, 0.16);
+      margin: 5px 6px;
+    }
     .menu-item {
       width: 100%;
       display: flex;
@@ -270,19 +327,36 @@
     }
     .menu-item:hover { background: rgba(168, 85, 247, 0.22); }
     .menu-ms-box {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
       background: var(--grad);
       box-shadow: var(--gloss-3d);
-      display: grid; place-items: center;
-      font-weight: 900; font-size: 0.95rem; flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
     }
-    .menu-item strong { display: block; font-size: 0.85rem; }
-    .menu-item small { display: block; font-size: 0.68rem; color: var(--muted); }
+    .menu-item strong { display: block; font-size: 0.83rem; }
+    .menu-item small { display: block; font-size: 0.67rem; color: var(--muted); }
+    .menu-badge {
+      margin-left: auto;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+    }
+    .admin-menu-only { display: none; }
+    body.admin-mode .admin-menu-only { display: flex; }
 
     /* Welcome Admin Banner (Admin Only) */
     .admin-welcome-banner {
       display: none;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       padding: 9px 14px;
       margin: 10px 4px 8px;
@@ -290,11 +364,23 @@
       background: linear-gradient(120deg, rgba(109, 40, 217, 0.45), rgba(28, 15, 52, 0.92));
       border: 1px solid var(--line-strong);
       box-shadow: var(--surface-3d);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
+      flex-wrap: wrap;
     }
     body.admin-mode .admin-welcome-banner { display: flex; }
-    .admin-welcome-banner strong { color: #fff; }
-    .admin-welcome-banner span { color: #dfd0f5; }
+    .admin-banner-left { display: flex; align-items: center; gap: 8px; }
+    .admin-banner-left strong { color: #fff; }
+    .admin-banner-left span { color: #dfd0f5; }
+    .admin-quick-btns { display: flex; gap: 6px; }
+    .admin-mini-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
 
     /* Active Search Filter Tag */
     .active-search-bar {
@@ -404,9 +490,7 @@
       overflow: hidden;
       background: var(--bg-card);
       border: 1px solid rgba(196, 140, 255, 0.24);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.16),
-        0 10px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 10px 24px rgba(0, 0, 0, 0.55);
       cursor: pointer;
       transform-style: preserve-3d;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
@@ -414,9 +498,7 @@
     }
     .pin-card:hover {
       border-color: rgba(216, 180, 254, 0.65);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.65),
-        0 0 24px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.35);
     }
 
     /* Purple Shimmer Skeleton Loader */
@@ -437,6 +519,7 @@
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
+
     .pin-card img {
       display: block;
       width: 100%;
@@ -555,6 +638,27 @@
       pointer-events: auto;
     }
 
+    /* Progressive Load More */
+    .load-more-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 8px 10px;
+    }
+    .load-more-wrap.show { display: flex; }
+    .load-more-btn {
+      padding: 11px 26px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, #2a184a, #170c2b);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--surface-3d), 0 0 18px rgba(168, 85, 247, 0.22);
+      color: #f3e8ff;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .load-more-meta { font-size: 0.71rem; color: var(--muted); }
+
     .empty-state {
       display: none;
       text-align: center;
@@ -564,6 +668,56 @@
       border-radius: 18px;
       margin: 12px 4px 0;
     }
+
+    /* AdSense-Ready Subtle Trust Footer */
+    .site-footer {
+      margin: 28px 6px 14px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(20, 12, 36, 0.55);
+      border: 1px solid rgba(196, 140, 255, 0.16);
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 8px;
+    }
+    .footer-link-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      padding: 3px 6px;
+      border-radius: 8px;
+    }
+    .footer-link-btn:hover { background: rgba(168, 85, 247, 0.16); color: #fff; }
+    .footer-copy { font-size: 0.7rem; color: var(--muted); }
+
+    /* Floating Scroll-To-Top Button */
+    .scroll-top-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 55;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, rgba(46, 25, 82, 0.92), rgba(18, 10, 34, 0.94));
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--surface-3d);
+      color: #f3e8ff;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .scroll-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
     /* 3D Floating Bottom Navigation Bar */
     .bottom-nav {
@@ -583,10 +737,7 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(216, 180, 254, 0.35);
-      box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
-        0 14px 36px rgba(0, 0, 0, 0.72),
-        0 0 26px rgba(147, 51, 234, 0.24);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.22), 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 26px rgba(147, 51, 234, 0.24);
     }
     .bnav-btn {
       display: flex;
@@ -626,7 +777,7 @@
       display: grid;
       place-items: center;
       border: 3px solid #160c29;
-      animation: instaPulse 3.4s ease-in-out infinite;
+      animation: instaPulse 3.6s ease-in-out infinite;
     }
     .bnav-insta svg {
       width: 24px;
@@ -634,32 +785,22 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
     }
 
-    /* ============================================================
-       NEW TOP FROSTED-BLUR SEARCH OVERLAY WITH HISTORY & SLIDE-DOWN DISMISS
-       ============================================================ */
+    /* Top Frosted-Blur Search Overlay */
     .search-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: none;
       flex-direction: column;
-      /* Translucent frosted blur so previous UI stays softly visible behind */
-      background: rgba(11, 6, 20, 0.46);
+      background: rgba(11, 6, 20, 0.48);
       backdrop-filter: blur(18px) saturate(130%);
       -webkit-backdrop-filter: blur(18px) saturate(130%);
       padding: max(14px, env(safe-area-inset-top)) 14px 24px;
       opacity: 0;
       transition: opacity 0.26s ease;
     }
-    .search-overlay.open {
-      display: flex;
-      opacity: 1;
-    }
-    .search-overlay.closing {
-      opacity: 0;
-      pointer-events: none;
-    }
-
+    .search-overlay.open { display: flex; opacity: 1; }
+    .search-overlay.closing { opacity: 0; pointer-events: none; }
     .search-top-panel {
       width: min(640px, 100%);
       margin: 0 auto;
@@ -680,15 +821,8 @@
       100% { transform: translateY(130px) scale(0.96); opacity: 0; }
     }
 
-    .search-bar-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .search-input-shell {
-      position: relative;
-      flex: 1;
-    }
+    .search-bar-header { display: flex; align-items: center; gap: 10px; }
+    .search-input-shell { position: relative; flex: 1; }
     .search-input-shell svg {
       position: absolute;
       left: 14px;
@@ -703,10 +837,7 @@
       border-radius: 999px;
       background: rgba(23, 14, 42, 0.78);
       border: 1.5px solid var(--line-strong);
-      box-shadow:
-        inset 0 2px 8px rgba(0, 0, 0, 0.48),
-        0 8px 24px rgba(0, 0, 0, 0.4),
-        0 0 20px rgba(168, 85, 247, 0.25);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48), 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(168, 85, 247, 0.25);
       font-size: 0.9rem;
       color: #fff;
       outline: none;
@@ -714,9 +845,7 @@
     .search-input-shell input::placeholder { color: #b9a9d4; }
     .search-input-shell input:focus {
       border-color: var(--purple-light);
-      box-shadow:
-        inset 0 2px 8px rgba(0, 0, 0, 0.48),
-        0 0 24px rgba(192, 132, 252, 0.42);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48), 0 0 24px rgba(192, 132, 252, 0.42);
     }
     .search-input-clear {
       position: absolute;
@@ -734,7 +863,6 @@
     }
     .search-input-clear[hidden] { display: none; }
 
-    /* Top-Right Corner 3D Close (✕) Button */
     .search-close-x {
       width: 44px;
       height: 44px;
@@ -750,7 +878,6 @@
       place-items: center;
     }
 
-    /* Search History Section (Transparent Glass Over Blurred UI) */
     .history-section {
       background: rgba(20, 12, 36, 0.45);
       border: 1px solid rgba(196, 140, 255, 0.22);
@@ -768,21 +895,9 @@
       color: var(--purple-light);
       letter-spacing: 0.03em;
     }
-    .history-clear-all {
-      font-size: 0.72rem;
-      color: var(--muted);
-      padding: 2px 6px;
-      border-radius: 8px;
-    }
+    .history-clear-all { font-size: 0.72rem; color: var(--muted); padding: 2px 6px; border-radius: 8px; }
     .history-clear-all:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 48vh;
-      overflow-y: auto;
-    }
+    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 48vh; overflow-y: auto; }
     .history-item {
       display: flex;
       align-items: center;
@@ -793,10 +908,7 @@
       border: 1px solid rgba(196, 140, 255, 0.14);
       transition: background 0.18s ease, border-color 0.18s ease;
     }
-    .history-item:hover {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: rgba(196, 140, 255, 0.38);
-    }
+    .history-item:hover { background: rgba(168, 85, 247, 0.18); border-color: rgba(196, 140, 255, 0.38); }
     .history-term-btn {
       flex: 1;
       display: flex;
@@ -808,11 +920,7 @@
       color: #f3ecff;
       min-width: 0;
     }
-    .history-term-btn span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .history-term-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .history-del-btn {
       width: 26px;
       height: 26px;
@@ -824,12 +932,7 @@
       flex-shrink: 0;
     }
     .history-del-btn:hover { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
-    .history-empty {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 12px 4px;
-    }
+    .history-empty { font-size: 0.78rem; color: var(--muted); text-align: center; padding: 12px 4px; }
 
     /* Modals & Smooth Mobile Slide-Up Bottom Sheets */
     .modal-backdrop {
@@ -851,7 +954,7 @@
     @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
 
     .dialog-card {
-      width: min(460px, 100%);
+      width: min(500px, 100%);
       max-height: 90dvh;
       overflow-y: auto;
       padding: 12px 18px max(22px, env(safe-area-inset-bottom));
@@ -876,6 +979,59 @@
       margin: 0 auto 12px;
     }
     @media (min-width: 640px) { .sheet-handle { display: none; } }
+
+    /* Language Switcher Tabs (English / Hinglish / বাংলা) */
+    .lang-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(12, 6, 24, 0.72);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .lang-tab {
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lang-tab.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: var(--gloss-3d);
+    }
+    .policy-box {
+      padding: 12px 13px;
+      border-radius: 15px;
+      background: rgba(16, 8, 30, 0.68);
+      border: 1px solid rgba(196, 140, 255, 0.22);
+      margin-bottom: 12px;
+    }
+    .policy-box h4 {
+      color: var(--purple-light);
+      font-size: 0.85rem;
+      margin: 10px 0 4px;
+    }
+    .policy-box h4:first-child { margin-top: 0; }
+    .policy-box p {
+      font-size: 0.8rem;
+      line-height: 1.56;
+      color: #e6dcf7;
+      margin-bottom: 6px;
+    }
+    .policy-box p:last-child { margin-bottom: 0; }
+    .policy-box a { color: var(--cyan); text-decoration: underline; }
+    .modal-stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
 
     /* Detail Fullscreen Modal */
     .detail-backdrop { padding: 0; align-items: stretch; }
@@ -903,21 +1059,21 @@
       border-bottom: 1px solid var(--line);
     }
     .detail-topbar .back-btn {
-      width: 34px; height: 34px; border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       background: linear-gradient(160deg, #251740, #140b24);
       border: 1px solid var(--line);
       box-shadow: var(--surface-3d);
-      display: grid; place-items: center; font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
     }
     .detail-topbar .mini-brand { display: flex; align-items: center; gap: 7px; margin-right: auto; font-weight: 800; font-size: 0.95rem; }
     .detail-topbar .mini-logo { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); box-shadow: var(--gloss-3d); display: grid; place-items: center; font-size: 0.85rem; }
     .detail-topbar .mini-brand span { color: var(--purple-light); }
 
-    .detail-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 4px 3px 40px;
-    }
+    .detail-scroll { flex: 1; overflow-y: auto; padding: 4px 3px 40px; }
     .detail-hero-img {
       position: relative;
       width: 100%;
@@ -963,7 +1119,6 @@
       font-weight: 700;
       color: #f3e8ff;
     }
-
     .detail-inner-pad { padding: 0 6px; }
 
     /* 3D Pop-up Floating Heart Burst */
@@ -976,9 +1131,7 @@
       z-index: 10;
       filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.9));
     }
-    .heart-burst.pop {
-      animation: heartPop 0.85s cubic-bezier(0.17, 0.89, 0.32, 1.35) forwards;
-    }
+    .heart-burst.pop { animation: heartPop 0.85s cubic-bezier(0.17, 0.89, 0.32, 1.35) forwards; }
     @keyframes heartPop {
       0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
       35% { transform: translate(-50%, -55%) scale(1.25); opacity: 1; }
@@ -987,13 +1140,7 @@
     }
 
     /* Detail 3D Action Bar */
-    .detail-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 11px 0 12px;
-      flex-wrap: wrap;
-    }
+    .detail-actions { display: flex; align-items: center; gap: 7px; margin: 11px 0 12px; flex-wrap: wrap; }
     .act-pill {
       display: inline-flex;
       align-items: center;
@@ -1017,20 +1164,8 @@
     body.admin-mode .act-pill.admin-only { display: inline-flex; }
 
     /* Compact Prompt Box */
-    .sec-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-    .sec-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--purple-light);
-    }
+    .sec-head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .sec-label { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 800; color: var(--purple-light); }
     .copy-stat-chip {
       font-size: 0.68rem;
       font-weight: 700;
@@ -1051,17 +1186,11 @@
       line-height: 1.4;
       color: #ede5fb;
       white-space: pre-wrap;
-      max-height: 82px;
+      max-height: 92px;
       overflow-y: auto;
       margin-bottom: 9px;
     }
-    .prompt-mini-copy {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      color: var(--purple-light);
-      padding: 3px;
-    }
+    .prompt-mini-copy { position: absolute; top: 7px; right: 7px; color: var(--purple-light); padding: 3px; }
     .btn-full-purple {
       width: 100%;
       padding: 12px;
@@ -1070,7 +1199,7 @@
       border: 1px solid rgba(255, 255, 255, 0.32);
       color: #fff;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1078,22 +1207,15 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       box-shadow: var(--gloss-3d);
     }
+    .btn-full-purple:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-full-purple.copied-state {
       background: var(--grad-green);
-      box-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5),
-        inset 0 -3px 6px rgba(5, 60, 25, 0.45),
-        0 6px 20px rgba(34, 197, 94, 0.55);
+      box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(5, 60, 25, 0.45), 0 6px 20px rgba(34, 197, 94, 0.55);
     }
 
     /* Comments */
     .comments-block { margin-top: 16px; }
-    .comment-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 8px 0 10px;
-    }
+    .comment-input-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; }
     .comment-input-row input {
       flex: 1;
       height: 40px;
@@ -1136,33 +1258,16 @@
     .comment-tools { display: flex; gap: 6px; margin-top: 6px; }
     .mini-chip { padding: 3px 9px; border-radius: 7px; border: 1px solid var(--line); font-size: 0.68rem; color: var(--purple-light); }
 
-    /* More to Explore (Guaranteed Large Left & Right 2-Column) */
+    /* More to Explore */
     .more-explore-wrap { margin-top: 18px; }
     .more-grid { margin-top: 10px; }
-    .more-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      min-height: 255px;
-      object-fit: cover;
-    }
+    .more-card img { display: block; width: 100%; height: auto; min-height: 255px; object-fit: cover; }
 
     /* Dialog Header & Form */
-    .dialog-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .dialog-head h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .dialog-head h3 { font-size: 1.03rem; display: flex; align-items: center; gap: 8px; }
     .close-x { font-size: 1.45rem; color: var(--muted); padding: 2px 6px; }
-
-    .edit-top-grid {
-      display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .edit-top-grid { display: grid; grid-template-columns: 108px 1fr; gap: 12px; margin-bottom: 12px; }
     .preview-thumb {
       width: 108px;
       height: 154px;
@@ -1178,10 +1283,9 @@
     }
     .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: none; }
     .preview-thumb img.loaded { display: block; }
-
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 0.74rem; font-weight: 700; color: #d7c7ee; margin-bottom: 5px; }
-    .field input, .field textarea {
+    .field input, .field textarea, .field select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -1191,9 +1295,8 @@
       font-size: 0.82rem;
       outline: none;
     }
-    .field input:focus, .field textarea:focus { border-color: var(--purple-light); }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--purple-light); }
     .field textarea { resize: vertical; min-height: 84px; }
-
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .sel-pill {
       padding: 6px 11px;
@@ -1211,7 +1314,6 @@
       box-shadow: var(--gloss-3d);
       color: #fff;
     }
-
     .dialog-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
     .btn-cancel {
       padding: 12px;
@@ -1222,6 +1324,110 @@
       font-weight: 700;
       font-size: 0.85rem;
     }
+
+    /* Direct Gallery Upload Bar inside Post Editor */
+    .url-upload-row { display: flex; gap: 7px; align-items: center; }
+    .url-upload-row input { flex: 1; min-width: 0; }
+    .upload-gal-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--grad-cyan);
+      border: 1px solid rgba(255,255,255,0.32);
+      box-shadow: var(--surface-3d);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .upload-status { font-size: 0.72rem; color: var(--cyan); margin-top: 5px; min-height: 16px; }
+
+    /* Info / Policy / Security Box */
+    .security-note {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #bbf7d0;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .toggle-row strong { display: block; font-size: 0.8rem; }
+    .toggle-row small { display: block; font-size: 0.69rem; color: var(--muted); }
+    .switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #2c1e4a;
+      border: 1px solid var(--line);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+    .switch.on { background: var(--green); border-color: rgba(255,255,255,0.4); }
+    .switch.on::after { transform: translateX(20px); }
+
+    /* Admin Reports List */
+    .report-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.09);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+    .report-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .report-reason-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.24);
+      color: #fda4af;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .report-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+    /* Bulk Progress Bar */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin: 8px 0;
+      display: none;
+    }
+    .progress-bar-wrap.show { display: block; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--grad-green); transition: width 0.25s ease; }
 
     /* Zoom Overlay */
     .zoom-overlay {
@@ -1256,6 +1462,9 @@
       transition: 0.25s;
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 10px 28px rgba(0,0,0,0.6), var(--glow);
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
   </style>
@@ -1302,17 +1511,62 @@
         </div>
       </a>
 
-      <!-- Right: + (Admin Only), M (Admin Login), Menu -->
+      <!-- Right: Copyright Report (Left of M), + (Admin Only), M (Admin Login), Menu -->
       <div class="header-right">
+        <button type="button" class="hdr-copyright-btn btn-3d" id="headerCopyrightBtn" aria-label="Copyright Report" title="Copyright & Image Policy">
+          <span>Copyright Report</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g3dPink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </button>
+
         <button class="hdr-plus-btn btn-3d" id="topAddBtn" aria-label="Add New Post" title="Add New Post">＋</button>
         <button class="avatar-btn btn-3d" id="headerAdminBtn" aria-label="MS Admin Access" title="MS Admin Login">M</button>
-        <button class="dots-btn btn-3d" id="menuToggleBtn" aria-label="Menu">⋮</button>
+        <button class="dots-btn btn-3d" id="menuToggleBtn" aria-label="Menu">
+          ⋮
+          <span class="notif-dot" id="menuNotifDot"></span>
+        </button>
+
         <div class="menu-dropdown" id="menuDropdown" hidden>
           <button class="menu-item" id="menuAdminBtn">
             <span class="menu-ms-box">M</span>
-            <span><strong>MS</strong><small>MS Admin Access</small></span>
+            <span><strong>MS Admin</strong><small>Owner / Admin Access</small></span>
           </button>
-          <button class="menu-item" id="menuLogoutBtn" style="display:none">
+
+          <!-- Admin-Only Tools -->
+          <button class="menu-item admin-menu-only" id="menuBulkBtn">
+            <span class="menu-ms-box" style="background:var(--grad-cyan)">⚡</span>
+            <span><strong>Bulk Publish</strong><small>Post multiple prompts</small></span>
+          </button>
+          <button class="menu-item admin-menu-only" id="menuApiSettingsBtn">
+            <span class="menu-ms-box" style="background:var(--grad-green)">🔑</span>
+            <span><strong>API Settings</strong><small>ImgBB & Link API (Local)</small></span>
+          </button>
+          <button class="menu-item admin-menu-only" id="menuReportsBtn">
+            <span class="menu-ms-box" style="background:var(--grad-red)">🚩</span>
+            <span><strong>Reports</strong><small>Review user flags</small></span>
+            <span class="menu-badge" id="reportsCountBadge" style="display:none">0</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          <!-- Public Trust & AdSense Pages -->
+          <button class="menu-item" id="menuCopyrightBtn">
+            <span class="menu-ms-box" style="background:var(--grad-red)">©</span>
+            <span><strong>Copyright Report</strong><small>EN · Hinglish · বাংলা</small></span>
+          </button>
+          <button class="menu-item" id="menuPrivacyBtn">
+            <span class="menu-ms-box" style="background:linear-gradient(145deg,#6366f1,#4338ca)">🛡</span>
+            <span><strong>Privacy Policy</strong><small>EN · Hinglish · বাংলা</small></span>
+          </button>
+          <button class="menu-item" id="menuAboutBtn">
+            <span class="menu-ms-box" style="background:var(--insta-grad)">ℹ</span>
+            <span><strong>About & Free Edit</strong><small>Instagram @ms_ai_zone</small></span>
+          </button>
+
+          <button class="menu-item admin-menu-only" id="menuLogoutBtn">
             <span class="menu-ms-box" style="background:linear-gradient(135deg,#f87171,#dc2626)">⎋</span>
             <span><strong>Logout</strong><small>Exit Admin Mode</small></span>
           </button>
@@ -1324,8 +1578,14 @@
   <main class="app-shell">
     <!-- Admin Welcome Banner -->
     <div class="admin-welcome-banner">
-      <span>👑</span>
-      <div><strong>Welcome Admin!</strong> <span>Manage your posts easily.</span></div>
+      <div class="admin-banner-left">
+        <span>👑</span>
+        <div><strong>Welcome Admin!</strong> <span>Zero-Risk Local API & Bulk Studio ready.</span></div>
+      </div>
+      <div class="admin-quick-btns">
+        <button type="button" class="admin-mini-btn btn-3d" id="bannerApiBtn">🔑 API</button>
+        <button type="button" class="admin-mini-btn btn-3d" id="bannerBulkBtn">⚡ Bulk</button>
+      </div>
     </div>
 
     <!-- Category Filter Pills + Popularity Sort -->
@@ -1355,8 +1615,29 @@
 
     <!-- Large 2-Column Masonry Image Feed -->
     <div id="masonryGrid" class="masonry"></div>
+
+    <!-- Progressive Pagination (Prevents Mobile Lag) -->
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button type="button" class="load-more-btn btn-3d" id="loadMoreBtn">Load More Prompts ↓</button>
+      <div class="load-more-meta" id="loadMoreMeta"></div>
+    </div>
+
     <div id="emptyState" class="empty-state">No prompts found.</div>
+
+    <!-- AdSense-Friendly Footer -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" id="footerCopyrightBtn">Copyright Report</button>
+        <button type="button" class="footer-link-btn" id="footerPrivacyBtn">Privacy Policy</button>
+        <button type="button" class="footer-link-btn" id="footerAboutBtn">About & Free Edit</button>
+        <a class="footer-link-btn" href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">Instagram @ms_ai_zone</a>
+      </div>
+      <div class="footer-copy">© 2026 MS AI Zone · Dream · Create · Explore</div>
+    </footer>
   </main>
+
+  <!-- Scroll-to-Top Floating Button -->
+  <button type="button" class="scroll-top-btn btn-3d" id="scrollTopBtn" aria-label="Back to top" title="Back to top">↑</button>
 
   <!-- 3D Bottom Navigation Bar -->
   <nav class="bottom-nav">
@@ -1385,7 +1666,7 @@
     </button>
   </nav>
 
-  <!-- NEW Top Frosted-Blur Search Overlay (No Search/Reset Buttons, Shows History, Top-Right ✕ Slides Down) -->
+  <!-- Top Frosted-Blur Search Overlay -->
   <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search prompts">
     <div class="search-top-panel" id="searchTopPanel">
       <form class="search-bar-header" id="exploreForm">
@@ -1413,10 +1694,9 @@
       <div class="detail-topbar">
         <button class="back-btn btn-3d" data-close="detailModal">←</button>
         <div class="mini-brand"><span class="mini-logo">M</span> MS AI <span>Zone</span></div>
-        <button class="dots-btn btn-3d" id="detailCopyLinkBtn" title="Copy Link">•••</button>
+        <button class="dots-btn btn-3d" id="detailCopyLinkBtn" title="Copy Share Link">•••</button>
         <button class="avatar-btn btn-3d" id="detailAdminBtn" style="width:31px;height:31px;font-size:0.8rem" title="MS Admin">M</button>
       </div>
-
       <div class="detail-scroll" id="detailScroll">
         <div class="detail-hero-img" id="detailImgBox">
           <img id="detailImg" src="" alt="AI Prompt" />
@@ -1429,7 +1709,6 @@
           </div>
           <button type="button" class="zoom-chip btn-3d" id="openZoomBtn">⤢ Zoom</button>
         </div>
-
         <div class="detail-inner-pad">
           <div class="detail-actions">
             <button class="act-pill btn-3d" id="likeBtn">
@@ -1444,6 +1723,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="url(#g3dPurple)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               Share
             </button>
+            <button class="act-pill btn-3d" id="reportPostBtn" title="Report issue">🚩</button>
             <button class="act-pill btn-3d admin-only" id="detailEditBtn">✎ Edit</button>
             <button class="act-pill btn-3d admin-only" id="detailDelBtn" style="color:#fda4af">🗑</button>
             <button class="act-pill btn-3d save-btn" id="saveBtn">🔖 Save</button>
@@ -1481,6 +1761,44 @@
     </div>
   </div>
 
+  <!-- Copyright & Image Policy Modal (3 Languages: English Default, Hinglish, বাংলা) -->
+  <div class="modal-backdrop" id="copyrightModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3 id="crModalTitle">🛡 Copyright & Image Policy</h3>
+        <button class="close-x" data-close="copyrightModal">×</button>
+      </div>
+      <div class="lang-tabs" id="crLangTabs">
+        <button type="button" class="lang-tab btn-3d active" data-lang="en">English</button>
+        <button type="button" class="lang-tab btn-3d" data-lang="hi">Hinglish</button>
+        <button type="button" class="lang-tab btn-3d" data-lang="bn">বাংলা</button>
+      </div>
+      <div class="policy-box" id="crBody"></div>
+      <div class="modal-stack-btns">
+        <button type="button" class="btn-full-purple btn-3d" style="background:var(--grad-red)" id="crOpenReportBtn">🚩 Submit Removal / Report</button>
+        <a class="btn-full-purple btn-3d" style="background:var(--insta-grad)" id="crInstaBtn" href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">📸 Contact on Instagram (@ms_ai_zone)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal (3 Languages: English Default, Hinglish, বাংলা) -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3 id="ppModalTitle">🛡 Privacy Policy — MS AI Zone</h3>
+        <button class="close-x" data-close="privacyModal">×</button>
+      </div>
+      <div class="lang-tabs" id="ppLangTabs">
+        <button type="button" class="lang-tab btn-3d active" data-lang="en">English</button>
+        <button type="button" class="lang-tab btn-3d" data-lang="hi">Hinglish</button>
+        <button type="button" class="lang-tab btn-3d" data-lang="bn">বাংলা</button>
+      </div>
+      <div class="policy-box" id="ppBody"></div>
+    </div>
+  </div>
+
   <!-- Admin Login Modal -->
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="dialog-card">
@@ -1497,7 +1815,7 @@
     </div>
   </div>
 
-  <!-- Add / Edit Post Modal -->
+  <!-- Add / Edit Post Modal (With Direct Gallery Upload) -->
   <div class="modal-backdrop" id="postEditorModal">
     <div class="dialog-card">
       <div class="sheet-handle"></div>
@@ -1534,21 +1852,173 @@
             </div>
           </div>
         </div>
-
         <div class="field">
-          <label>Image URL</label>
-          <input type="url" id="edImgUrl" placeholder="https://example.com/image.jpg" required />
+          <label>Image URL or Upload from Gallery</label>
+          <div class="url-upload-row">
+            <input type="url" id="edImgUrl" placeholder="https://i.ibb.co/..." required />
+            <button type="button" class="upload-gal-btn btn-3d" id="edUploadBtn">📤 Gallery</button>
+            <input type="file" id="edFileInput" accept="image/*" hidden />
+          </div>
+          <div class="upload-status" id="edUploadStatus"></div>
         </div>
         <div class="field">
           <label>Prompt</label>
           <textarea id="edPrompt" placeholder="Write the AI prompt here..." required></textarea>
         </div>
-
         <div class="dialog-actions">
           <button type="submit" class="btn-full-purple btn-3d" id="editorSubmitBtn">💾 Save Changes</button>
           <button type="button" class="btn-cancel btn-3d" data-close="postEditorModal">Cancel</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Admin Zero-Risk Local API Settings Modal -->
+  <div class="modal-backdrop" id="apiSettingsModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3>🔑 Local API Settings</h3>
+        <button class="close-x" data-close="apiSettingsModal">×</button>
+      </div>
+      <div class="security-note">
+        🔒 <strong>Zero-Risk Storage:</strong> Your API keys are saved <strong>only on this device's browser</strong> (localStorage). Nothing is hardcoded in GitHub or uploaded to Firebase.
+      </div>
+      <form id="apiSettingsForm">
+        <div class="field">
+          <label>ImgBB API Key (For Gallery Direct Image Links)</label>
+          <input type="password" id="cfgImgbbKey" placeholder="Paste your free api.imgbb.com key..." autocomplete="off" />
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Key-Free Auto Short Share Links</strong>
+            <small>Uses free is.gd shortener on Share (auto-fallback to ?pin=)</small>
+          </div>
+          <button type="button" class="switch on" id="cfgShortToggle" aria-label="Toggle short links"></button>
+        </div>
+
+        <div class="field">
+          <label>Custom Link Generate API URL <span style="color:var(--muted);font-weight:500">(Optional)</span></label>
+          <input type="url" id="cfgCustomLinkApi" placeholder="https://your-api.com/shorten?url={url}" />
+          <div style="font-size:0.68rem;color:var(--muted);margin-top:4px">Use <code>{url}</code> where the post link should be inserted. Leave blank to use free is.gd.</div>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="submit" class="btn-full-purple btn-3d">💾 Save Locally</button>
+          <button type="button" class="btn-cancel btn-3d" id="clearApiKeysBtn" style="color:#fda4af">Clear Keys</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Bulk Publish Modal -->
+  <div class="modal-backdrop" id="bulkPostModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3>⚡ Bulk Publish Studio</h3>
+        <button class="close-x" data-close="bulkPostModal">×</button>
+      </div>
+      <form id="bulkPostForm">
+        <div class="field">
+          <label>Default Category for Batch</label>
+          <select id="bulkCategory">
+            <option value="All">All</option>
+            <option value="Girls">For Girls</option>
+            <option value="Boys">For Boys</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quick Multi-Upload from Gallery (Auto-fills lines below)</label>
+          <button type="button" class="upload-gal-btn btn-3d" id="bulkGalleryBtn" style="width:100%;padding:10px">📤 Select Multiple Images (ImgBB)</button>
+          <input type="file" id="bulkFileInput" accept="image/*" multiple hidden />
+          <div class="upload-status" id="bulkUploadStatus"></div>
+        </div>
+        <div class="field">
+          <label>Posts List — One per line: <code>ImageURL | Prompt text</code></label>
+          <textarea id="bulkLinesInput" style="min-height:130px" placeholder="https://i.ibb.co/img1.jpg | Cinematic neon portrait, 8k ultra detailed&#10;https://i.ibb.co/img2.jpg | Aesthetic golden hour street style" required></textarea>
+        </div>
+        <div class="progress-bar-wrap" id="bulkProgressWrap">
+          <div class="progress-bar-fill" id="bulkProgressFill"></div>
+        </div>
+        <div class="dialog-actions">
+          <button type="submit" class="btn-full-purple btn-3d" id="bulkSubmitBtn">🚀 Publish All</button>
+          <button type="button" class="btn-cancel btn-3d" data-close="bulkPostModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Report Modal (Works for Both Specific Post & General Copyright Removal) -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3 id="reportModalTitle">🚩 Report Issue</h3>
+        <button class="close-x" data-close="reportModal">×</button>
+      </div>
+      <form id="reportForm">
+        <div class="field">
+          <label>What's the problem?</label>
+          <div class="pill-group" id="reportReasonGroup">
+            <button type="button" class="sel-pill btn-3d active" data-val="Copyright / Photo Removal">Copyright / Removal</button>
+            <button type="button" class="sel-pill btn-3d" data-val="Broken Image">Broken Image</button>
+            <button type="button" class="sel-pill btn-3d" data-val="Wrong Prompt">Wrong Prompt</button>
+            <button type="button" class="sel-pill btn-3d" data-val="Other">Other</button>
+          </div>
+        </div>
+        <div class="field" id="reportTargetField">
+          <label>Post Link / Photo Title & Your Contact (IG or Email)</label>
+          <input type="text" id="reportTargetInput" placeholder="e.g. Post title/link + your @instagram or email" maxlength="200" />
+        </div>
+        <div class="field">
+          <label>Message / Details</label>
+          <textarea id="reportNoteInput" style="min-height:70px" placeholder="Tell us which photo to remove or what needs fixing..." maxlength="260"></textarea>
+        </div>
+        <div class="dialog-actions">
+          <button type="submit" class="btn-full-purple btn-3d">Submit Report</button>
+          <button type="button" class="btn-cancel btn-3d" data-close="reportModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Reports Review Modal -->
+  <div class="modal-backdrop" id="adminReportsModal">
+    <div class="dialog-card">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3>🚩 User & Copyright Reports</h3>
+        <button class="close-x" data-close="adminReportsModal">×</button>
+      </div>
+      <div id="adminReportsList" style="max-height:58vh;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- About & Free AI Edit Modal -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="dialog-card" style="text-align:center">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head">
+        <h3>✦ About MS AI Zone</h3>
+        <button class="close-x" data-close="aboutModal">×</button>
+      </div>
+      <div style="width:56px;height:56px;border-radius:18px;background:var(--grad);box-shadow:var(--gloss-3d);display:grid;place-items:center;font-weight:900;font-size:1.7rem;margin:0 auto 12px">M</div>
+      <h4 style="margin-bottom:6px">MS AI Zone — Dream · Create · Explore</h4>
+      <p style="font-size:0.81rem;color:var(--muted);line-height:1.52;margin-bottom:12px">
+        Your curated hub for high-quality AI image generation prompts. Explore trending styles for Girls, Boys, portraits, and digital art — copy any prompt with one tap.
+      </p>
+      <div class="policy-box" style="text-align:left">
+        <h4>✨ Free AI Photo Edit Offer</h4>
+        <p>Want your own photo edited in AI style for free? Send us your photo on Instagram (<strong>@ms_ai_zone</strong>) with permission to showcase the edited result on MS AI Zone!</p>
+      </div>
+      <a class="btn-full-purple btn-3d" style="background:var(--insta-grad);margin-bottom:10px" href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">
+        📸 Follow & Send Photo on @ms_ai_zone
+      </a>
+      <a class="btn-cancel btn-3d" style="display:block;width:100%" href="mailto:sagorremix999@gmail.com">
+        ✉ Contact via Email
+      </a>
     </div>
   </div>
 
@@ -1592,56 +2062,161 @@
       appId: "1:791154498172:web:7f282cae35ffd5b40387f9",
       measurementId: "G-YH3QLFMW73"
     };
+
     const ADMIN_UID = "iIAqxTFXVIesTYl9XfB9ywtoZIE3";
+    const PAGE_SIZE = 16;
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
 
+    // Multilingual Content (English Default, Hinglish, বাংলা)
+    const COPYRIGHT_CONTENT = {
+      en: {
+        title: "🛡 Copyright & Image Policy",
+        reportBtn: "🚩 Submit Removal / Report",
+        instaBtn: "📸 Contact on Instagram (@ms_ai_zone)",
+        html: `
+          <h4>Creative & Educational Purpose</h4>
+          <p>All AI prompts and sample edits on <strong>MS AI Zone</strong> are shared purely for creative inspiration and learning purposes.</p>
+          <h4>Photo Ownership & Removal Request</h4>
+          <p>If any edited photo belongs to you and you did not give permission to feature it here, please let us know. We respect your privacy and copyright — we will remove your photo promptly upon request.</p>
+          <h4>Get Your Free AI Edit</h4>
+          <p>Want your own photo edited in AI style for free? Send us your photo on Instagram (<strong>@ms_ai_zone</strong>) with permission to showcase the edited result on our website!</p>
+        `
+      },
+      hi: {
+        title: "🛡 Copyright aur Image Policy",
+        reportBtn: "🚩 Removal Report Bhejein",
+        instaBtn: "📸 Instagram par Contact Karein",
+        html: `
+          <h4>Creative aur Learning Purpose</h4>
+          <p><strong>MS AI Zone</strong> par diye gaye sabhi AI prompts aur sample edits sirf creative inspiration aur seekhne ke liye share kiye gaye hain.</p>
+          <h4>Photo Ownership aur Removal Request</h4>
+          <p>Agar yahan dikhayi gayi koi bhi edited photo aapki hai aur aapne isko post karne ki permission nahi di hai, toh humein zaroor batayein. Hum aapki privacy aur copyright ki respect karte hain — aapke bolne par photo turant hata di jayegi.</p>
+          <h4>Free AI Photo Edit Offer</h4>
+          <p>Kya aap apni photo ko AI style mein bilkul free edit karwana chahte hain? Humein Instagram (<strong>@ms_ai_zone</strong>) par apni photo bhejein, is shart ke saath ki hum edited photo ko apni website par showcase kar sakein!</p>
+        `
+      },
+      bn: {
+        title: "🛡 কপিরাইট ও ছবি ব্যবহারের নীতিমালা",
+        reportBtn: "🚩 ছবি সরানোর রিপোর্ট করুন",
+        instaBtn: "📸 Instagram-এ যোগাযোগ করুন",
+        html: `
+          <h4>ক্রিয়েটিভ ও শেখার উদ্দেশ্য</h4>
+          <p><strong>MS AI Zone</strong>-এ শেয়ার করা সমস্ত AI প্রম্পট এবং এডিট করা নমুনা ছবি শুধুমাত্র ক্রিয়েটিভ অনুপ্রেরণা ও শেখার উদ্দেশ্যে দেওয়া হয়েছে।</p>
+          <h4>ছবির মালিকানা ও সরানোর অনুরোধ</h4>
+          <p>এখানে থাকা কোনো এডিট করা ছবি যদি আপনার হয় এবং আপনি সেটি পোস্ট করার অনুমতি না দিয়ে থাকেন, তবে অনুগ্রহ করে আমাদের জানান। আমরা আপনার প্রাইভেসি ও কপিরাইটকে সম্মান করি — আপনার অনুরোধ পাওয়ার সাথে সাথেই ছবিটি দ্রুত সরিয়ে নেওয়া হবে।</p>
+          <h4>ফ্রিতে নিজের ছবি AI এডিট করান</h4>
+          <p>আপনি কি নিজের ছবি প্রফেশনাল AI স্টাইলে একদম ফ্রিতে এডিট করাতে চান? তাহলে আমাদের Instagram (<strong>@ms_ai_zone</strong>)-এ ছবি পাঠান — শুধু এই শর্তে যে এডিট করা ছবিটি আমরা আমাদের ওয়েবসাইটে প্রদর্শন করতে পারব!</p>
+        `
+      }
+    };
+
+    const PRIVACY_CONTENT = {
+      en: {
+        title: "🛡 Privacy Policy — MS AI Zone",
+        html: `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <h4>1. Information We Collect</h4>
+          <p>You can browse, copy, like, and save AI prompts on <strong>MS AI Zone</strong> without creating an account. Your saved posts, likes, and recent search history are stored locally on your own device (Local Storage), not on our servers. If you choose to sign in with Google, we only display your basic profile name, email, and profile photo via Firebase Authentication.</p>
+          <h4>2. Cookies & Google AdSense</h4>
+          <p>We may display advertisements through third-party partners such as Google AdSense. Google and its partners use cookies (such as the DoubleClick cookie) to serve ads based on your visits to this and other websites. You can opt out of personalized advertising anytime through <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</p>
+          <h4>3. User Comments & Submissions</h4>
+          <p>Comments posted on prompts are stored in Firebase Realtime Database and are visible to visitors. If you send us a photo on Instagram (<strong>@ms_ai_zone</strong>) for a free AI edit, we only showcase the edited result on our site with your permission.</p>
+          <h4>4. Photo Rights & Removal</h4>
+          <p>We respect personal privacy and copyright. If any edited sample photo belongs to you and you want it removed, simply use the <strong>Copyright Report</strong> button or message us — we will remove it promptly.</p>
+          <h4>5. Contact Us</h4>
+          <p>For privacy questions or removal requests, reach us on Instagram <a href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">@ms_ai_zone</a> or email <a href="mailto:sagorremix999@gmail.com">sagorremix999@gmail.com</a>.</p>
+        `
+      },
+      hi: {
+        title: "🛡 Privacy Policy — MS AI Zone",
+        html: `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <h4>1. Hum Kya Information Collect Karte Hain</h4>
+          <p>Aap bina kisi account ke <strong>MS AI Zone</strong> par AI prompts dekh, copy, like aur save kar sakte hain. Aapke saved prompts, likes aur search history sirf aapke apne phone ke browser (Local Storage) mein save rehte hain. Agar aap Google se sign in karte hain, toh Firebase Authentication ke zariye sirf aapka basic naam, email aur profile photo dikhaya jata hai.</p>
+          <h4>2. Cookies aur Google AdSense Ads</h4>
+          <p>Future mein website par ads dikhane ke liye hum Google AdSense jaise third-party partners ka use kar sakte hain. Google aur uske partners aapke visits ke basis par ads dikhane ke liye cookies (jaise DoubleClick cookie) ka istemal karte hain. Aap jab chahein <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> se personalized ads band kar sakte hain.</p>
+          <h4>3. User Comments aur Photo Submissions</h4>
+          <p>Prompts par kiye gaye comments Firebase Realtime Database mein save hote hain aur sabhi visitors ko dikhte hain. Agar aap free AI edit ke liye humein Instagram (<strong>@ms_ai_zone</strong>) par apni photo bhejte hain, toh aapki permission ke baad hi edited photo website par post ki jati hai.</p>
+          <h4>4. Photo Rights aur Removal</h4>
+          <p>Hum aapki privacy aur copyright ki poori respect karte hain. Agar koi edited sample photo aapki hai aur aap use hatwana chahte hain, toh <strong>Copyright Report</strong> button se report karein ya humein message karein — photo turant hata di jayegi.</p>
+          <h4>5. Contact Karein</h4>
+          <p>Kisi bhi privacy sawal ya removal request ke liye Instagram <a href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">@ms_ai_zone</a> par message karein ya <a href="mailto:sagorremix999@gmail.com">sagorremix999@gmail.com</a> par email bhejein.</p>
+        `
+      },
+      bn: {
+        title: "🛡 প্রাইভেসি পলিসি — MS AI Zone",
+        html: `
+          <p><strong>কার্যকর তারিখ:</strong> ডিসেম্বর ২০২৬</p>
+          <h4>১. আমরা কী তথ্য সংগ্রহ করি</h4>
+          <p>আপনি কোনো অ্যাকাউন্ট না খুলেই <strong>MS AI Zone</strong>-এ AI প্রম্পট দেখতে, কপি করতে, লাইক ও সেভ করতে পারবেন। আপনার সেভ করা পোস্ট, লাইক এবং সাম্প্রতিক সার্চ হিস্ট্রি শুধুমাত্র আপনার নিজের ফোনের ব্রাউজারে (Local Storage) জমা থাকে, আমাদের সার্ভারে নয়। আপনি স্বেচ্ছায় Google দিয়ে লগইন করলে Firebase Authentication-এর মাধ্যমে শুধু আপনার নাম, ইমেইল ও প্রোফাইল ছবি দেখানো হয়।</p>
+          <h4>২. কুকি ও Google AdSense বিজ্ঞাপন</h4>
+          <p>ওয়েবসাইটে বিজ্ঞাপন দেখানোর জন্য আমরা Google AdSense-এর মতো থার্ড-পার্টি পার্টনার ব্যবহার করতে পারি। Google এবং তার পার্টনাররা আপনার ভিজিট অনুযায়ী বিজ্ঞাপন দেখাতে কুকি (যেমন DoubleClick cookie) ব্যবহার করে। আপনি চাইলে যেকোনো সময় <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> থেকে পার্সোনালাইজড অ্যাড বন্ধ করতে পারবেন।</p>
+          <h4>৩. ইউজার কমেন্ট ও ছবি জমা দেওয়া</h4>
+          <p>প্রম্পটের নিচে করা কমেন্টগুলো Firebase Realtime Database-এ সেভ থাকে এবং ভিজিটররা দেখতে পান। আপনি যদি ফ্রিতে AI এডিট করানোর জন্য আমাদের Instagram (<strong>@ms_ai_zone</strong>)-এ ছবি পাঠান, তবে শুধুমাত্র আপনার অনুমতি সাপেক্ষেই এডিট করা ছবিটি ওয়েবসাইটে প্রকাশ করা হবে।</p>
+          <h4>৪. ছবির মালিকানা ও সরানোর অনুরোধ</h4>
+          <p>আমরা ব্যক্তিগত প্রাইভেসি ও কপিরাইটকে সম্মান করি। কোনো এডিট করা নমুনা ছবি যদি আপনার হয় এবং আপনি সেটি সরাতে চান, তবে <strong>Copyright Report</strong> বাটনে ক্লিক করে জানান বা সরাসরি মেসেজ করুন — দ্রুত ছবিটি সরিয়ে নেওয়া হবে।</p>
+          <h4>৫. যোগাযোগ</h4>
+          <p>প্রাইভেসি সংক্রান্ত যেকোনো প্রশ্ন বা ছবি সরানোর অনুরোধের জন্য Instagram <a href="https://www.instagram.com/ms_ai_zone?dmpr=MWUxdTJvaWlzajFsNg==" target="_blank" rel="noopener noreferrer">@ms_ai_zone</a>-এ মেসেজ করুন অথবা <a href="mailto:sagorremix999@gmail.com">sagorremix999@gmail.com</a>-এ ইমেইল করুন।</p>
+        `
+      }
+    };
+
     let allPosts = {};
+    let allReports = {};
     let activeCategory = "All";
     let sortMode = "latest";
     let searchQuery = "";
     let showSavedOnly = false;
+    let visibleLimit = PAGE_SIZE;
     let currentPostId = null;
     let editingPostId = null;
     let currentUser = null;
     let isAdmin = false;
     let selectedCat = "All";
     let selectedBadge = "none";
+    let selectedReportReason = "Copyright / Photo Removal";
     let toastTimer = null;
     let copyBtnTimer = null;
     let lastTapTime = 0;
     let previousBnavId = "navHome";
     let savedScrollY = 0;
+    const shortUrlCache = new Map();
 
     const savedKey = "ms_ai_zone_saved_posts";
     const likedKey = "ms_ai_zone_liked_posts";
     const roleKey = "ms_ai_zone_login_mode";
     const historyKey = "ms_ai_zone_search_history";
-
+    const apiCfgKey = "ms_ai_zone_admin_api_cfg";
     const $ = id => document.getElementById(id);
+
     function showToast(msg) {
       const t = $("toast");
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
     }
+
     function escapeHtml(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
+
     function formatCount(n) {
       n = Number(n) || 0;
       return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
     }
+
     function normalizeCat(c) {
       c = String(c || "").toLowerCase();
       if (c === "girls" || c === "for girls") return "Girls";
       if (c === "boys" || c === "for boys") return "Boys";
       return "All";
     }
+
     function autoTitleFromPrompt(promptText) {
       const cleaned = String(promptText || "")
         .replace(/[^\w\s-]/g, " ")
@@ -1653,9 +2228,66 @@
       if (!cleaned) return "AI Creative Prompt";
       return cleaned.replace(/\b\w/g, ch => ch.toUpperCase());
     }
+
+    // Multilingual Modal Renderers (Always Default to English on Open)
+    function setCopyrightLang(lang = "en") {
+      const data = COPYRIGHT_CONTENT[lang] || COPYRIGHT_CONTENT.en;
+      $("crModalTitle").textContent = data.title;
+      $("crBody").innerHTML = data.html;
+      $("crOpenReportBtn").textContent = data.reportBtn;
+      $("crInstaBtn").textContent = data.instaBtn;
+      document.querySelectorAll("#crLangTabs .lang-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    function openCopyrightModal() {
+      setCopyrightLang("en");
+      $("copyrightModal").classList.add("open");
+    }
+
+    function setPrivacyLang(lang = "en") {
+      const data = PRIVACY_CONTENT[lang] || PRIVACY_CONTENT.en;
+      $("ppModalTitle").textContent = data.title;
+      $("ppBody").innerHTML = data.html;
+      document.querySelectorAll("#ppLangTabs .lang-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    function openPrivacyModal() {
+      setPrivacyLang("en");
+      $("privacyModal").classList.add("open");
+    }
+
+    document.querySelectorAll("#crLangTabs .lang-tab").forEach(b => {
+      b.onclick = () => setCopyrightLang(b.dataset.lang);
+    });
+    document.querySelectorAll("#ppLangTabs .lang-tab").forEach(b => {
+      b.onclick = () => setPrivacyLang(b.dataset.lang);
+    });
+
+    // Local-Only Zero-Risk API Config Helpers
+    function getApiConfig() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(apiCfgKey) || "{}");
+        return {
+          imgbbKey: typeof parsed.imgbbKey === "string" ? parsed.imgbbKey.trim() : "",
+          useShortLinks: parsed.useShortLinks !== false,
+          customLinkApi: typeof parsed.customLinkApi === "string" ? parsed.customLinkApi.trim() : ""
+        };
+      } catch {
+        return { imgbbKey: "", useShortLinks: true, customLinkApi: "" };
+      }
+    }
+    function saveApiConfig(cfg) {
+      localStorage.setItem(apiCfgKey, JSON.stringify(cfg));
+    }
+
     function getSaved() { try { return JSON.parse(localStorage.getItem(savedKey) || "[]"); } catch { return []; } }
     function setSaved(arr) { localStorage.setItem(savedKey, JSON.stringify([...new Set(arr)])); }
     function getLiked() { try { return JSON.parse(localStorage.getItem(likedKey) || "{}"); } catch { return {}; } }
+
     function getSearchHistory() {
       try {
         const arr = JSON.parse(localStorage.getItem(historyKey) || "[]");
@@ -1674,7 +2306,91 @@
       localStorage.setItem(historyKey, JSON.stringify(list));
       renderSearchHistory();
     }
-    function postUrl(id) { const u = new URL(location.href); u.searchParams.set("pin", id); return u.href; }
+
+    function postUrl(id) {
+      const u = new URL(location.href);
+      u.searchParams.set("pin", id);
+      return u.href;
+    }
+
+    // Key-Free Short Link Generator (JSONP is.gd + Optional Custom API + Instant Fallback)
+    function shortenViaIsGd(longUrl) {
+      return new Promise(resolve => {
+        const cbName = "msIsGdCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        let done = false;
+        const finish = result => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+          resolve(result || longUrl);
+        };
+        const timer = setTimeout(() => finish(longUrl), 2400);
+        window[cbName] = data => {
+          if (data && data.shorturl) finish(data.shorturl);
+          else finish(longUrl);
+        };
+        script.onerror = () => finish(longUrl);
+        script.src = `https://is.gd/create.php?format=json&callback=${cbName}&url=${encodeURIComponent(longUrl)}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function getShareUrl(id) {
+      const longUrl = postUrl(id);
+      if (shortUrlCache.has(id)) return shortUrlCache.get(id);
+      const cfg = getApiConfig();
+      if (!cfg.useShortLinks) return longUrl;
+
+      if (cfg.customLinkApi && cfg.customLinkApi.includes("{url}")) {
+        try {
+          const endpoint = cfg.customLinkApi.replace("{url}", encodeURIComponent(longUrl));
+          const controller = new AbortController();
+          const t = setTimeout(() => controller.abort(), 3000);
+          const res = await fetch(endpoint, { signal: controller.signal });
+          clearTimeout(t);
+          const text = await res.text();
+          let shortUrl = "";
+          try {
+            const j = JSON.parse(text);
+            shortUrl = j.shortenedUrl || j.shorturl || j.short_url || j.url || j.link || "";
+          } catch {
+            if (/^https?:\/\//i.test(text.trim())) shortUrl = text.trim();
+          }
+          if (shortUrl) {
+            shortUrlCache.set(id, shortUrl);
+            return shortUrl;
+          }
+        } catch {}
+      }
+
+      const shortened = await shortenViaIsGd(longUrl);
+      shortUrlCache.set(id, shortened);
+      return shortened;
+    }
+
+    // Direct Gallery Image Upload via Local ImgBB API Key
+    async function uploadImageToImgBB(file) {
+      const cfg = getApiConfig();
+      if (!cfg.imgbbKey) {
+        showToast("Add your free ImgBB API Key in API Settings first");
+        openApiSettings();
+        throw new Error("NO_IMGBB_KEY");
+      }
+      const fd = new FormData();
+      fd.append("image", file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(cfg.imgbbKey)}`, {
+        method: "POST",
+        body: fd
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json?.error?.message || "ImgBB upload failed");
+      }
+      return json.data.display_url || json.data.url;
+    }
 
     function attach3DTilt(card) {
       card.addEventListener("pointermove", e => {
@@ -1748,6 +2464,7 @@
       searchQuery = term.trim();
       if (searchQuery) saveSearchTerm(searchQuery);
       showSavedOnly = false;
+      visibleLimit = PAGE_SIZE;
       renderGrid();
       const overlay = $("searchOverlay");
       $("exploreSearchInput").blur();
@@ -1774,7 +2491,7 @@
           </button>
         </div>` : ""}
         <div class="card-img-wrap">
-          <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title || "AI Prompt")}" loading="lazy" />
+          <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title || "AI Prompt")}" loading="lazy" decoding="async" />
         </div>
         <div class="card-bottom">
           <div class="card-like-pill">
@@ -1786,6 +2503,7 @@
           </button>
         </div>
       `;
+
       const wrap = card.querySelector(".card-img-wrap");
       const imgEl = card.querySelector("img");
       const markLoaded = () => { imgEl.classList.add("ready"); wrap.classList.add("loaded"); };
@@ -1798,6 +2516,7 @@
         fb.innerHTML = `<span style="font-size:1.5rem">✦</span><span>${escapeHtml(p.title || "AI Prompt")}</span>`;
         imgEl.replaceWith(fb);
       };
+
       attach3DTilt(card);
       card.addEventListener("click", () => openDetail(id));
       card.querySelector(".edit")?.addEventListener("click", e => { e.stopPropagation(); openPostEditor(id); });
@@ -1828,9 +2547,16 @@
           return catOk && qOk && sOk;
         });
 
+      const sliced = entries.slice(0, visibleLimit);
       grid.innerHTML = "";
       $("emptyState").style.display = entries.length ? "none" : "block";
-      distributeToColumns(grid, entries, false);
+      distributeToColumns(grid, sliced, false);
+
+      const hasMore = entries.length > visibleLimit;
+      $("loadMoreWrap").classList.toggle("show", hasMore);
+      if (hasMore) {
+        $("loadMoreMeta").textContent = `Showing ${sliced.length} of ${entries.length} prompts`;
+      }
     }
 
     function getColCount() {
@@ -1878,8 +2604,11 @@
         await navigator.clipboard.writeText(text);
       } catch {
         const ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        document.execCommand("copy"); ta.remove();
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
       }
       const btn = $("copyPromptBtn");
       btn.classList.add("copied-state");
@@ -1900,7 +2629,6 @@
       if (!p) return;
       currentPostId = id;
       if (pushState) history.pushState({ pin: id }, "", postUrl(id));
-
       const img = $("detailImg");
       const fb = $("detailHeroFallback");
       $("detailFallbackTitle").textContent = p.title || "AI Prompt";
@@ -1912,7 +2640,6 @@
       };
       img.src = p.imageUrl || "";
       $("zoomImg").src = p.imageUrl || "";
-
       $("detailPrompt").textContent = p.prompt || "";
       $("likeCount").textContent = formatCount(p.likes);
       $("copyCountChip").textContent = `📋 ${formatCount(p.copies || 0)} copies`;
@@ -1943,13 +2670,15 @@
           const tools = document.createElement("div");
           tools.className = "comment-tools";
           const rep = document.createElement("button");
-          rep.className = "mini-chip"; rep.textContent = "Reply";
+          rep.className = "mini-chip";
+          rep.textContent = "Reply";
           rep.onclick = async () => {
             const r = prompt("Admin Reply:", c.adminReply || "");
             if (r !== null) await update(ref(db, `posts/${currentPostId}/comments/${cid}`), { adminReply: r.trim() });
           };
           const del = document.createElement("button");
-          del.className = "mini-chip"; del.textContent = "Delete";
+          del.className = "mini-chip";
+          del.textContent = "Delete";
           del.onclick = async () => { await remove(ref(db, `posts/${currentPostId}/comments/${cid}`)); };
           tools.append(rep, del);
           div.appendChild(tools);
@@ -1971,12 +2700,22 @@
     }
 
     async function sharePost(id, title = "MS AI Zone") {
-      const url = postUrl(id);
+      showToast("Generating share link...");
+      const url = await getShareUrl(id);
       if (navigator.share) {
         try { await navigator.share({ title, url }); return; } catch {}
       }
-      navigator.clipboard?.writeText(url);
-      showToast("Post link copied!");
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast("Share link copied!");
     }
 
     async function deletePost(id) {
@@ -2006,6 +2745,7 @@
     function openPostEditor(id = null) {
       if (!isAdmin) { $("adminLoginModal").classList.add("open"); return; }
       editingPostId = id;
+      $("edUploadStatus").textContent = "";
       if (id && allPosts[id]) {
         const p = allPosts[id];
         $("editorHeading").textContent = "✎ Edit Post";
@@ -2027,6 +2767,249 @@
       setPillActive("edCatGroup", selectedCat);
       setPillActive("edBadgeGroup", selectedBadge);
       $("postEditorModal").classList.add("open");
+    }
+
+    // API Settings Modal Logic
+    function openApiSettings() {
+      if (!isAdmin) return;
+      const cfg = getApiConfig();
+      $("cfgImgbbKey").value = cfg.imgbbKey;
+      $("cfgCustomLinkApi").value = cfg.customLinkApi;
+      $("cfgShortToggle").classList.toggle("on", cfg.useShortLinks);
+      $("apiSettingsModal").classList.add("open");
+    }
+
+    $("cfgShortToggle").onclick = () => $("cfgShortToggle").classList.toggle("on");
+
+    $("apiSettingsForm").onsubmit = e => {
+      e.preventDefault();
+      saveApiConfig({
+        imgbbKey: $("cfgImgbbKey").value.trim(),
+        useShortLinks: $("cfgShortToggle").classList.contains("on"),
+        customLinkApi: $("cfgCustomLinkApi").value.trim()
+      });
+      shortUrlCache.clear();
+      closeModal("apiSettingsModal");
+      showToast("API Settings saved locally!");
+    };
+
+    $("clearApiKeysBtn").onclick = () => {
+      if (!confirm("Clear locally saved API keys on this device?")) return;
+      localStorage.removeItem(apiCfgKey);
+      shortUrlCache.clear();
+      $("cfgImgbbKey").value = "";
+      $("cfgCustomLinkApi").value = "";
+      $("cfgShortToggle").classList.add("on");
+      showToast("Local keys cleared");
+    };
+
+    // Gallery Upload in Single Post Editor
+    $("edUploadBtn").onclick = () => $("edFileInput").click();
+    $("edFileInput").onchange = async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      $("edUploadBtn").disabled = true;
+      $("edUploadStatus").textContent = "⏳ Uploading image to ImgBB...";
+      try {
+        const url = await uploadImageToImgBB(file);
+        $("edImgUrl").value = url;
+        updateEditorPreview(url);
+        $("edUploadStatus").textContent = "✓ Direct image link generated!";
+        showToast("Image uploaded!");
+      } catch (err) {
+        if (err.message !== "NO_IMGBB_KEY") {
+          $("edUploadStatus").textContent = "✕ " + err.message;
+          showToast("Upload failed: " + err.message);
+        } else {
+          $("edUploadStatus").textContent = "";
+        }
+      } finally {
+        $("edUploadBtn").disabled = false;
+        e.target.value = "";
+      }
+    };
+
+    // Bulk Publish Studio
+    $("bulkGalleryBtn").onclick = () => $("bulkFileInput").click();
+    $("bulkFileInput").onchange = async e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const cfg = getApiConfig();
+      if (!cfg.imgbbKey) {
+        showToast("Set ImgBB API Key in API Settings first");
+        openApiSettings();
+        e.target.value = "";
+        return;
+      }
+      $("bulkGalleryBtn").disabled = true;
+      const lines = [];
+      for (let i = 0; i < files.length; i++) {
+        $("bulkUploadStatus").textContent = `⏳ Uploading ${i + 1} of ${files.length}...`;
+        try {
+          const url = await uploadImageToImgBB(files[i]);
+          const baseName = files[i].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+          lines.push(`${url} | ${baseName} AI portrait, ultra detailed 8k`);
+        } catch {
+          showToast(`Failed on image ${i + 1}`);
+        }
+      }
+      const prev = $("bulkLinesInput").value.trim();
+      $("bulkLinesInput").value = [prev, ...lines].filter(Boolean).join("\n");
+      $("bulkUploadStatus").textContent = `✓ Added ${lines.length} uploaded image links! Edit prompts if needed.`;
+      $("bulkGalleryBtn").disabled = false;
+      e.target.value = "";
+    };
+
+    $("bulkPostForm").onsubmit = async e => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const rawLines = $("bulkLinesInput").value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+      const valid = rawLines
+        .map(line => {
+          const idx = line.indexOf("|");
+          if (idx === -1) return null;
+          const imageUrl = line.slice(0, idx).trim();
+          const prompt = line.slice(idx + 1).trim();
+          if (!/^https?:\/\//i.test(imageUrl) || !prompt) return null;
+          return { imageUrl, prompt };
+        })
+        .filter(Boolean);
+
+      if (!valid.length) {
+        showToast("Format: ImageURL | Prompt text");
+        return;
+      }
+      const cat = $("bulkCategory").value;
+      $("bulkSubmitBtn").disabled = true;
+      $("bulkProgressWrap").classList.add("show");
+      for (let i = 0; i < valid.length; i++) {
+        const item = valid[i];
+        await push(ref(db, "posts"), {
+          title: autoTitleFromPrompt(item.prompt),
+          imageUrl: item.imageUrl,
+          prompt: item.prompt,
+          category: cat,
+          isNew: true,
+          isTrending: false,
+          likes: Math.floor(Math.random() * 180) + 25,
+          copies: 0,
+          actualLikes: 0,
+          createdAt: Date.now() + i
+        });
+        $("bulkProgressFill").style.width = `${Math.round(((i + 1) / valid.length) * 100)}%`;
+      }
+      $("bulkSubmitBtn").disabled = false;
+      $("bulkProgressWrap").classList.remove("show");
+      $("bulkProgressFill").style.width = "0%";
+      $("bulkLinesInput").value = "";
+      $("bulkUploadStatus").textContent = "";
+      closeModal("bulkPostModal");
+      showToast(`Published ${valid.length} posts!`);
+    };
+
+    // Report System (Supports BOTH Specific Post Reports & General Copyright Removal)
+    document.querySelectorAll("#reportReasonGroup .sel-pill").forEach(b => {
+      b.onclick = () => {
+        selectedReportReason = b.dataset.val;
+        setPillActive("reportReasonGroup", selectedReportReason);
+      };
+    });
+
+    function openReportForm(defaultReason = "Broken Image", isGeneralCopyright = false) {
+      selectedReportReason = defaultReason;
+      setPillActive("reportReasonGroup", selectedReportReason);
+      $("reportModalTitle").textContent = isGeneralCopyright ? "🚩 Copyright / Removal Request" : "🚩 Report Issue";
+      $("reportTargetField").style.display = isGeneralCopyright || !currentPostId ? "block" : "none";
+      $("reportTargetInput").value = "";
+      $("reportNoteInput").value = "";
+      $("reportModal").classList.add("open");
+    }
+
+    $("reportPostBtn").onclick = () => openReportForm("Broken Image", false);
+    $("crOpenReportBtn").onclick = () => {
+      closeModal("copyrightModal");
+      openReportForm("Copyright / Photo Removal", true);
+    };
+
+    $("reportForm").onsubmit = async e => {
+      e.preventDefault();
+      const targetInfo = $("reportTargetInput").value.trim();
+      const note = $("reportNoteInput").value.trim();
+      const hasPost = Boolean(currentPostId && allPosts[currentPostId]);
+      const payload = {
+        postId: hasPost ? currentPostId : "general_copyright",
+        postTitle: hasPost ? (allPosts[currentPostId]?.title || "AI Prompt") : (targetInfo || "General Copyright / Removal"),
+        contactOrTarget: targetInfo,
+        reason: selectedReportReason,
+        note: note,
+        createdAt: Date.now()
+      };
+      try {
+        await push(ref(db, "reports"), payload);
+        closeModal("reportModal");
+        showToast("Report submitted! Admin will review promptly.");
+      } catch {
+        if (hasPost) {
+          try {
+            await push(ref(db, `posts/${currentPostId}/comments`), {
+              text: `[Report: ${payload.reason}] ${payload.note || "Needs review"}`,
+              createdAt: Date.now()
+            });
+            closeModal("reportModal");
+            showToast("Issue flagged for admin!");
+            return;
+          } catch {}
+        }
+        closeModal("reportModal");
+        showToast("Please message @ms_ai_zone on Instagram for instant removal.");
+      }
+    };
+
+    function updateReportsBadge() {
+      const count = Object.keys(allReports || {}).length;
+      const show = isAdmin && count > 0;
+      $("reportsCountBadge").style.display = show ? "inline-block" : "none";
+      $("reportsCountBadge").textContent = count;
+      $("menuNotifDot").classList.toggle("show", show);
+    }
+
+    function renderAdminReports() {
+      const box = $("adminReportsList");
+      const items = Object.entries(allReports || {}).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      if (!items.length) {
+        box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:26px 8px;font-size:0.82rem">🎉 No pending reports!</div>';
+        return;
+      }
+      box.innerHTML = "";
+      items.forEach(([rid, r]) => {
+        const card = document.createElement("div");
+        card.className = "report-card";
+        const hasLinkedPost = Boolean(r.postId && r.postId !== "general_copyright" && allPosts[r.postId]);
+        card.innerHTML = `
+          <div class="report-card-head">
+            <strong>${escapeHtml(r.postTitle || r.postId || "Report")}</strong>
+            <span class="report-reason-tag">${escapeHtml(r.reason || "Issue")}</span>
+          </div>
+          ${r.contactOrTarget ? `<div style="color:var(--cyan);font-size:0.74rem;margin-bottom:4px">Ref/Contact: ${escapeHtml(r.contactOrTarget)}</div>` : ""}
+          ${r.note ? `<div style="color:#e5daf7;margin-bottom:4px">${escapeHtml(r.note)}</div>` : ""}
+          <div class="report-actions">
+            ${hasLinkedPost ? `<button type="button" class="mini-chip view-rep-post">Open Post</button>` : ""}
+            <button type="button" class="mini-chip del-rep-item" style="color:#86efac;border-color:rgba(74,222,128,0.4)">✓ Resolve</button>
+          </div>
+        `;
+        card.querySelector(".view-rep-post")?.addEventListener("click", () => {
+          closeModal("adminReportsModal");
+          openDetail(r.postId);
+        });
+        card.querySelector(".del-rep-item").onclick = async () => {
+          await remove(ref(db, `reports/${rid}`));
+          showToast("Report resolved");
+        };
+        box.appendChild(card);
+      });
     }
 
     document.querySelectorAll("#edCatGroup .sel-pill").forEach(b => b.onclick = () => { selectedCat = b.dataset.val; setPillActive("edCatGroup", selectedCat); });
@@ -2060,7 +3043,8 @@
       $(id)?.classList.remove("open");
       if (id === "detailModal") {
         currentPostId = null;
-        const u = new URL(location.href); u.searchParams.delete("pin");
+        const u = new URL(location.href);
+        u.searchParams.delete("pin");
         history.replaceState({}, "", u);
       }
     }
@@ -2074,6 +3058,7 @@
     document.querySelectorAll(".cat-pill").forEach(b => b.onclick = () => {
       showSavedOnly = false;
       activeCategory = b.dataset.category;
+      visibleLimit = PAGE_SIZE;
       document.querySelectorAll(".cat-pill").forEach(x => x.classList.toggle("active", x === b));
       renderGrid();
     });
@@ -2081,10 +3066,24 @@
     $("sortToggleBtn").onclick = () => {
       sortMode = sortMode === "latest" ? "popular" : "latest";
       $("sortToggleBtn").textContent = sortMode === "latest" ? "⚡ Latest" : "🔥 Popular";
+      visibleLimit = PAGE_SIZE;
       renderGrid();
     };
 
-    // NEW Top Frosted-Blur Search Overlay Events
+    $("loadMoreBtn").onclick = () => {
+      visibleLimit += PAGE_SIZE;
+      renderGrid();
+    };
+
+    window.addEventListener("scroll", () => {
+      $("scrollTopBtn").classList.toggle("show", window.scrollY > 420);
+    }, { passive: true });
+    $("scrollTopBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.addEventListener("offline", () => showToast("You are offline"));
+    window.addEventListener("online", () => showToast("Back online!"));
+
+    // Search Overlay Events
     $("exploreForm").onsubmit = e => {
       e.preventDefault();
       applySearchAndClose($("exploreSearchInput").value);
@@ -2108,10 +3107,11 @@
     $("clearExploreFilter").onclick = () => {
       searchQuery = "";
       $("exploreSearchInput").value = "";
+      visibleLimit = PAGE_SIZE;
       renderGrid();
     };
 
-    // Top MS Icon & Three-Dot Menu = Strictly Admin Login / Access
+    // Menu, Copyright & Policy Triggers
     function handleAdminTrigger() {
       $("menuDropdown").hidden = true;
       if (isAdmin) openPostEditor(null);
@@ -2122,12 +3122,28 @@
     $("menuAdminBtn").onclick = handleAdminTrigger;
     $("menuToggleBtn").onclick = e => { e.stopPropagation(); $("menuDropdown").hidden = !$("menuDropdown").hidden; };
     document.addEventListener("click", () => { $("menuDropdown").hidden = true; });
+
+    $("headerCopyrightBtn").onclick = openCopyrightModal;
+    $("menuCopyrightBtn").onclick = () => { $("menuDropdown").hidden = true; openCopyrightModal(); };
+    $("footerCopyrightBtn").onclick = openCopyrightModal;
+
+    $("menuPrivacyBtn").onclick = () => { $("menuDropdown").hidden = true; openPrivacyModal(); };
+    $("footerPrivacyBtn").onclick = openPrivacyModal;
+
+    $("menuAboutBtn").onclick = () => { $("menuDropdown").hidden = true; $("aboutModal").classList.add("open"); };
+    $("footerAboutBtn").onclick = () => $("aboutModal").classList.add("open");
+
+    $("menuApiSettingsBtn").onclick = () => { $("menuDropdown").hidden = true; openApiSettings(); };
+    $("bannerApiBtn").onclick = openApiSettings;
+    $("menuBulkBtn").onclick = () => { $("menuDropdown").hidden = true; $("bulkPostModal").classList.add("open"); };
+    $("bannerBulkBtn").onclick = () => $("bulkPostModal").classList.add("open");
+    $("menuReportsBtn").onclick = () => { $("menuDropdown").hidden = true; renderAdminReports(); $("adminReportsModal").classList.add("open"); };
+
     $("menuLogoutBtn").onclick = async () => {
       localStorage.removeItem(roleKey);
       await signOut(auth);
       showToast("Admin logged out");
     };
-
     $("topAddBtn").onclick = () => openPostEditor(null);
 
     // Bottom Navigation
@@ -2135,9 +3151,19 @@
       document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.id === id));
       if (id !== "navExplore") previousBnavId = id;
     }
-    $("navHome").onclick = () => { showSavedOnly = false; activeCategory = "All"; searchQuery = ""; $("exploreSearchInput").value = ""; document.querySelectorAll(".cat-pill").forEach(x => x.classList.toggle("active", x.dataset.category === "All")); renderGrid(); scrollTo({ top: 0, behavior: "smooth" }); setBnav("navHome"); };
+    $("navHome").onclick = () => {
+      showSavedOnly = false;
+      activeCategory = "All";
+      searchQuery = "";
+      visibleLimit = PAGE_SIZE;
+      $("exploreSearchInput").value = "";
+      document.querySelectorAll(".cat-pill").forEach(x => x.classList.toggle("active", x.dataset.category === "All"));
+      renderGrid();
+      scrollTo({ top: 0, behavior: "smooth" });
+      setBnav("navHome");
+    };
     $("navExplore").onclick = () => { setBnav("navExplore"); openSearchOverlay(); };
-    $("navSaved").onclick = () => { showSavedOnly = true; renderGrid(); setBnav("navSaved"); };
+    $("navSaved").onclick = () => { showSavedOnly = true; visibleLimit = PAGE_SIZE; renderGrid(); setBnav("navSaved"); };
     $("navProfile").onclick = () => { $("profileModal").classList.add("open"); setBnav("navProfile"); };
 
     // Double-Tap Image to Like with 3D Heart Burst + Zoom Button
@@ -2167,7 +3193,8 @@
       if (!currentPostId) return;
       let s = getSaved();
       s = s.includes(currentPostId) ? s.filter(x => x !== currentPostId) : [...s, currentPostId];
-      setSaved(s); updateSaveBtn();
+      setSaved(s);
+      updateSaveBtn();
       showToast(s.includes(currentPostId) ? "Saved!" : "Removed from Saved");
     };
 
@@ -2210,6 +3237,7 @@
         showToast(err.message);
       }
     };
+
     $("googleSignOutBtn").onclick = async () => {
       localStorage.removeItem(roleKey);
       await signOut(auth);
@@ -2224,7 +3252,6 @@
         user.providerData.some(p => p.providerId === "password") &&
         !user.providerData.some(p => p.providerId === "google.com")
       );
-
       isAdmin = Boolean(
         user &&
         user.uid === ADMIN_UID &&
@@ -2232,7 +3259,6 @@
       );
 
       document.body.classList.toggle("admin-mode", isAdmin);
-      $("menuLogoutBtn").style.display = isAdmin ? "flex" : "none";
 
       const normalUser = Boolean(user && !isAdmin);
       $("profSignedOut").style.display = normalUser ? "none" : "block";
@@ -2242,6 +3268,7 @@
         $("profEmail").textContent = user.email || "";
         $("profPhoto").src = user.photoURL || "";
       }
+      updateReportsBadge();
       renderGrid();
     });
 
@@ -2252,6 +3279,12 @@
       const pin = new URLSearchParams(location.search).get("pin");
       if (pin && allPosts[pin] && !currentPostId) openDetail(pin, false);
     });
+
+    onValue(ref(db, "reports"), snap => {
+      allReports = snap.val() || {};
+      updateReportsBadge();
+      if ($("adminReportsModal").classList.contains("open")) renderAdminReports();
+    }, () => {});
   </script>
 </body>
 </html>
