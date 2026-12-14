@@ -19,9 +19,9 @@
       --bg: #0b0614;
       --bg-card: #150d24;
       --bg-input: #11091f;
-      --surface: rgba(24, 15, 42, 0.9);
-      --line: rgba(182, 130, 255, 0.22);
-      --line-strong: rgba(196, 140, 255, 0.5);
+      --surface: #180f2a;
+      --line: rgba(182, 130, 255, 0.24);
+      --line-strong: rgba(196, 140, 255, 0.52);
       --text: #f8f5ff;
       --muted: #a99bc2;
       --purple: #9333ea;
@@ -31,14 +31,14 @@
       --green: #22c55e;
       --orange: #f97316;
       --red: #f43f5e;
-      --glow: 0 8px 26px rgba(147, 51, 234, 0.45);
       --grad: linear-gradient(145deg, #a855f7 0%, #8b5cf6 45%, #d946ef 100%);
       --grad-green: linear-gradient(145deg, #4ade80 0%, #16a34a 100%);
       --grad-cyan: linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
       --grad-red: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
       --insta-grad: linear-gradient(135deg, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5 100%);
-      --gloss-3d: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45), inset 0 -3px 6px rgba(28, 7, 54, 0.45), 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 20px rgba(168, 85, 247, 0.38);
-      --surface-3d: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -2px 5px rgba(0, 0, 0, 0.45), 0 6px 14px rgba(0, 0, 0, 0.45);
+      /* Lightweight single-layer shadows (Cool GPU mode) */
+      --gloss-lite: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(147, 51, 234, 0.34);
+      --surface-lite: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 10px rgba(0, 0, 0, 0.38);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -47,100 +47,43 @@
       min-height: 100vh;
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      /* Static zero-GPU radial glow background instead of animated blur orbs */
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(147, 51, 234, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 92% 24%, rgba(236, 72, 153, 0.15) 0%, transparent 38%),
+        radial-gradient(circle at 40% 96%, rgba(109, 40, 217, 0.18) 0%, transparent 45%);
+      background-attachment: scroll;
       overflow-x: hidden;
-      padding-bottom: 104px;
-      position: relative;
-    }
-
-    /* Ambient Breathing Neon Background (Mobile-Optimized GPU Load) */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(65px);
-      opacity: 0.3;
-      will-change: transform;
-    }
-    .orb-1 {
-      width: 310px; height: 310px;
-      top: -90px; left: -80px;
-      background: radial-gradient(circle, #9333ea, transparent 70%);
-      animation: breathe1 14s ease-in-out infinite;
-    }
-    .orb-2 {
-      width: 290px; height: 290px;
-      top: 18%; right: -110px;
-      background: radial-gradient(circle, #ec4899, transparent 70%);
-      animation: breathe2 17s ease-in-out infinite;
-    }
-    .orb-3 {
-      width: 320px; height: 320px;
-      bottom: -100px; left: 20%;
-      background: radial-gradient(circle, #6d28d9, transparent 70%);
-      animation: breathe1 20s ease-in-out infinite reverse;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ambient-orb, .brand-logo, .bnav-insta { animation: none !important; }
-    }
-    @keyframes breathe1 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(20px, 14px) scale(1.1); }
-    }
-    @keyframes breathe2 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-18px, 20px) scale(1.12); }
-    }
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-    @keyframes instaPulse {
-      0%, 100% {
-        transform: translateY(0px) scale(1);
-        box-shadow: inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 6px rgba(60,0,40,0.45), 0 8px 22px rgba(214, 41, 118, 0.55);
-      }
-      50% {
-        transform: translateY(-3.5px) scale(1.035);
-        box-shadow: inset 0 2px 3px rgba(255,255,255,0.6), inset 0 -3px 6px rgba(60,0,40,0.45), 0 12px 26px rgba(214, 41, 118, 0.78);
-      }
+      padding-bottom: 102px;
     }
 
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     .btn-3d {
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.12s ease;
     }
     .btn-3d:active {
-      transform: translateY(2px) scale(0.95) !important;
-      filter: brightness(1.08);
+      transform: scale(0.95);
     }
 
-    /* Full-width Edge-to-Edge Shell for Larger Images */
+    /* Full-width Edge-to-Edge Shell */
     .app-shell {
       width: min(1320px, 100%);
       margin: 0 auto;
       padding: 0 3px;
     }
 
-    /* Clean Top Header */
+    /* Clean Top Header (No heavy backdrop-filter blur -> keeps phone cool) */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 6, 20, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(13, 7, 24, 0.96);
       padding: 10px 8px;
-      border-bottom: 1px solid rgba(192, 132, 252, 0.16);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.18);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     .header-inner {
       width: min(1240px, 100%);
@@ -166,10 +109,8 @@
       font-weight: 900;
       font-size: 1.18rem;
       color: #fff;
-      text-shadow: 0 2px 6px rgba(40, 5, 75, 0.65);
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
       flex-shrink: 0;
-      animation: floatSoft 4s ease-in-out infinite;
     }
     .brand-info { display: flex; flex-direction: column; min-width: 0; }
     .brand-title {
@@ -178,7 +119,6 @@
       letter-spacing: -0.03em;
       line-height: 1.1;
       white-space: nowrap;
-      text-shadow: 0 2px 10px rgba(168, 85, 247, 0.35);
     }
     .brand-title span {
       background: linear-gradient(135deg, #e9d5ff, #c084fc 50%, #f472b6);
@@ -194,9 +134,8 @@
       margin-top: 3px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(217, 70, 239, 0.35));
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.6), rgba(217, 70, 239, 0.4));
       border: 1px solid rgba(233, 213, 255, 0.45);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 3px 10px rgba(147, 51, 234, 0.4);
       font-size: 0.58rem;
       font-weight: 800;
       color: #fff;
@@ -205,7 +144,7 @@
     body.admin-mode .brand-sub { display: none; }
     body.admin-mode .admin-pill-badge { display: inline-flex; }
 
-    /* Header Right: Copyright Report Pill (Left of M), + (Admin Only), M (Admin Login), Menu */
+    /* Header Right */
     .header-right {
       display: flex;
       align-items: center;
@@ -220,26 +159,17 @@
       height: 34px;
       padding: 0 10px;
       border-radius: 999px;
-      background: linear-gradient(155deg, rgba(44, 24, 78, 0.92), rgba(22, 11, 42, 0.94));
+      background: linear-gradient(155deg, #2b174d, #160b2a);
       border: 1px solid rgba(216, 180, 254, 0.38);
-      box-shadow: var(--surface-3d), 0 0 14px rgba(168, 85, 247, 0.22);
+      box-shadow: var(--surface-lite);
       color: #f3e8ff;
       font-size: 0.67rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    /* Hide header copyright pill in Admin Mode so + button never crowds mobile header */
     body.admin-mode .hdr-copyright-btn { display: none; }
-    .hdr-copyright-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    .hdr-copyright-btn:hover {
-      border-color: rgba(244, 114, 182, 0.65);
-      box-shadow: var(--surface-3d), 0 0 18px rgba(236, 72, 153, 0.35);
-    }
+    .hdr-copyright-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
     @media (max-width: 375px) {
       .hdr-copyright-btn { padding: 0 8px; font-size: 0.62rem; gap: 4px; }
       .brand-title { font-size: 0.94rem; }
@@ -253,11 +183,11 @@
       display: none;
       place-items: center;
       background: var(--grad);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
       font-size: 1.3rem;
       font-weight: 700;
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
     }
     body.admin-mode .hdr-plus-btn { display: grid; }
 
@@ -266,14 +196,13 @@
       height: 35px;
       border-radius: 50%;
       background: var(--grad);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 0.9rem;
       color: #fff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
     }
     .dots-btn {
       width: 28px;
@@ -293,7 +222,6 @@
       height: 8px;
       border-radius: 50%;
       background: var(--red);
-      box-shadow: 0 0 8px var(--red);
       display: none;
     }
     .notif-dot.show { display: block; }
@@ -301,22 +229,18 @@
     /* Dropdown Menu */
     .menu-dropdown {
       position: absolute;
-      top: calc(100% + 12px);
+      top: calc(100% + 10px);
       right: 0;
       width: 238px;
       padding: 8px;
       border-radius: 18px;
-      background: linear-gradient(160deg, #21133b, #120922);
+      background: #1a0f30;
       border: 1px solid var(--line-strong);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 18px 42px rgba(0, 0, 0, 0.75), var(--glow);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
       z-index: 80;
     }
     .menu-dropdown[hidden] { display: none; }
-    .menu-divider {
-      height: 1px;
-      background: rgba(196, 140, 255, 0.16);
-      margin: 5px 6px;
-    }
+    .menu-divider { height: 1px; background: rgba(196, 140, 255, 0.16); margin: 5px 6px; }
     .menu-item {
       width: 100%;
       display: flex;
@@ -325,15 +249,13 @@
       padding: 8px;
       border-radius: 13px;
       text-align: left;
-      transition: background 0.18s;
     }
-    .menu-item:hover { background: rgba(168, 85, 247, 0.22); }
+    .menu-item:hover { background: rgba(168, 85, 247, 0.2); }
     .menu-ms-box {
       width: 33px;
       height: 33px;
       border-radius: 10px;
       background: var(--grad);
-      box-shadow: var(--gloss-3d);
       display: grid;
       place-items: center;
       font-weight: 900;
@@ -359,29 +281,32 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 14px;
+      gap: 8px;
+      padding: 9px 12px;
       margin: 10px 4px 8px;
       border-radius: 16px;
-      background: linear-gradient(120deg, rgba(109, 40, 217, 0.45), rgba(28, 15, 52, 0.92));
+      background: linear-gradient(120deg, rgba(109, 40, 217, 0.42), #1c0f34);
       border: 1px solid var(--line-strong);
-      box-shadow: var(--surface-3d);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       flex-wrap: wrap;
     }
     body.admin-mode .admin-welcome-banner { display: flex; }
-    .admin-banner-left { display: flex; align-items: center; gap: 8px; }
+    .admin-banner-left { display: flex; align-items: center; gap: 7px; }
     .admin-banner-left strong { color: #fff; }
     .admin-banner-left span { color: #dfd0f5; }
-    .admin-quick-btns { display: flex; gap: 6px; }
+    .admin-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .admin-mini-btn {
       padding: 5px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: #fff;
+    }
+    .admin-mini-btn.active {
+      background: var(--orange);
+      border-color: rgba(255, 255, 255, 0.45);
     }
 
     /* Active Search Filter Tag */
@@ -429,9 +354,9 @@
       gap: 6px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: linear-gradient(160deg, #251740, #140b24);
-      border: 1px solid rgba(196, 140, 255, 0.25);
-      box-shadow: var(--surface-3d);
+      background: #1d1233;
+      border: 1px solid rgba(196, 140, 255, 0.26);
+      box-shadow: var(--surface-lite);
       font-size: 0.78rem;
       font-weight: 700;
       color: #e5daf7;
@@ -441,15 +366,14 @@
       background: var(--grad);
       border-color: rgba(255, 255, 255, 0.35);
       color: #fff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
     }
     .sort-pill {
       padding: 8px 11px;
       border-radius: 999px;
-      background: linear-gradient(160deg, #251740, #140b24);
+      background: #1d1233;
       border: 1px solid rgba(196, 140, 255, 0.28);
-      box-shadow: var(--surface-3d);
+      box-shadow: var(--surface-lite);
       font-size: 0.73rem;
       font-weight: 700;
       color: var(--purple-light);
@@ -457,7 +381,7 @@
       flex-shrink: 0;
     }
 
-    /* GUARANTEED 2-Column (Left & Right) Masonry Grid */
+    /* GUARANTEED 2-Column Masonry Grid with content-visibility for cool scrolling */
     .masonry, .more-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -492,34 +416,24 @@
       overflow: hidden;
       background: var(--bg-card);
       border: 1px solid rgba(196, 140, 255, 0.24);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 10px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
-      will-change: transform;
+      contain: layout paint style;
+      content-visibility: auto;
+      contain-intrinsic-size: 260px;
     }
-    .pin-card:hover {
-      border-color: rgba(216, 180, 254, 0.65);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.35);
-    }
+    .pin-card:hover { border-color: rgba(216, 180, 254, 0.62); }
 
-    /* Purple Shimmer Skeleton Loader */
+    /* Lightweight Static Placeholder (No continuous shimmer animation) */
     .card-img-wrap {
       position: relative;
       width: 100%;
       min-height: 250px;
-      background: linear-gradient(110deg, #190f2e 25%, #2b184d 50%, #190f2e 75%);
-      background-size: 200% 100%;
-      animation: shimmerWave 1.4s ease-in-out infinite;
+      background: #1a1030;
     }
     .card-img-wrap.loaded {
       min-height: 0;
-      animation: none;
       background: var(--bg-card);
-    }
-    @keyframes shimmerWave {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
     }
 
     .pin-card img {
@@ -529,10 +443,9 @@
       min-height: 255px;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.35s ease, transform 0.4s ease;
+      transition: opacity 0.25s ease;
     }
     .pin-card img.ready { opacity: 1; }
-    .pin-card:hover img.ready { transform: scale(1.03); }
 
     .img-fallback-box {
       min-height: 255px;
@@ -543,25 +456,26 @@
       gap: 8px;
       padding: 20px 12px 46px;
       text-align: center;
-      background: radial-gradient(circle at 50% 25%, rgba(147, 51, 234, 0.38), #140b24 75%);
+      background: radial-gradient(circle at 50% 25%, rgba(147, 51, 234, 0.34), #140b24 75%);
       color: var(--purple-light);
       font-size: 0.8rem;
       font-weight: 700;
     }
 
-    /* 3D Glossy Badges on Card */
+    /* Badges on Card */
     .card-badges {
       position: absolute;
       top: 8px;
       left: 8px;
       display: flex;
-      gap: 5px;
+      flex-wrap: wrap;
+      gap: 4px;
       z-index: 3;
     }
     .badge {
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.61rem;
+      font-size: 0.6rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -569,12 +483,16 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.45);
     }
-    .badge-new { background: linear-gradient(135deg, #22c55e, #15803d); }
-    .badge-trend { background: linear-gradient(135deg, #fb923c, #ea580c); }
+    .badge-new { background: #16a34a; }
+    .badge-trend { background: #ea580c; }
+    .badge-notag {
+      display: none;
+      background: rgba(244, 63, 94, 0.9);
+    }
+    body.admin-mode .badge-notag { display: inline-flex; }
 
-    /* Admin 3D Edit/Delete Icons on Card */
+    /* Admin Edit/Delete Icons on Card */
     .card-admin-actions {
       position: absolute;
       top: 8px;
@@ -588,10 +506,8 @@
       width: 31px;
       height: 31px;
       border-radius: 50%;
-      background: rgba(18, 10, 32, 0.82);
+      background: rgba(18, 10, 32, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(8px);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.5);
       display: grid;
       place-items: center;
       color: #fff;
@@ -599,7 +515,7 @@
     .card-circle-btn.edit:hover { background: var(--purple); }
     .card-circle-btn.del:hover { background: #dc2626; }
 
-    /* Bottom Overlay on Card (Only Likes + Share) */
+    /* Bottom Overlay on Card (Solid translucent, no blur) */
     .card-bottom {
       position: absolute;
       left: 8px;
@@ -617,10 +533,8 @@
       gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(14, 8, 26, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 4px 10px rgba(0,0,0,0.45);
+      background: rgba(14, 8, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       font-size: 0.72rem;
       font-weight: 800;
       color: #fff;
@@ -630,10 +544,8 @@
       width: 31px;
       height: 31px;
       border-radius: 50%;
-      background: rgba(14, 8, 26, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 4px 10px rgba(0,0,0,0.45);
+      background: rgba(14, 8, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
       color: #fff;
@@ -652,9 +564,9 @@
     .load-more-btn {
       padding: 11px 26px;
       border-radius: 999px;
-      background: linear-gradient(155deg, #2a184a, #170c2b);
+      background: #22133d;
       border: 1px solid var(--line-strong);
-      box-shadow: var(--surface-3d), 0 0 18px rgba(168, 85, 247, 0.22);
+      box-shadow: var(--surface-lite);
       color: #f3e8ff;
       font-size: 0.82rem;
       font-weight: 800;
@@ -676,8 +588,8 @@
       margin: 28px 6px 14px;
       padding: 16px 14px;
       border-radius: 18px;
-      background: rgba(20, 12, 36, 0.55);
-      border: 1px solid rgba(196, 140, 255, 0.16);
+      background: rgba(20, 12, 36, 0.72);
+      border: 1px solid rgba(196, 140, 255, 0.18);
       text-align: center;
     }
     .footer-links {
@@ -707,9 +619,9 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(155deg, rgba(46, 25, 82, 0.92), rgba(18, 10, 34, 0.94));
+      background: #231340;
       border: 1px solid var(--line-strong);
-      box-shadow: var(--surface-3d);
+      box-shadow: var(--surface-lite);
       color: #f3e8ff;
       font-size: 1.05rem;
       display: grid;
@@ -717,11 +629,11 @@
       opacity: 0;
       pointer-events: none;
       transform: translateY(12px);
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .scroll-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-    /* 3D Floating Bottom Navigation Bar */
+    /* Floating Bottom Navigation Bar (No heavy blur) */
     .bottom-nav {
       position: fixed;
       left: 10px;
@@ -735,11 +647,9 @@
       align-items: center;
       padding: 6px 8px;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(31, 18, 56, 0.94), rgba(14, 8, 26, 0.96));
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.22), 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 26px rgba(147, 51, 234, 0.24);
+      background: rgba(20, 11, 38, 0.97);
+      border: 1px solid rgba(216, 180, 254, 0.34);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     }
     .bnav-btn {
       display: flex;
@@ -752,23 +662,13 @@
       font-size: 0.64rem;
       font-weight: 700;
     }
-    .bnav-btn svg {
-      width: 22px;
-      height: 22px;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
+    .bnav-btn svg { width: 22px; height: 22px; }
     .bnav-btn.active {
       color: #fff;
-      background: linear-gradient(155deg, rgba(168, 85, 247, 0.42), rgba(109, 40, 217, 0.24));
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 4px 12px rgba(147, 51, 234, 0.32);
-    }
-    .bnav-btn.active svg {
-      transform: translateY(-1px) scale(1.08);
-      filter: drop-shadow(0 4px 8px rgba(192, 132, 252, 0.65));
+      background: rgba(168, 85, 247, 0.32);
     }
 
-    /* Center 3D Glowing Floating Instagram Button */
+    /* Center Floating Instagram Button (Static glow, zero battery drain) */
     .bnav-insta {
       width: 50px;
       height: 50px;
@@ -779,27 +679,21 @@
       display: grid;
       place-items: center;
       border: 3px solid #160c29;
-      animation: instaPulse 3.6s ease-in-out infinite;
+      box-shadow: 0 6px 18px rgba(214, 41, 118, 0.55);
     }
-    .bnav-insta svg {
-      width: 24px;
-      height: 24px;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
-    }
+    .bnav-insta svg { width: 24px; height: 24px; }
 
-    /* Top Frosted-Blur Search Overlay */
+    /* Top Search Overlay (Lightweight dark scrim) */
     .search-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: none;
       flex-direction: column;
-      background: rgba(11, 6, 20, 0.48);
-      backdrop-filter: blur(18px) saturate(130%);
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      background: rgba(10, 5, 20, 0.92);
       padding: max(14px, env(safe-area-inset-top)) 14px 24px;
       opacity: 0;
-      transition: opacity 0.26s ease;
+      transition: opacity 0.2s ease;
     }
     .search-overlay.open { display: flex; opacity: 1; }
     .search-overlay.closing { opacity: 0; pointer-events: none; }
@@ -809,20 +703,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      animation: searchPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .search-overlay.closing .search-top-panel {
-      animation: searchPanelDownOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-    @keyframes searchPanelIn {
-      from { transform: translateY(-22px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    @keyframes searchPanelDownOut {
-      0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(130px) scale(0.96); opacity: 0; }
-    }
-
     .search-bar-header { display: flex; align-items: center; gap: 10px; }
     .search-input-shell { position: relative; flex: 1; }
     .search-input-shell svg {
@@ -837,18 +718,14 @@
       height: 46px;
       padding: 0 38px 0 42px;
       border-radius: 999px;
-      background: rgba(23, 14, 42, 0.78);
+      background: #190f2e;
       border: 1.5px solid var(--line-strong);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48), 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(168, 85, 247, 0.25);
       font-size: 0.9rem;
       color: #fff;
       outline: none;
     }
     .search-input-shell input::placeholder { color: #b9a9d4; }
-    .search-input-shell input:focus {
-      border-color: var(--purple-light);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48), 0 0 24px rgba(192, 132, 252, 0.42);
-    }
+    .search-input-shell input:focus { border-color: var(--purple-light); }
     .search-input-clear {
       position: absolute;
       right: 10px;
@@ -870,9 +747,8 @@
       height: 44px;
       flex-shrink: 0;
       border-radius: 50%;
-      background: linear-gradient(155deg, rgba(48, 28, 84, 0.92), rgba(22, 12, 40, 0.92));
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      box-shadow: var(--surface-3d);
+      background: #251542;
+      border: 1px solid rgba(216, 180, 254, 0.42);
       color: #fff;
       font-size: 1.25rem;
       font-weight: 700;
@@ -881,11 +757,10 @@
     }
 
     .history-section {
-      background: rgba(20, 12, 36, 0.45);
-      border: 1px solid rgba(196, 140, 255, 0.22);
+      background: #170d2b;
+      border: 1px solid rgba(196, 140, 255, 0.24);
       border-radius: 20px;
       padding: 12px 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
     }
     .history-header {
       display: flex;
@@ -895,10 +770,8 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--purple-light);
-      letter-spacing: 0.03em;
     }
     .history-clear-all { font-size: 0.72rem; color: var(--muted); padding: 2px 6px; border-radius: 8px; }
-    .history-clear-all:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
     .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 48vh; overflow-y: auto; }
     .history-item {
       display: flex;
@@ -908,9 +781,7 @@
       border-radius: 13px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(196, 140, 255, 0.14);
-      transition: background 0.18s ease, border-color 0.18s ease;
     }
-    .history-item:hover { background: rgba(168, 85, 247, 0.18); border-color: rgba(196, 140, 255, 0.38); }
     .history-term-btn {
       flex: 1;
       display: flex;
@@ -933,10 +804,9 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .history-del-btn:hover { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
     .history-empty { font-size: 0.78rem; color: var(--muted); text-align: center; padding: 12px 4px; }
 
-    /* Modals & Smooth Mobile Slide-Up Bottom Sheets */
+    /* Modals & Bottom Sheets (No heavy backdrop-filter blur) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -944,16 +814,13 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      background: rgba(5, 2, 12, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 2, 12, 0.88);
       padding: 0;
     }
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 14px; }
     }
-    .modal-backdrop.open { display: flex; animation: fadeBg 0.2s ease; }
-    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+    .modal-backdrop.open { display: flex; }
 
     .dialog-card {
       width: min(500px, 100%);
@@ -961,16 +828,16 @@
       overflow-y: auto;
       padding: 12px 18px max(22px, env(safe-area-inset-bottom));
       border-radius: 26px 26px 0 0;
-      background: linear-gradient(165deg, #21123b, #110820 75%);
-      border-top: 1px solid rgba(216, 180, 254, 0.45);
-      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.22), 0 -12px 50px rgba(0, 0, 0, 0.75), var(--glow);
-      animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(170deg, #201238, #110820 75%);
+      border-top: 1px solid rgba(216, 180, 254, 0.42);
+      box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.75);
+      animation: sheetSlideUp 0.2s ease-out;
     }
     @media (min-width: 640px) {
       .dialog-card { border-radius: 24px; border: 1px solid var(--line-strong); padding: 18px; }
     }
     @keyframes sheetSlideUp {
-      from { transform: translateY(45px); opacity: 0; }
+      from { transform: translateY(26px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
     .sheet-handle {
@@ -989,7 +856,7 @@
       gap: 6px;
       padding: 4px;
       border-radius: 14px;
-      background: rgba(12, 6, 24, 0.72);
+      background: rgba(12, 6, 24, 0.78);
       border: 1px solid var(--line);
       margin-bottom: 14px;
     }
@@ -1000,40 +867,25 @@
       font-weight: 800;
       color: var(--muted);
       text-align: center;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
     .lang-tab.active {
       background: var(--grad);
       color: #fff;
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
     }
     .policy-box {
       padding: 12px 13px;
       border-radius: 15px;
-      background: rgba(16, 8, 30, 0.68);
+      background: rgba(16, 8, 30, 0.78);
       border: 1px solid rgba(196, 140, 255, 0.22);
       margin-bottom: 12px;
     }
-    .policy-box h4 {
-      color: var(--purple-light);
-      font-size: 0.85rem;
-      margin: 10px 0 4px;
-    }
+    .policy-box h4 { color: var(--purple-light); font-size: 0.85rem; margin: 10px 0 4px; }
     .policy-box h4:first-child { margin-top: 0; }
-    .policy-box p {
-      font-size: 0.8rem;
-      line-height: 1.56;
-      color: #e6dcf7;
-      margin-bottom: 6px;
-    }
+    .policy-box p { font-size: 0.8rem; line-height: 1.56; color: #e6dcf7; margin-bottom: 6px; }
     .policy-box p:last-child { margin-bottom: 0; }
     .policy-box a { color: var(--cyan); text-decoration: underline; }
-    .modal-stack-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .modal-stack-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 
     /* Detail Fullscreen Modal */
     .detail-backdrop { padding: 0; align-items: stretch; }
@@ -1045,34 +897,31 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @media (min-width: 720px) {
       .detail-backdrop { padding: 14px; align-items: center; }
-      .detail-sheet { height: 94vh; border-radius: 26px; border: 1px solid var(--line-strong); box-shadow: 0 24px 70px rgba(0,0,0,0.75); }
+      .detail-sheet { height: 94vh; border-radius: 26px; border: 1px solid var(--line-strong); }
     }
     .detail-topbar {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 8px 12px;
-      background: rgba(11, 6, 20, 0.94);
-      backdrop-filter: blur(16px);
+      background: #0d0719;
       border-bottom: 1px solid var(--line);
     }
     .detail-topbar .back-btn {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: linear-gradient(160deg, #251740, #140b24);
+      background: #201338;
       border: 1px solid var(--line);
-      box-shadow: var(--surface-3d);
       display: grid;
       place-items: center;
       font-size: 1.15rem;
     }
     .detail-topbar .mini-brand { display: flex; align-items: center; gap: 7px; margin-right: auto; font-weight: 800; font-size: 0.95rem; }
-    .detail-topbar .mini-logo { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); box-shadow: var(--gloss-3d); display: grid; place-items: center; font-size: 0.85rem; }
+    .detail-topbar .mini-logo { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; font-size: 0.85rem; }
     .detail-topbar .mini-brand span { color: var(--purple-light); }
 
     .detail-scroll { flex: 1; overflow-y: auto; padding: 4px 3px 40px; }
@@ -1083,7 +932,6 @@
       overflow: hidden;
       background: #130b22;
       border: 1px solid rgba(196, 140, 255, 0.3);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68);
       cursor: pointer;
       user-select: none;
     }
@@ -1114,8 +962,7 @@
       bottom: 10px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(14, 8, 26, 0.8);
-      backdrop-filter: blur(8px);
+      background: rgba(14, 8, 26, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.24);
       font-size: 0.7rem;
       font-weight: 700;
@@ -1123,7 +970,7 @@
     }
     .detail-inner-pad { padding: 0 6px; }
 
-    /* 3D Pop-up Floating Heart Burst */
+    /* Heart Burst */
     .heart-burst {
       position: absolute;
       left: 50%;
@@ -1131,17 +978,15 @@
       transform: translate(-50%, -50%) scale(0);
       pointer-events: none;
       z-index: 10;
-      filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.9));
     }
-    .heart-burst.pop { animation: heartPop 0.85s cubic-bezier(0.17, 0.89, 0.32, 1.35) forwards; }
+    .heart-burst.pop { animation: heartPop 0.75s ease-out forwards; }
     @keyframes heartPop {
-      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
-      35% { transform: translate(-50%, -55%) scale(1.25); opacity: 1; }
-      65% { transform: translate(-50%, -65%) scale(1.05); opacity: 0.95; }
-      100% { transform: translate(-50%, -95%) scale(1.4); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0; }
+      35% { transform: translate(-50%, -55%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -90%) scale(1.35); opacity: 0; }
     }
 
-    /* Detail 3D Action Bar */
+    /* Detail Action Bar */
     .detail-actions { display: flex; align-items: center; gap: 7px; margin: 11px 0 12px; flex-wrap: wrap; }
     .act-pill {
       display: inline-flex;
@@ -1149,9 +994,8 @@
       gap: 6px;
       padding: 7px 12px;
       border-radius: 999px;
-      background: linear-gradient(160deg, #271844, #140b24);
+      background: #1f1336;
       border: 1px solid rgba(196, 140, 255, 0.28);
-      box-shadow: var(--surface-3d);
       font-size: 0.78rem;
       font-weight: 700;
     }
@@ -1160,7 +1004,7 @@
       background: var(--grad);
       border-color: rgba(255, 255, 255, 0.35);
       color: #fff;
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
     }
     .act-pill.admin-only { display: none; }
     body.admin-mode .act-pill.admin-only { display: inline-flex; }
@@ -1181,14 +1025,13 @@
       position: relative;
       padding: 9px 34px 9px 11px;
       border-radius: 13px;
-      background: linear-gradient(180deg, #110920, #190e2e);
+      background: #140b24;
       border: 1px solid var(--line-strong);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
       font-size: 0.79rem;
       line-height: 1.4;
       color: #ede5fb;
       white-space: pre-wrap;
-      max-height: 92px;
+      max-height: 96px;
       overflow-y: auto;
       margin-bottom: 9px;
     }
@@ -1198,7 +1041,7 @@
       padding: 12px;
       border-radius: 14px;
       background: var(--grad);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
       font-weight: 800;
       font-size: 0.86rem;
@@ -1206,14 +1049,29 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-      box-shadow: var(--gloss-3d);
+      box-shadow: var(--gloss-lite);
     }
     .btn-full-purple:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-full-purple.copied-state {
-      background: var(--grad-green);
-      box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(5, 60, 25, 0.45), 0 6px 20px rgba(34, 197, 94, 0.55);
+    .btn-full-purple.copied-state { background: var(--grad-green); }
+
+    /* Clickable Keyword Tags inside Detail View */
+    .detail-tags-wrap {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
     }
+    .detail-tags-wrap.show { display: flex; }
+    .kw-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(196, 140, 255, 0.32);
+      color: #e9d5ff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .kw-chip:hover { background: rgba(168, 85, 247, 0.35); }
 
     /* Comments */
     .comments-block { margin-top: 16px; }
@@ -1223,9 +1081,8 @@
       height: 40px;
       padding: 0 14px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #10081e, #1a0f2e);
+      background: #140b24;
       border: 1px solid var(--line);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
       font-size: 0.8rem;
       outline: none;
     }
@@ -1234,8 +1091,6 @@
       height: 38px;
       border-radius: 50%;
       background: var(--grad);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow: var(--gloss-3d);
       color: #fff;
       display: grid;
       place-items: center;
@@ -1245,7 +1100,7 @@
     .comment-item {
       padding: 9px 12px;
       border-radius: 13px;
-      background: linear-gradient(160deg, rgba(35, 22, 60, 0.65), rgba(18, 10, 32, 0.75));
+      background: #1a0f2e;
       border: 1px solid var(--line);
       font-size: 0.79rem;
       margin-bottom: 7px;
@@ -1278,7 +1133,6 @@
       overflow: hidden;
       background: #120a20;
       border: 1px solid var(--line-strong);
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
       display: grid;
       place-items: center;
       color: var(--muted);
@@ -1294,19 +1148,17 @@
       border-radius: 12px;
       background: var(--bg-input);
       border: 1px solid var(--line);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
       font-size: 0.82rem;
       outline: none;
     }
     .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--purple-light); }
-    .field textarea { resize: vertical; min-height: 84px; }
+    .field textarea { resize: vertical; min-height: 82px; }
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .sel-pill {
       padding: 6px 11px;
       border-radius: 999px;
-      background: linear-gradient(160deg, #251740, #140b24);
+      background: #1d1233;
       border: 1px solid var(--line);
-      box-shadow: var(--surface-3d);
       font-size: 0.72rem;
       font-weight: 700;
       color: #d8c8f0;
@@ -1314,16 +1166,14 @@
     .sel-pill.active {
       background: var(--grad);
       border-color: rgba(255,255,255,0.35);
-      box-shadow: var(--gloss-3d);
       color: #fff;
     }
     .dialog-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
     .btn-cancel {
       padding: 12px;
       border-radius: 14px;
-      background: linear-gradient(160deg, #271a42, #150d26);
+      background: #201336;
       border: 1px solid var(--line);
-      box-shadow: var(--surface-3d);
       font-weight: 700;
       font-size: 0.85rem;
     }
@@ -1335,8 +1185,6 @@
       padding: 10px 12px;
       border-radius: 12px;
       background: var(--grad-cyan);
-      border: 1px solid rgba(255,255,255,0.32);
-      box-shadow: var(--surface-3d);
       color: #fff;
       font-size: 0.76rem;
       font-weight: 800;
@@ -1430,7 +1278,7 @@
       display: none;
     }
     .progress-bar-wrap.show { display: block; }
-    .progress-bar-fill { height: 100%; width: 0%; background: var(--grad-green); transition: width 0.25s ease; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--grad-green); transition: width 0.2s ease; }
 
     /* Zoom Overlay */
     .zoom-overlay {
@@ -1446,24 +1294,24 @@
     .zoom-overlay.open { display: flex; }
     .zoom-overlay img { max-width: 98vw; max-height: 96vh; object-fit: contain; }
 
-    /* 3D Glossy Toast */
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 88px;
-      transform: translate(-50%, 16px);
+      transform: translate(-50%, 14px);
       z-index: 150;
       padding: 10px 18px;
       border-radius: 999px;
-      background: linear-gradient(145deg, #3b196b, #1d0c38);
+      background: #2b1352;
       border: 1px solid rgba(216, 180, 254, 0.48);
       color: #fff;
       font-size: 0.8rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: 0.25s;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 10px 28px rgba(0,0,0,0.6), var(--glow);
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
       white-space: nowrap;
       max-width: 92vw;
       overflow: hidden;
@@ -1474,7 +1322,7 @@
 </head>
 <body>
 
-  <!-- Shared 3D SVG Gradients -->
+  <!-- Shared SVG Gradients -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <linearGradient id="g3dPurple" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1495,13 +1343,6 @@
     </defs>
   </svg>
 
-  <!-- Ambient Breathing Background Glow -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-  </div>
-
   <!-- Clean Top Header -->
   <header class="top-header">
     <div class="header-inner">
@@ -1514,7 +1355,6 @@
         </div>
       </a>
 
-      <!-- Right: Copyright Report (Left of M, hidden in Admin Mode), + (Admin Only), M (Admin Login), Menu -->
       <div class="header-right">
         <button type="button" class="hdr-copyright-btn btn-3d" id="headerCopyrightBtn" aria-label="Copyright Report" title="Copyright & Image Policy">
           <span>Copyright Report</span>
@@ -1545,7 +1385,7 @@
           </button>
           <button class="menu-item admin-menu-only" id="menuApiSettingsBtn">
             <span class="menu-ms-box" style="background:var(--grad-green)">🔑</span>
-            <span><strong>API Settings</strong><small>ImgBB & Link API (Local)</small></span>
+            <span><strong>API Settings</strong><small>Multi-API Auto-Switch</small></span>
           </button>
           <button class="menu-item admin-menu-only" id="menuReportsBtn">
             <span class="menu-ms-box" style="background:var(--grad-red)">🚩</span>
@@ -1583,9 +1423,10 @@
     <div class="admin-welcome-banner">
       <div class="admin-banner-left">
         <span>👑</span>
-        <div><strong>Welcome Admin!</strong> <span>Zero-Risk Local API & Bulk Studio ready.</span></div>
+        <div><strong>Admin Studio</strong> <span>Cool Mode + Auto-Switch API</span></div>
       </div>
       <div class="admin-quick-btns">
+        <button type="button" class="admin-mini-btn btn-3d" id="bannerMissingTagsBtn" title="Show old posts without Search Keywords">🏷 No Tag</button>
         <button type="button" class="admin-mini-btn btn-3d" id="bannerApiBtn">🔑 API</button>
         <button type="button" class="admin-mini-btn btn-3d" id="bannerBulkBtn">⚡ Bulk</button>
       </div>
@@ -1619,7 +1460,7 @@
     <!-- Large 2-Column Masonry Image Feed -->
     <div id="masonryGrid" class="masonry"></div>
 
-    <!-- Progressive Pagination (Prevents Mobile Lag) -->
+    <!-- Progressive Pagination -->
     <div class="load-more-wrap" id="loadMoreWrap">
       <button type="button" class="load-more-btn btn-3d" id="loadMoreBtn">Load More Prompts ↓</button>
       <div class="load-more-meta" id="loadMoreMeta"></div>
@@ -1642,7 +1483,7 @@
   <!-- Scroll-to-Top Floating Button -->
   <button type="button" class="scroll-top-btn btn-3d" id="scrollTopBtn" aria-label="Back to top" title="Back to top">↑</button>
 
-  <!-- 3D Bottom Navigation Bar -->
+  <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav">
     <button class="bnav-btn btn-3d active" id="navHome">
       <svg viewBox="0 0 24 24" fill="url(#g3dPurple)"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14.5v-6h-5v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/></svg>
@@ -1669,13 +1510,13 @@
     </button>
   </nav>
 
-  <!-- Top Frosted-Blur Search Overlay -->
+  <!-- Search Overlay -->
   <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search prompts">
     <div class="search-top-panel" id="searchTopPanel">
       <form class="search-bar-header" id="exploreForm">
         <div class="search-input-shell">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="url(#g3dCyan)" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"/></svg>
-          <input type="search" id="exploreSearchInput" placeholder="Search AI prompts..." enterkeyhint="search" autocomplete="off" />
+          <input type="search" id="exploreSearchInput" placeholder="Search keyword, title or prompt..." enterkeyhint="search" autocomplete="off" />
           <button type="button" class="search-input-clear" id="searchInputClearBtn" hidden aria-label="Clear text">×</button>
         </div>
         <button type="button" class="search-close-x btn-3d" id="closeSearchOverlayBtn" aria-label="Close search">✕</button>
@@ -1744,6 +1585,9 @@
           </div>
           <button class="btn-full-purple btn-3d" id="copyPromptBtn">❐ Copy Prompt</button>
 
+          <!-- Clickable Search Keyword Tags -->
+          <div class="detail-tags-wrap" id="detailTagsWrap"></div>
+
           <div class="comments-block" id="commentsSection">
             <div class="sec-label" style="color:#fff">💬 Comments (<span id="commentCountTitle">0</span>)</div>
             <form class="comment-input-row" id="commentForm">
@@ -1764,7 +1608,7 @@
     </div>
   </div>
 
-  <!-- Copyright & Image Policy Modal (3 Languages: English Default, Hinglish, বাংলা) -->
+  <!-- Copyright & Image Policy Modal (3 Languages) -->
   <div class="modal-backdrop" id="copyrightModal">
     <div class="dialog-card">
       <div class="sheet-handle"></div>
@@ -1785,7 +1629,7 @@
     </div>
   </div>
 
-  <!-- Privacy Policy Modal (3 Languages: English Default, Hinglish, বাংলা) -->
+  <!-- Privacy Policy Modal (3 Languages) -->
   <div class="modal-backdrop" id="privacyModal">
     <div class="dialog-card">
       <div class="sheet-handle"></div>
@@ -1818,7 +1662,7 @@
     </div>
   </div>
 
-  <!-- Add / Edit Post Modal (With Direct Gallery Upload) -->
+  <!-- Add / Edit Post Modal (With Search Keywords & Multi-API Gallery Upload) -->
   <div class="modal-backdrop" id="postEditorModal">
     <div class="dialog-card">
       <div class="sheet-handle"></div>
@@ -1856,6 +1700,10 @@
           </div>
         </div>
         <div class="field">
+          <label>Search Keywords <span style="color:var(--muted);font-weight:500">(Comma separated, e.g. Park Collage, Chibi Boy)</span></label>
+          <input type="text" id="edKeywords" placeholder="Park Collage, Outdoor, Aesthetic Girl..." maxlength="160" />
+        </div>
+        <div class="field">
           <label>Image URL or Upload from Gallery</label>
           <div class="url-upload-row">
             <input type="url" id="edImgUrl" placeholder="https://i.ibb.co/..." required />
@@ -1876,35 +1724,35 @@
     </div>
   </div>
 
-  <!-- Admin Zero-Risk Local API Settings Modal -->
+  <!-- Admin Multi-API Auto-Switch Settings Modal (Local-Only) -->
   <div class="modal-backdrop" id="apiSettingsModal">
     <div class="dialog-card">
       <div class="sheet-handle"></div>
       <div class="dialog-head">
-        <h3>🔑 Local API Settings</h3>
+        <h3>🔑 Multi-API Auto-Switch</h3>
         <button class="close-x" data-close="apiSettingsModal">×</button>
       </div>
       <div class="security-note">
-        🔒 <strong>Zero-Risk Storage:</strong> Your API keys are saved <strong>only on this device's browser</strong> (localStorage). Nothing is hardcoded in GitHub or uploaded to Firebase.
+        🔒 <strong>Zero-Risk & Smart Failover:</strong> Keys are saved <strong>only on this device</strong>. Add multiple keys/APIs (one per line)—if one hits its quota, the app auto-switches to the next!
       </div>
       <form id="apiSettingsForm">
         <div class="field">
-          <label>ImgBB API Key (For Gallery Direct Image Links)</label>
-          <input type="password" id="cfgImgbbKey" placeholder="Paste your free api.imgbb.com key..." autocomplete="off" />
+          <label>ImgBB API Keys (One per line or comma separated)</label>
+          <textarea id="cfgImgbbKeys" style="min-height:68px" placeholder="key_1_here&#10;key_2_backup_here&#10;key_3_backup_here" autocomplete="off"></textarea>
         </div>
 
         <div class="toggle-row">
           <div>
             <strong>Key-Free Auto Short Share Links</strong>
-            <small>Uses free is.gd shortener on Share (auto-fallback to ?pin=)</small>
+            <small>Auto-switches Custom APIs → free is.gd → ?pin= link</small>
           </div>
           <button type="button" class="switch on" id="cfgShortToggle" aria-label="Toggle short links"></button>
         </div>
 
         <div class="field">
-          <label>Custom Link Generate API URL <span style="color:var(--muted);font-weight:500">(Optional)</span></label>
-          <input type="url" id="cfgCustomLinkApi" placeholder="https://your-api.com/shorten?url={url}" />
-          <div style="font-size:0.68rem;color:var(--muted);margin-top:4px">Use <code>{url}</code> where the post link should be inserted. Leave blank to use free is.gd.</div>
+          <label>Custom Link Generate APIs <span style="color:var(--muted);font-weight:500">(Optional, one per line)</span></label>
+          <textarea id="cfgCustomLinkApis" style="min-height:64px" placeholder="https://api1.com/shorten?url={url}&#10;https://api2.com/shorten?url={url}"></textarea>
+          <div style="font-size:0.68rem;color:var(--muted);margin-top:4px">Use <code>{url}</code> where the post link goes. Falls back to free is.gd if all fail or left blank.</div>
         </div>
 
         <div class="dialog-actions">
@@ -1933,14 +1781,14 @@
           </select>
         </div>
         <div class="field">
-          <label>Quick Multi-Upload from Gallery (Auto-fills lines below)</label>
+          <label>Quick Multi-Upload from Gallery (Auto-Switch ImgBB)</label>
           <button type="button" class="upload-gal-btn btn-3d" id="bulkGalleryBtn" style="width:100%;padding:10px">📤 Select Multiple Images (ImgBB)</button>
           <input type="file" id="bulkFileInput" accept="image/*" multiple hidden />
           <div class="upload-status" id="bulkUploadStatus"></div>
         </div>
         <div class="field">
-          <label>Posts List — One per line: <code>ImageURL | Prompt text</code></label>
-          <textarea id="bulkLinesInput" style="min-height:130px" placeholder="https://i.ibb.co/img1.jpg | Cinematic neon portrait, 8k ultra detailed&#10;https://i.ibb.co/img2.jpg | Aesthetic golden hour street style" required></textarea>
+          <label>Format per line: <code>ImageURL | Prompt | Keywords (optional)</code></label>
+          <textarea id="bulkLinesInput" style="min-height:130px" placeholder="https://i.ibb.co/img1.jpg | Cinematic neon portrait, 8k | Neon Boy, Cyberpunk&#10;https://i.ibb.co/img2.jpg | Aesthetic park collage | Park Collage, Outdoor" required></textarea>
         </div>
         <div class="progress-bar-wrap" id="bulkProgressWrap">
           <div class="progress-bar-fill" id="bulkProgressFill"></div>
@@ -1953,7 +1801,7 @@
     </div>
   </div>
 
-  <!-- User Report Modal (Works for Both Specific Post & General Copyright Removal) -->
+  <!-- User Report Modal -->
   <div class="modal-backdrop" id="reportModal">
     <div class="dialog-card">
       <div class="sheet-handle"></div>
@@ -2007,7 +1855,7 @@
         <h3>✦ About MS AI Zone</h3>
         <button class="close-x" data-close="aboutModal">×</button>
       </div>
-      <div style="width:56px;height:56px;border-radius:18px;background:var(--grad);box-shadow:var(--gloss-3d);display:grid;place-items:center;font-weight:900;font-size:1.7rem;margin:0 auto 12px">M</div>
+      <div style="width:56px;height:56px;border-radius:18px;background:var(--grad);box-shadow:var(--gloss-lite);display:grid;place-items:center;font-weight:900;font-size:1.7rem;margin:0 auto 12px">M</div>
       <h4 style="margin-bottom:6px">MS AI Zone — Dream · Create · Explore</h4>
       <p style="font-size:0.81rem;color:var(--muted);line-height:1.52;margin-bottom:12px">
         Your curated hub for high-quality AI image generation prompts. Explore trending styles for Girls, Boys, portraits, and digital art — copy any prompt with one tap.
@@ -2025,7 +1873,7 @@
     </div>
   </div>
 
-  <!-- Google Profile Modal (Strictly Normal User Login) -->
+  <!-- Google Profile Modal -->
   <div class="modal-backdrop" id="profileModal">
     <div class="dialog-card" style="text-align:center">
       <div class="sheet-handle"></div>
@@ -2038,7 +1886,7 @@
         <button class="btn-full-purple btn-3d" id="googleSignInBtn">Continue with Google</button>
       </div>
       <div id="profSignedIn" style="display:none">
-        <img id="profPhoto" style="width:70px;height:70px;border-radius:50%;border:2px solid var(--purple-light);box-shadow:var(--glow);margin:0 auto 10px;display:block" src="" alt="" />
+        <img id="profPhoto" style="width:70px;height:70px;border-radius:50%;border:2px solid var(--purple-light);margin:0 auto 10px;display:block" src="" alt="" />
         <h4 id="profName" style="margin-bottom:4px"></h4>
         <p id="profEmail" style="font-size:0.78rem;color:var(--muted);margin-bottom:14px"></p>
         <button class="btn-cancel btn-3d" id="googleSignOutBtn" style="width:100%">Sign Out</button>
@@ -2055,7 +1903,6 @@
     import { getDatabase, ref, onValue, push, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-    // Your existing MS AI Zone Firebase configuration (already connected)
     const firebaseConfig = {
       apiKey: "AIzaSyCwQKiFLmfmclaYQh3ytb47-mnYR-3xnp8",
       authDomain: "ms-ai-zone.firebaseapp.com",
@@ -2177,6 +2024,7 @@
     let sortMode = "latest";
     let searchQuery = "";
     let showSavedOnly = false;
+    let showMissingTagsOnly = false;
     let visibleLimit = PAGE_SIZE;
     let currentPostId = null;
     let currentDetailImgUrl = "";
@@ -2199,6 +2047,7 @@
     const roleKey = "ms_ai_zone_login_mode";
     const historyKey = "ms_ai_zone_search_history";
     const apiCfgKey = "ms_ai_zone_admin_api_cfg";
+    const feedCacheKey = "ms_ai_zone_feed_cache_v1";
     const $ = id => document.getElementById(id);
 
     function showToast(msg) {
@@ -2225,6 +2074,17 @@
       return "All";
     }
 
+    function parseKeywords(raw) {
+      return String(raw || "")
+        .split(",")
+        .map(k => k.trim())
+        .filter(Boolean);
+    }
+
+    function normalizeKeywordsString(raw) {
+      return [...new Set(parseKeywords(raw))].join(", ");
+    }
+
     function autoTitleFromPrompt(promptText) {
       const cleaned = String(promptText || "")
         .replace(/[^\w\s-]/g, " ")
@@ -2242,63 +2102,105 @@
       return /FBAN|FBAV|Instagram|Line|Twitter|Snapchat|WebView/i.test(ua);
     }
 
-    // Multilingual Modal Renderers (Always Default to English on Open)
+    function safeSetLocal(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
+    // Lightweight Feed Cache (Instant open without waiting for network)
+    function loadFeedCache() {
+      try {
+        const raw = localStorage.getItem(feedCacheKey);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && Object.keys(parsed).length) {
+          allPosts = parsed;
+          renderGrid();
+        }
+      } catch {}
+    }
+
+    function saveFeedCache(postsObj) {
+      try {
+        const latest = Object.entries(postsObj || {})
+          .filter(([, p]) => p && typeof p === "object")
+          .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0))
+          .slice(0, 48);
+        const slim = {};
+        latest.forEach(([id, p]) => {
+          slim[id] = {
+            title: p.title || "",
+            imageUrl: p.imageUrl || "",
+            prompt: p.prompt || "",
+            keywords: p.keywords || "",
+            category: p.category || "All",
+            isNew: Boolean(p.isNew),
+            isTrending: Boolean(p.isTrending),
+            likes: Number(p.likes) || 0,
+            copies: Number(p.copies) || 0,
+            createdAt: Number(p.createdAt) || 0
+          };
+        });
+        safeSetLocal(feedCacheKey, JSON.stringify(slim));
+      } catch {}
+    }
+
+    // Multilingual Modal Renderers
     function setCopyrightLang(lang = "en") {
       const data = COPYRIGHT_CONTENT[lang] || COPYRIGHT_CONTENT.en;
       $("crModalTitle").textContent = data.title;
       $("crBody").innerHTML = data.html;
       $("crOpenReportBtn").textContent = data.reportBtn;
       $("crInstaBtn").textContent = data.instaBtn;
-      document.querySelectorAll("#crLangTabs .lang-tab").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-      });
+      document.querySelectorAll("#crLangTabs .lang-tab").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     }
-
-    function openCopyrightModal() {
-      setCopyrightLang("en");
-      $("copyrightModal").classList.add("open");
-    }
+    function openCopyrightModal() { setCopyrightLang("en"); $("copyrightModal").classList.add("open"); }
 
     function setPrivacyLang(lang = "en") {
       const data = PRIVACY_CONTENT[lang] || PRIVACY_CONTENT.en;
       $("ppModalTitle").textContent = data.title;
       $("ppBody").innerHTML = data.html;
-      document.querySelectorAll("#ppLangTabs .lang-tab").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-      });
+      document.querySelectorAll("#ppLangTabs .lang-tab").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+    function openPrivacyModal() { setPrivacyLang("en"); $("privacyModal").classList.add("open"); }
+
+    document.querySelectorAll("#crLangTabs .lang-tab").forEach(b => { b.onclick = () => setCopyrightLang(b.dataset.lang); });
+    document.querySelectorAll("#ppLangTabs .lang-tab").forEach(b => { b.onclick = () => setPrivacyLang(b.dataset.lang); });
+
+    // Multi-API Auto-Switch Config Helpers (Backward-compatible with old single-key config)
+    function parseList(raw) {
+      return String(raw || "")
+        .split(/[\r\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
     }
 
-    function openPrivacyModal() {
-      setPrivacyLang("en");
-      $("privacyModal").classList.add("open");
-    }
-
-    document.querySelectorAll("#crLangTabs .lang-tab").forEach(b => {
-      b.onclick = () => setCopyrightLang(b.dataset.lang);
-    });
-    document.querySelectorAll("#ppLangTabs .lang-tab").forEach(b => {
-      b.onclick = () => setPrivacyLang(b.dataset.lang);
-    });
-
-    // Local-Only Zero-Risk API Config Helpers
     function getApiConfig() {
       try {
         const parsed = JSON.parse(localStorage.getItem(apiCfgKey) || "{}");
+        let imgbbKeys = Array.isArray(parsed.imgbbKeys) ? parsed.imgbbKeys : [];
+        if (!imgbbKeys.length && typeof parsed.imgbbKey === "string" && parsed.imgbbKey.trim()) {
+          imgbbKeys = parseList(parsed.imgbbKey);
+        }
+        let customLinkApis = Array.isArray(parsed.customLinkApis) ? parsed.customLinkApis : [];
+        if (!customLinkApis.length && typeof parsed.customLinkApi === "string" && parsed.customLinkApi.trim()) {
+          customLinkApis = parseList(parsed.customLinkApi);
+        }
         return {
-          imgbbKey: typeof parsed.imgbbKey === "string" ? parsed.imgbbKey.trim() : "",
+          imgbbKeys: imgbbKeys.map(k => String(k).trim()).filter(Boolean),
           useShortLinks: parsed.useShortLinks !== false,
-          customLinkApi: typeof parsed.customLinkApi === "string" ? parsed.customLinkApi.trim() : ""
+          customLinkApis: customLinkApis.map(u => String(u).trim()).filter(Boolean)
         };
       } catch {
-        return { imgbbKey: "", useShortLinks: true, customLinkApi: "" };
+        return { imgbbKeys: [], useShortLinks: true, customLinkApis: [] };
       }
     }
+
     function saveApiConfig(cfg) {
-      localStorage.setItem(apiCfgKey, JSON.stringify(cfg));
+      safeSetLocal(apiCfgKey, JSON.stringify(cfg));
     }
 
     function getSaved() { try { return JSON.parse(localStorage.getItem(savedKey) || "[]"); } catch { return []; } }
-    function setSaved(arr) { localStorage.setItem(savedKey, JSON.stringify([...new Set(arr)])); }
+    function setSaved(arr) { safeSetLocal(savedKey, JSON.stringify([...new Set(arr)])); }
     function getLiked() { try { return JSON.parse(localStorage.getItem(likedKey) || "{}"); } catch { return {}; } }
 
     function getSearchHistory() {
@@ -2312,11 +2214,11 @@
       if (!term) return;
       const list = getSearchHistory().filter(x => x.toLowerCase() !== term.toLowerCase());
       list.unshift(term);
-      localStorage.setItem(historyKey, JSON.stringify(list.slice(0, 12)));
+      safeSetLocal(historyKey, JSON.stringify(list.slice(0, 12)));
     }
     function deleteSearchTerm(term) {
       const list = getSearchHistory().filter(x => x !== term);
-      localStorage.setItem(historyKey, JSON.stringify(list));
+      safeSetLocal(historyKey, JSON.stringify(list));
       renderSearchHistory();
     }
 
@@ -2326,7 +2228,7 @@
       return u.href;
     }
 
-    // Key-Free Short Link Generator (JSONP is.gd + Optional Custom API + Instant Fallback)
+    // Multi-API Auto-Switch Short Link Generator
     function shortenViaIsGd(longUrl) {
       return new Promise(resolve => {
         const cbName = "msIsGdCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
@@ -2340,11 +2242,8 @@
           script.remove();
           resolve(result || longUrl);
         };
-        const timer = setTimeout(() => finish(longUrl), 2400);
-        window[cbName] = data => {
-          if (data && data.shorturl) finish(data.shorturl);
-          else finish(longUrl);
-        };
+        const timer = setTimeout(() => finish(longUrl), 2500);
+        window[cbName] = data => finish(data && data.shorturl ? data.shorturl : longUrl);
         script.onerror = () => finish(longUrl);
         script.src = `https://is.gd/create.php?format=json&callback=${cbName}&url=${encodeURIComponent(longUrl)}`;
         document.head.appendChild(script);
@@ -2357,13 +2256,15 @@
       const cfg = getApiConfig();
       if (!cfg.useShortLinks) return longUrl;
 
-      if (cfg.customLinkApi && cfg.customLinkApi.includes("{url}")) {
+      for (const apiTpl of cfg.customLinkApis) {
+        if (!apiTpl.includes("{url}")) continue;
         try {
-          const endpoint = cfg.customLinkApi.replace("{url}", encodeURIComponent(longUrl));
+          const endpoint = apiTpl.replace("{url}", encodeURIComponent(longUrl));
           const controller = new AbortController();
-          const t = setTimeout(() => controller.abort(), 3000);
+          const t = setTimeout(() => controller.abort(), 3200);
           const res = await fetch(endpoint, { signal: controller.signal });
           clearTimeout(t);
+          if (!res.ok) continue;
           const text = await res.text();
           let shortUrl = "";
           try {
@@ -2384,42 +2285,53 @@
       return shortened;
     }
 
-    // Direct Gallery Image Upload via Local ImgBB API Key
-    async function uploadImageToImgBB(file) {
+    // Multi-API Auto-Switch ImgBB Upload (Auto-rotates if quota reached or error)
+    async function uploadImageToImgBB(file, statusCallback = null) {
       const cfg = getApiConfig();
-      if (!cfg.imgbbKey) {
-        showToast("Add your free ImgBB API Key in API Settings first");
+      const keys = cfg.imgbbKeys;
+      if (!keys.length) {
+        showToast("Add ImgBB API Key(s) in API Settings first");
         openApiSettings();
         throw new Error("NO_IMGBB_KEY");
       }
-      const fd = new FormData();
-      fd.append("image", file);
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(cfg.imgbbKey)}`, {
-        method: "POST",
-        body: fd
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) {
-        throw new Error(json?.error?.message || "ImgBB upload failed");
-      }
-      return json.data.display_url || json.data.url;
-    }
 
-    function attach3DTilt(card) {
-      card.addEventListener("pointermove", e => {
-        if (e.pointerType !== "mouse") return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(1)}deg) rotateY(${(x * 8).toFixed(1)}deg) translateY(-3px)`;
-      });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      let lastErr = "ImgBB upload failed";
+      for (let i = 0; i < keys.length; i++) {
+        if (statusCallback) {
+          statusCallback(keys.length > 1 ? `⏳ Uploading via API #${i + 1}/${keys.length}...` : "⏳ Uploading image to ImgBB...");
+        }
+        try {
+          const fd = new FormData();
+          fd.append("image", file);
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 20000);
+          const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(keys[i])}`, {
+            method: "POST",
+            body: fd,
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          const json = await res.json();
+          if (res.ok && json.success && (json.data?.display_url || json.data?.url)) {
+            return { url: json.data.display_url || json.data.url, keyIndex: i + 1 };
+          }
+          lastErr = json?.error?.message || `API #${i + 1} limit/error`;
+        } catch (e) {
+          lastErr = e?.name === "AbortError" ? `API #${i + 1} timeout` : (e?.message || `API #${i + 1} failed`);
+        }
+      }
+      throw new Error(`All ${keys.length} ImgBB API(s) failed: ${lastErr}`);
     }
 
     function updateSearchBarUI() {
       const q = searchQuery.trim();
-      $("activeSearchBar").classList.toggle("show", Boolean(q));
-      if (q) $("activeSearchText").textContent = `Showing results for "${q}"`;
+      const show = Boolean(q) || (isAdmin && showMissingTagsOnly);
+      $("activeSearchBar").classList.toggle("show", show);
+      if (isAdmin && showMissingTagsOnly) {
+        $("activeSearchText").textContent = q ? `Missing Keywords + "${q}"` : "Showing old posts without Search Keywords";
+      } else if (q) {
+        $("activeSearchText").textContent = `Showing results for "${q}"`;
+      }
     }
 
     function renderSearchHistory() {
@@ -2458,7 +2370,7 @@
       $("exploreSearchInput").value = searchQuery;
       $("searchInputClearBtn").hidden = !searchQuery;
       renderSearchHistory();
-      setTimeout(() => $("exploreSearchInput").focus(), 90);
+      setTimeout(() => $("exploreSearchInput").focus(), 60);
     }
 
     function closeSearchOverlay(restoreNav = true) {
@@ -2470,7 +2382,7 @@
         overlay.classList.remove("open", "closing");
         if (restoreNav) setBnav(previousBnavId);
         window.scrollTo({ top: savedScrollY, behavior: "instant" });
-      }, 270);
+      }, 200);
     }
 
     function applySearchAndClose(term) {
@@ -2485,18 +2397,19 @@
       setTimeout(() => {
         overlay.classList.remove("open", "closing");
         setBnav("navHome");
-      }, 260);
+      }, 190);
     }
 
     function buildPinCard(id, p, isRelated = false) {
       const card = document.createElement("article");
       card.className = isRelated ? "more-card pin-card" : "pin-card";
-      const badges = `${p.isNew ? '<span class="badge badge-new">★ NEW</span>' : ""}${p.isTrending ? '<span class="badge badge-trend">🔥 TRENDING</span>' : ""}`;
+      const missingTag = !isRelated && !String(p.keywords || "").trim();
+      const badges = `${p.isNew ? '<span class="badge badge-new">★ NEW</span>' : ""}${p.isTrending ? '<span class="badge badge-trend">🔥 TREND</span>' : ""}${missingTag ? '<span class="badge badge-notag">No Tag</span>' : ""}`;
       card.innerHTML = `
         ${badges ? `<div class="card-badges">${badges}</div>` : ""}
         ${!isRelated ? `
         <div class="card-admin-actions">
-          <button type="button" class="card-circle-btn btn-3d edit" title="Edit">
+          <button type="button" class="card-circle-btn btn-3d edit" title="Edit & Add Keywords">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </button>
           <button type="button" class="card-circle-btn btn-3d del" title="Delete">
@@ -2530,7 +2443,6 @@
         imgEl.replaceWith(fb);
       };
 
-      attach3DTilt(card);
       card.addEventListener("click", () => openDetail(id));
       card.querySelector(".edit")?.addEventListener("click", e => { e.stopPropagation(); openPostEditor(id); });
       card.querySelector(".del")?.addEventListener("click", e => { e.stopPropagation(); deletePost(id); });
@@ -2562,9 +2474,11 @@
         })
         .filter(([id, p]) => {
           const catOk = activeCategory === "All" || normalizeCat(p.category) === activeCategory;
-          const qOk = !q || `${p.title || ""} ${p.prompt || ""}`.toLowerCase().includes(q);
+          const haystack = `${p.title || ""} ${p.keywords || ""} ${p.prompt || ""}`.toLowerCase();
+          const qOk = !q || haystack.includes(q);
           const sOk = !showSavedOnly || savedSet.has(id);
-          return catOk && qOk && sOk;
+          const tagOk = !(isAdmin && showMissingTagsOnly) || !String(p.keywords || "").trim();
+          return catOk && qOk && sOk && tagOk;
         });
 
       const sliced = entries.slice(0, visibleLimit);
@@ -2582,15 +2496,17 @@
     function distributeToColumns(container, entries, isRelated) {
       if (!entries.length) return;
       const colCount = isRelated ? (window.innerWidth >= 720 ? 3 : 2) : getColCount();
+      const frag = document.createDocumentFragment();
       const cols = Array.from({ length: colCount }, () => {
         const col = document.createElement("div");
         col.className = "masonry-col";
-        container.appendChild(col);
+        frag.appendChild(col);
         return col;
       });
       entries.forEach(([id, p], idx) => {
         cols[idx % colCount].appendChild(buildPinCard(id, p, isRelated));
       });
+      container.appendChild(frag);
     }
 
     function triggerHeartBurst() {
@@ -2608,7 +2524,7 @@
       try {
         await runTransaction(ref(db, `posts/${currentPostId}/likes`), v => (Number(v) || 0) + 1);
         liked[currentPostId] = true;
-        localStorage.setItem(likedKey, JSON.stringify(liked));
+        safeSetLocal(likedKey, JSON.stringify(liked));
         showToast("Liked! ♥");
       } catch {
         showToast("Could not like right now.");
@@ -2659,7 +2575,29 @@
       $("zoomImg").src = nextUrl;
     }
 
-    // Live update without resetting scroll or interrupting comment typing
+    function renderDetailTags(keywordsStr) {
+      const wrap = $("detailTagsWrap");
+      const tags = parseKeywords(keywordsStr);
+      wrap.innerHTML = "";
+      wrap.classList.toggle("show", tags.length > 0);
+      tags.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "kw-chip btn-3d";
+        btn.textContent = "#" + tag;
+        btn.onclick = () => {
+          closeModal("detailModal");
+          searchQuery = tag;
+          saveSearchTerm(tag);
+          showSavedOnly = false;
+          visibleLimit = PAGE_SIZE;
+          renderGrid();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
     function refreshDetailLive(id) {
       const p = allPosts[id];
       if (!p) {
@@ -2674,6 +2612,7 @@
       $("commentCountTop").textContent = cCount;
       $("commentCountTitle").textContent = cCount;
       updateSaveBtn();
+      renderDetailTags(p.keywords);
       renderComments(p.comments || {});
     }
 
@@ -2762,22 +2701,29 @@
       showToast("Post deleted");
     }
 
-    // Post Editor
+    // Post Editor (with Search Keywords & Safe Preview onerror)
     function setPillActive(groupId, val) {
       document.querySelectorAll(`#${groupId} .sel-pill`).forEach(b => b.classList.toggle("active", b.dataset.val === val));
     }
     function updateEditorPreview(url) {
       const img = $("editorPreviewImg");
       const ph = $("editorPreviewPlaceholder");
-      if (url) {
-        img.src = url;
-        img.classList.add("loaded");
-        ph.style.display = "none";
-      } else {
+      if (!url) {
         img.classList.remove("loaded");
         ph.style.display = "block";
+        return;
       }
+      img.onload = () => {
+        img.classList.add("loaded");
+        ph.style.display = "none";
+      };
+      img.onerror = () => {
+        img.classList.remove("loaded");
+        ph.style.display = "block";
+      };
+      img.src = url;
     }
+
     function openPostEditor(id = null) {
       if (!isAdmin) { $("adminLoginModal").classList.add("open"); return; }
       editingPostId = id;
@@ -2787,6 +2733,7 @@
         $("editorHeading").textContent = "✎ Edit Post";
         $("editorSubmitBtn").textContent = "💾 Save Changes";
         $("edTitle").value = p.title || "";
+        $("edKeywords").value = p.keywords || "";
         $("edImgUrl").value = p.imageUrl || "";
         $("edPrompt").value = p.prompt || "";
         selectedCat = normalizeCat(p.category);
@@ -2805,12 +2752,12 @@
       $("postEditorModal").classList.add("open");
     }
 
-    // API Settings Modal Logic
+    // Multi-API Settings Modal Logic
     function openApiSettings() {
       if (!isAdmin) return;
       const cfg = getApiConfig();
-      $("cfgImgbbKey").value = cfg.imgbbKey;
-      $("cfgCustomLinkApi").value = cfg.customLinkApi;
+      $("cfgImgbbKeys").value = cfg.imgbbKeys.join("\n");
+      $("cfgCustomLinkApis").value = cfg.customLinkApis.join("\n");
       $("cfgShortToggle").classList.toggle("on", cfg.useShortLinks);
       $("apiSettingsModal").classList.add("open");
     }
@@ -2819,43 +2766,44 @@
 
     $("apiSettingsForm").onsubmit = e => {
       e.preventDefault();
+      const imgbbKeys = parseList($("cfgImgbbKeys").value);
+      const customLinkApis = parseList($("cfgCustomLinkApis").value);
       saveApiConfig({
-        imgbbKey: $("cfgImgbbKey").value.trim(),
+        imgbbKeys,
         useShortLinks: $("cfgShortToggle").classList.contains("on"),
-        customLinkApi: $("cfgCustomLinkApi").value.trim()
+        customLinkApis
       });
       shortUrlCache.clear();
       closeModal("apiSettingsModal");
-      showToast("API Settings saved locally!");
+      showToast(`Saved ${imgbbKeys.length} ImgBB & ${customLinkApis.length} Link API(s)!`);
     };
 
     $("clearApiKeysBtn").onclick = () => {
       if (!confirm("Clear locally saved API keys on this device?")) return;
       localStorage.removeItem(apiCfgKey);
       shortUrlCache.clear();
-      $("cfgImgbbKey").value = "";
-      $("cfgCustomLinkApi").value = "";
+      $("cfgImgbbKeys").value = "";
+      $("cfgCustomLinkApis").value = "";
       $("cfgShortToggle").classList.add("on");
       showToast("Local keys cleared");
     };
 
-    // Gallery Upload in Single Post Editor
+    // Gallery Upload in Single Post Editor (with Auto-Switch)
     $("edUploadBtn").onclick = () => $("edFileInput").click();
     $("edFileInput").onchange = async e => {
       const file = e.target.files?.[0];
       if (!file) return;
       $("edUploadBtn").disabled = true;
-      $("edUploadStatus").textContent = "⏳ Uploading image to ImgBB...";
       try {
-        const url = await uploadImageToImgBB(file);
-        $("edImgUrl").value = url;
-        updateEditorPreview(url);
-        $("edUploadStatus").textContent = "✓ Direct image link generated!";
+        const res = await uploadImageToImgBB(file, msg => { $("edUploadStatus").textContent = msg; });
+        $("edImgUrl").value = res.url;
+        updateEditorPreview(res.url);
+        $("edUploadStatus").textContent = `✓ Uploaded via ImgBB API #${res.keyIndex}!`;
         showToast("Image uploaded!");
       } catch (err) {
         if (err.message !== "NO_IMGBB_KEY") {
           $("edUploadStatus").textContent = "✕ " + err.message;
-          showToast("Upload failed: " + err.message);
+          showToast(err.message);
         } else {
           $("edUploadStatus").textContent = "";
         }
@@ -2865,14 +2813,14 @@
       }
     };
 
-    // Bulk Publish Studio
+    // Bulk Publish Studio (Supports optional 3rd column: ImageURL | Prompt | Keywords)
     $("bulkGalleryBtn").onclick = () => $("bulkFileInput").click();
     $("bulkFileInput").onchange = async e => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       const cfg = getApiConfig();
-      if (!cfg.imgbbKey) {
-        showToast("Set ImgBB API Key in API Settings first");
+      if (!cfg.imgbbKeys.length) {
+        showToast("Set ImgBB API Key(s) in API Settings first");
         openApiSettings();
         e.target.value = "";
         return;
@@ -2880,18 +2828,19 @@
       $("bulkGalleryBtn").disabled = true;
       const lines = [];
       for (let i = 0; i < files.length; i++) {
-        $("bulkUploadStatus").textContent = `⏳ Uploading ${i + 1} of ${files.length}...`;
         try {
-          const url = await uploadImageToImgBB(files[i]);
-          const baseName = files[i].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
-          lines.push(`${url} | ${baseName} AI portrait, ultra detailed 8k`);
+          const res = await uploadImageToImgBB(files[i], msg => {
+            $("bulkUploadStatus").textContent = `[${i + 1}/${files.length}] ${msg}`;
+          });
+          const baseName = files[i].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+          lines.push(`${res.url} | ${baseName} AI portrait, ultra detailed 8k | ${baseName}`);
         } catch {
           showToast(`Failed on image ${i + 1}`);
         }
       }
       const prev = $("bulkLinesInput").value.trim();
       $("bulkLinesInput").value = [prev, ...lines].filter(Boolean).join("\n");
-      $("bulkUploadStatus").textContent = `✓ Added ${lines.length} uploaded image links! Edit prompts if needed.`;
+      $("bulkUploadStatus").textContent = `✓ Added ${lines.length} uploaded links! Edit prompts & keywords if needed.`;
       $("bulkGalleryBtn").disabled = false;
       e.target.value = "";
     };
@@ -2905,17 +2854,24 @@
         .filter(Boolean);
       const valid = rawLines
         .map(line => {
-          const idx = line.indexOf("|");
-          if (idx === -1) return null;
-          const imageUrl = line.slice(0, idx).trim();
-          const prompt = line.slice(idx + 1).trim();
+          const parts = line.split("|").map(x => x.trim());
+          if (parts.length < 2) return null;
+          const imageUrl = parts[0];
+          let prompt = "";
+          let keywords = "";
+          if (parts.length === 2) {
+            prompt = parts[1];
+          } else {
+            keywords = normalizeKeywordsString(parts[parts.length - 1]);
+            prompt = parts.slice(1, -1).join(" | ").trim();
+          }
           if (!/^https?:\/\//i.test(imageUrl) || !prompt) return null;
-          return { imageUrl, prompt };
+          return { imageUrl, prompt, keywords };
         })
         .filter(Boolean);
 
       if (!valid.length) {
-        showToast("Format: ImageURL | Prompt text");
+        showToast("Format: ImageURL | Prompt | Keywords");
         return;
       }
       const cat = $("bulkCategory").value;
@@ -2926,6 +2882,7 @@
           const item = valid[i];
           await push(ref(db, "posts"), {
             title: autoTitleFromPrompt(item.prompt),
+            keywords: item.keywords,
             imageUrl: item.imageUrl,
             prompt: item.prompt,
             category: cat,
@@ -2951,7 +2908,7 @@
       }
     };
 
-    // Report System (Supports BOTH Specific Post Reports & General Copyright Removal)
+    // Report System
     document.querySelectorAll("#reportReasonGroup .sel-pill").forEach(b => {
       b.onclick = () => {
         selectedReportReason = b.dataset.val;
@@ -3085,8 +3042,10 @@
       $("editorSubmitBtn").disabled = true;
       const promptVal = $("edPrompt").value.trim();
       const titleVal = $("edTitle").value.trim() || autoTitleFromPrompt(promptVal);
+      const keywordsVal = normalizeKeywordsString($("edKeywords").value);
       const payload = {
         title: titleVal,
+        keywords: keywordsVal,
         imageUrl: $("edImgUrl").value.trim(),
         prompt: promptVal,
         category: selectedCat,
@@ -3096,7 +3055,7 @@
       try {
         if (editingPostId) {
           await update(ref(db, `posts/${editingPostId}`), { ...payload, updatedAt: Date.now() });
-          showToast("Post updated!");
+          showToast("Post & Keywords updated!");
         } else {
           await push(ref(db, "posts"), { ...payload, likes: Math.floor(Math.random() * 220) + 31, copies: 0, actualLikes: 0, createdAt: Date.now() });
           showToast("Post published!");
@@ -3124,7 +3083,6 @@
       }
     }
 
-    // Android / Browser Back Button Support for Detail Modal
     window.addEventListener("popstate", () => {
       const pin = new URLSearchParams(location.search).get("pin");
       if (!pin && $("detailModal").classList.contains("open")) {
@@ -3134,7 +3092,6 @@
       }
     });
 
-    // Escape Key Support
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
       if ($("zoomOverlay").classList.contains("open")) { $("zoomOverlay").classList.remove("open"); return; }
@@ -3143,7 +3100,6 @@
       if (openModals.length) closeModal(openModals[openModals.length - 1].id);
     });
 
-    // Re-balance Masonry Columns on Screen Rotation / Resize
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
@@ -3209,7 +3165,17 @@
     };
     $("clearExploreFilter").onclick = () => {
       searchQuery = "";
+      showMissingTagsOnly = false;
+      $("bannerMissingTagsBtn").classList.remove("active");
       $("exploreSearchInput").value = "";
+      visibleLimit = PAGE_SIZE;
+      renderGrid();
+    };
+
+    // Admin Missing-Tags Filter Toggle
+    $("bannerMissingTagsBtn").onclick = () => {
+      showMissingTagsOnly = !showMissingTagsOnly;
+      $("bannerMissingTagsBtn").classList.toggle("active", showMissingTagsOnly);
       visibleLimit = PAGE_SIZE;
       renderGrid();
     };
@@ -3244,6 +3210,8 @@
 
     $("menuLogoutBtn").onclick = async () => {
       localStorage.removeItem(roleKey);
+      showMissingTagsOnly = false;
+      $("bannerMissingTagsBtn").classList.remove("active");
       await signOut(auth);
       showToast("Admin logged out");
     };
@@ -3256,6 +3224,8 @@
     }
     $("navHome").onclick = () => {
       showSavedOnly = false;
+      showMissingTagsOnly = false;
+      $("bannerMissingTagsBtn").classList.remove("active");
       activeCategory = "All";
       searchQuery = "";
       visibleLimit = PAGE_SIZE;
@@ -3269,7 +3239,7 @@
     $("navSaved").onclick = () => { showSavedOnly = true; visibleLimit = PAGE_SIZE; renderGrid(); setBnav("navSaved"); };
     $("navProfile").onclick = () => { $("profileModal").classList.add("open"); setBnav("navProfile"); };
 
-    // Double-Tap Image to Like with 3D Heart Burst + Zoom Button
+    // Double-Tap Image to Like + Zoom
     $("detailImgBox").addEventListener("click", e => {
       if (e.target.closest("#openZoomBtn")) return;
       const now = Date.now();
@@ -3295,10 +3265,12 @@
     $("saveBtn").onclick = () => {
       if (!currentPostId) return;
       let s = getSaved();
-      s = s.includes(currentPostId) ? s.filter(x => x !== currentPostId) : [...s, currentPostId];
+      const wasSaved = s.includes(currentPostId);
+      s = wasSaved ? s.filter(x => x !== currentPostId) : [...s, currentPostId];
       setSaved(s);
       updateSaveBtn();
-      showToast(s.includes(currentPostId) ? "Saved!" : "Removed from Saved");
+      if (showSavedOnly) renderGrid();
+      showToast(wasSaved ? "Removed from Saved" : "Saved!");
     };
 
     $("commentForm").onsubmit = async e => {
@@ -3318,12 +3290,12 @@
       }
     };
 
-    // STRICTLY SEPARATED AUTH: Admin Login (Email/Password) vs Normal User Login (Google with Instagram Fallback)
+    // Auth: Admin (Email/Password) vs Normal User (Google with In-App Fallback)
     $("adminLoginForm").onsubmit = async e => {
       e.preventDefault();
       $("adminLoginSubmitBtn").disabled = true;
       try {
-        localStorage.setItem(roleKey, "admin");
+        safeSetLocal(roleKey, "admin");
         await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPass").value);
         if (auth.currentUser?.uid !== ADMIN_UID) {
           localStorage.removeItem(roleKey);
@@ -3342,7 +3314,7 @@
     };
 
     $("googleSignInBtn").onclick = async () => {
-      localStorage.setItem(roleKey, "user");
+      safeSetLocal(roleKey, "user");
       if (isInAppBrowser()) {
         try {
           await signInWithRedirect(auth, googleProvider);
@@ -3401,8 +3373,12 @@
       }
     });
 
+    // Load cached posts immediately for instant UX, then live-sync with Firebase
+    loadFeedCache();
+
     onValue(ref(db, "posts"), snap => {
       allPosts = snap.val() || {};
+      saveFeedCache(allPosts);
       renderGrid();
       if (currentPostId) {
         if (allPosts[currentPostId]) refreshDetailLive(currentPostId);
